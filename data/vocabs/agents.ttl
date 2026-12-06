@@ -69,7 +69,7 @@
     ] ;
 .
 
-<https://kos.geospecimens.org/def/constituent-part-proportion>
+<https://kos.geospecimens.org/def/geological-material-assertion-type>
     a skos:ConceptScheme ;
     prov:qualifiedAssociation [
         a prov:Association ;
@@ -148,7 +148,7 @@
     ] ;
 .
 
-<https://kos.geospecimens.org/vocab/geological-material-assertion-types>
+<https://kos.geospecimens.org/def/specimen-part-proportion>
     a skos:ConceptScheme ;
     prov:qualifiedAssociation [
         a prov:Association ;

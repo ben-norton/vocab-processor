@@ -1,0 +1,439 @@
+# Type Status — SSSOM Mappings
+# Source: TypeStatusTerms.xlsx (SSSOM sheet)
+# Generated: 2026-10-29
+#
+# SSSOM mapping set, RDF serialisation:
+#   https://mapping-commons.github.io/sssom/spec-formats-rdf/
+# Plain SKOS match triples are in type-status-mappings.ttl.
+# NOTE: ignored non-SSSOM column(s): object_definition
+
+@prefix gbifts:  <http://rs.gbif.org/vocabulary/gbif/type_status/> .
+@prefix orcid:   <https://orcid.org/> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix semapv:  <https://w3id.org/semapv/vocab/> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix sssom:   <https://w3id.org/sssom/> .
+@prefix tst:     <https://kos.geospecimens.org/def/type-status/> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+
+[]
+    a                         sssom:MappingSet ;
+    sssom:mapping_set_id      "https://kos.geospecimens.org/def/type-status/mappings/sssom"^^xsd:anyURI ;
+    sssom:mapping_set_title   "Type Status SSSOM Mappings" ;
+    sssom:license             "https://creativecommons.org/licenses/by/4.0/"^^xsd:anyURI ;
+    sssom:subject_source      <https://kos.geospecimens.org/def/type-status> ;
+    sssom:mappings            [
+        a                                 owl:Axiom ;
+        owl:annotatedSource               tst:hapantotype ;
+        owl:annotatedProperty             skos:exactMatch ;
+        owl:annotatedTarget               gbifts:hapantotype ;
+        sssom:subject_label               "Hapantotype" ;
+        sssom:object_label                "hapantotype" ;
+        sssom:object_source               <http://rs.gbif.org/vocabulary/gbif/type_status> ;
+        sssom:mapping_justification       semapv:ManualMappingCuration ;
+        sssom:author_id                   orcid:0000-0002-5819-9134
+    ] , [
+        a                                 owl:Axiom ;
+        owl:annotatedSource               tst:holotype ;
+        owl:annotatedProperty             skos:exactMatch ;
+        owl:annotatedTarget               gbifts:holotype ;
+        sssom:subject_label               "Holotype" ;
+        sssom:object_label                "holotype" ;
+        sssom:object_source               <http://rs.gbif.org/vocabulary/gbif/type_status> ;
+        sssom:mapping_justification       semapv:ManualMappingCuration ;
+        sssom:author_id                   orcid:0000-0002-5819-9134
+    ] , [
+        a                                 owl:Axiom ;
+        owl:annotatedSource               tst:lectotype ;
+        owl:annotatedProperty             skos:exactMatch ;
+        owl:annotatedTarget               gbifts:lectotype ;
+        sssom:subject_label               "Lectotype" ;
+        sssom:object_label                "lectotype" ;
+        sssom:object_source               <http://rs.gbif.org/vocabulary/gbif/type_status> ;
+        sssom:mapping_justification       semapv:ManualMappingCuration ;
+        sssom:author_id                   orcid:0000-0002-5819-9134
+    ] , [
+        a                                 owl:Axiom ;
+        owl:annotatedSource               tst:neotype ;
+        owl:annotatedProperty             skos:exactMatch ;
+        owl:annotatedTarget               gbifts:neotype ;
+        sssom:subject_label               "Neotype" ;
+        sssom:object_label                "neotype" ;
+        sssom:object_source               <http://rs.gbif.org/vocabulary/gbif/type_status> ;
+        sssom:mapping_justification       semapv:ManualMappingCuration ;
+        sssom:author_id                   orcid:0000-0002-5819-9134
+    ] , [
+        a                                 owl:Axiom ;
+        owl:annotatedSource               tst:syntype ;
+        owl:annotatedProperty             skos:exactMatch ;
+        owl:annotatedTarget               gbifts:syntype ;
+        sssom:subject_label               "Syntype" ;
+        sssom:object_label                "syntype" ;
+        sssom:object_source               <http://rs.gbif.org/vocabulary/gbif/type_status> ;
+        sssom:mapping_justification       semapv:ManualMappingCuration ;
+        sssom:author_id                   orcid:0000-0002-5819-9134
+    ] , [
+        a                                 owl:Axiom ;
+        owl:annotatedSource               tst:epitype ;
+        owl:annotatedProperty             skos:exactMatch ;
+        owl:annotatedTarget               gbifts:epitype ;
+        sssom:subject_label               "Epitype" ;
+        sssom:object_label                "epitype" ;
+        sssom:object_source               <http://rs.gbif.org/vocabulary/gbif/type_status> ;
+        sssom:mapping_justification       semapv:ManualMappingCuration ;
+        sssom:author_id                   orcid:0000-0002-5819-9134
+    ] , [
+        a                                 owl:Axiom ;
+        owl:annotatedSource               tst:isolectotype ;
+        owl:annotatedProperty             skos:exactMatch ;
+        owl:annotatedTarget               gbifts:isolectotype ;
+        sssom:subject_label               "Isolectotype" ;
+        sssom:object_label                "isolectotype" ;
+        sssom:object_source               <http://rs.gbif.org/vocabulary/gbif/type_status> ;
+        sssom:mapping_justification       semapv:ManualMappingCuration ;
+        sssom:author_id                   orcid:0000-0002-5819-9134
+    ] , [
+        a                                 owl:Axiom ;
+        owl:annotatedSource               tst:isoneotype ;
+        owl:annotatedProperty             skos:exactMatch ;
+        owl:annotatedTarget               gbifts:isoneotype ;
+        sssom:subject_label               "Isoneotype" ;
+        sssom:object_label                "isoneotype" ;
+        sssom:object_source               <http://rs.gbif.org/vocabulary/gbif/type_status> ;
+        sssom:mapping_justification       semapv:ManualMappingCuration ;
+        sssom:author_id                   orcid:0000-0002-5819-9134
+    ] , [
+        a                                 owl:Axiom ;
+        owl:annotatedSource               tst:isosyntype ;
+        owl:annotatedProperty             skos:exactMatch ;
+        owl:annotatedTarget               gbifts:isosyntype ;
+        sssom:subject_label               "Isosyntype" ;
+        sssom:object_label                "isosyntype" ;
+        sssom:object_source               <http://rs.gbif.org/vocabulary/gbif/type_status> ;
+        sssom:mapping_justification       semapv:ManualMappingCuration ;
+        sssom:author_id                   orcid:0000-0002-5819-9134
+    ] , [
+        a                                 owl:Axiom ;
+        owl:annotatedSource               tst:isotype ;
+        owl:annotatedProperty             skos:exactMatch ;
+        owl:annotatedTarget               gbifts:isotype ;
+        sssom:subject_label               "Isotype" ;
+        sssom:object_label                "isotype" ;
+        sssom:object_source               <http://rs.gbif.org/vocabulary/gbif/type_status> ;
+        sssom:mapping_justification       semapv:ManualMappingCuration ;
+        sssom:author_id                   orcid:0000-0002-5819-9134
+    ] , [
+        a                                 owl:Axiom ;
+        owl:annotatedSource               tst:paralectotype ;
+        owl:annotatedProperty             skos:exactMatch ;
+        owl:annotatedTarget               gbifts:paralectotype ;
+        sssom:subject_label               "Paralectotype" ;
+        sssom:object_label                "paralectotype" ;
+        sssom:object_source               <http://rs.gbif.org/vocabulary/gbif/type_status> ;
+        sssom:mapping_justification       semapv:ManualMappingCuration ;
+        sssom:author_id                   orcid:0000-0002-5819-9134
+    ] , [
+        a                                 owl:Axiom ;
+        owl:annotatedSource               tst:paratype ;
+        owl:annotatedProperty             skos:exactMatch ;
+        owl:annotatedTarget               gbifts:paratype ;
+        sssom:subject_label               "Paratype" ;
+        sssom:object_label                "paratype" ;
+        sssom:object_source               <http://rs.gbif.org/vocabulary/gbif/type_status> ;
+        sssom:mapping_justification       semapv:ManualMappingCuration ;
+        sssom:author_id                   orcid:0000-0002-5819-9134
+    ] , [
+        a                                 owl:Axiom ;
+        owl:annotatedSource               tst:original-material ;
+        owl:annotatedProperty             skos:closeMatch ;
+        owl:annotatedTarget               gbifts:originalmaterial ;
+        sssom:subject_label               "Original material" ;
+        sssom:object_label                "originalmaterial" ;
+        sssom:object_source               <http://rs.gbif.org/vocabulary/gbif/type_status> ;
+        sssom:mapping_justification       semapv:ManualMappingCuration ;
+        sssom:author_id                   orcid:0000-0002-5819-9134 ;
+        sssom:comment                     "GBIF definition ('type-suspicious material') is narrower than ICN Art. 9.4 original material."
+    ] , [
+        a                                 owl:Axiom ;
+        owl:annotatedSource               tst:type ;
+        owl:annotatedProperty             skos:exactMatch ;
+        owl:annotatedTarget               gbifts:type ;
+        sssom:subject_label               "Type" ;
+        sssom:object_label                "type" ;
+        sssom:object_source               <http://rs.gbif.org/vocabulary/gbif/type_status> ;
+        sssom:mapping_justification       semapv:ManualMappingCuration ;
+        sssom:author_id                   orcid:0000-0002-5819-9134
+    ] , [
+        a                                 owl:Axiom ;
+        owl:annotatedSource               tst:type-genus ;
+        owl:annotatedProperty             skos:exactMatch ;
+        owl:annotatedTarget               gbifts:typeGenus ;
+        sssom:subject_label               "Type genus" ;
+        sssom:object_label                "typeGenus" ;
+        sssom:object_source               <http://rs.gbif.org/vocabulary/gbif/type_status> ;
+        sssom:mapping_justification       semapv:ManualMappingCuration ;
+        sssom:author_id                   orcid:0000-0002-5819-9134
+    ] , [
+        a                                 owl:Axiom ;
+        owl:annotatedSource               tst:type-species ;
+        owl:annotatedProperty             skos:exactMatch ;
+        owl:annotatedTarget               gbifts:typeSpecies ;
+        sssom:subject_label               "Type species" ;
+        sssom:object_label                "typeSpecies" ;
+        sssom:object_source               <http://rs.gbif.org/vocabulary/gbif/type_status> ;
+        sssom:mapping_justification       semapv:ManualMappingCuration ;
+        sssom:author_id                   orcid:0000-0002-5819-9134
+    ] , [
+        a                                 owl:Axiom ;
+        owl:annotatedSource               tst:ex-epitype ;
+        owl:annotatedProperty             skos:exactMatch ;
+        owl:annotatedTarget               gbifts:exepitype ;
+        sssom:subject_label               "Ex-epitype" ;
+        sssom:object_label                "exepitype" ;
+        sssom:object_source               <http://rs.gbif.org/vocabulary/gbif/type_status> ;
+        sssom:mapping_justification       semapv:ManualMappingCuration ;
+        sssom:author_id                   orcid:0000-0002-5819-9134
+    ] , [
+        a                                 owl:Axiom ;
+        owl:annotatedSource               tst:ex-holotype ;
+        owl:annotatedProperty             skos:exactMatch ;
+        owl:annotatedTarget               gbifts:exholotype ;
+        sssom:subject_label               "Ex-holotype" ;
+        sssom:object_label                "exholotype" ;
+        sssom:object_source               <http://rs.gbif.org/vocabulary/gbif/type_status> ;
+        sssom:mapping_justification       semapv:ManualMappingCuration ;
+        sssom:author_id                   orcid:0000-0002-5819-9134
+    ] , [
+        a                                 owl:Axiom ;
+        owl:annotatedSource               tst:ex-isotype ;
+        owl:annotatedProperty             skos:exactMatch ;
+        owl:annotatedTarget               gbifts:exisotype ;
+        sssom:subject_label               "Ex-isotype" ;
+        sssom:object_label                "exisotype" ;
+        sssom:object_source               <http://rs.gbif.org/vocabulary/gbif/type_status> ;
+        sssom:mapping_justification       semapv:ManualMappingCuration ;
+        sssom:author_id                   orcid:0000-0002-5819-9134
+    ] , [
+        a                                 owl:Axiom ;
+        owl:annotatedSource               tst:ex-lectotype ;
+        owl:annotatedProperty             skos:exactMatch ;
+        owl:annotatedTarget               gbifts:exlectotype ;
+        sssom:subject_label               "Ex-lectotype" ;
+        sssom:object_label                "exlectotype" ;
+        sssom:object_source               <http://rs.gbif.org/vocabulary/gbif/type_status> ;
+        sssom:mapping_justification       semapv:ManualMappingCuration ;
+        sssom:author_id                   orcid:0000-0002-5819-9134
+    ] , [
+        a                                 owl:Axiom ;
+        owl:annotatedSource               tst:ex-neotype ;
+        owl:annotatedProperty             skos:exactMatch ;
+        owl:annotatedTarget               gbifts:exneotype ;
+        sssom:subject_label               "Ex-neotype" ;
+        sssom:object_label                "exneotype" ;
+        sssom:object_source               <http://rs.gbif.org/vocabulary/gbif/type_status> ;
+        sssom:mapping_justification       semapv:ManualMappingCuration ;
+        sssom:author_id                   orcid:0000-0002-5819-9134
+    ] , [
+        a                                 owl:Axiom ;
+        owl:annotatedSource               tst:ex-syntype ;
+        owl:annotatedProperty             skos:closeMatch ;
+        owl:annotatedTarget               gbifts:exsyntype ;
+        sssom:subject_label               "Ex-syntype" ;
+        sssom:object_label                "exsyntype" ;
+        sssom:object_source               <http://rs.gbif.org/vocabulary/gbif/type_status> ;
+        sssom:mapping_justification       semapv:ManualMappingCuration ;
+        sssom:author_id                   orcid:0000-0002-5819-9134 ;
+        sssom:comment                     "GBIF definition says 'derived from neotype material' (copy error); the term itself corresponds."
+    ] , [
+        a                                 owl:Axiom ;
+        owl:annotatedSource               tst:ex-type ;
+        owl:annotatedProperty             skos:exactMatch ;
+        owl:annotatedTarget               gbifts:extype ;
+        sssom:subject_label               "Ex-type" ;
+        sssom:object_label                "extype" ;
+        sssom:object_source               <http://rs.gbif.org/vocabulary/gbif/type_status> ;
+        sssom:mapping_justification       semapv:ManualMappingCuration ;
+        sssom:author_id                   orcid:0000-0002-5819-9134
+    ] , [
+        a                                 owl:Axiom ;
+        owl:annotatedSource               tst:allotype ;
+        owl:annotatedProperty             skos:exactMatch ;
+        owl:annotatedTarget               gbifts:allotype ;
+        sssom:subject_label               "Allotype" ;
+        sssom:object_label                "allotype" ;
+        sssom:object_source               <http://rs.gbif.org/vocabulary/gbif/type_status> ;
+        sssom:mapping_justification       semapv:ManualMappingCuration ;
+        sssom:author_id                   orcid:0000-0002-5819-9134
+    ] , [
+        a                                 owl:Axiom ;
+        owl:annotatedSource               tst:topotype ;
+        owl:annotatedProperty             skos:exactMatch ;
+        owl:annotatedTarget               gbifts:topotype ;
+        sssom:subject_label               "Topotype" ;
+        sssom:object_label                "topotype" ;
+        sssom:object_source               <http://rs.gbif.org/vocabulary/gbif/type_status> ;
+        sssom:mapping_justification       semapv:ManualMappingCuration ;
+        sssom:author_id                   orcid:0000-0002-5819-9134
+    ] , [
+        a                                 owl:Axiom ;
+        owl:annotatedSource               tst:cotype ;
+        owl:annotatedProperty             skos:exactMatch ;
+        owl:annotatedTarget               gbifts:cotype ;
+        sssom:subject_label               "Cotype" ;
+        sssom:object_label                "cotype" ;
+        sssom:object_source               <http://rs.gbif.org/vocabulary/gbif/type_status> ;
+        sssom:mapping_justification       semapv:ManualMappingCuration ;
+        sssom:author_id                   orcid:0000-0002-5819-9134
+    ] , [
+        a                                 owl:Axiom ;
+        owl:annotatedSource               tst:allolectotype ;
+        owl:annotatedProperty             skos:exactMatch ;
+        owl:annotatedTarget               gbifts:allolectotype ;
+        sssom:subject_label               "Allolectotype" ;
+        sssom:object_label                "allolectotype" ;
+        sssom:object_source               <http://rs.gbif.org/vocabulary/gbif/type_status> ;
+        sssom:mapping_justification       semapv:ManualMappingCuration ;
+        sssom:author_id                   orcid:0000-0002-5819-9134
+    ] , [
+        a                                 owl:Axiom ;
+        owl:annotatedSource               tst:alloneotype ;
+        owl:annotatedProperty             skos:exactMatch ;
+        owl:annotatedTarget               gbifts:alloneotype ;
+        sssom:subject_label               "Alloneotype" ;
+        sssom:object_label                "alloneotype" ;
+        sssom:object_source               <http://rs.gbif.org/vocabulary/gbif/type_status> ;
+        sssom:mapping_justification       semapv:ManualMappingCuration ;
+        sssom:author_id                   orcid:0000-0002-5819-9134
+    ] , [
+        a                                 owl:Axiom ;
+        owl:annotatedSource               tst:ex-paratype ;
+        owl:annotatedProperty             skos:exactMatch ;
+        owl:annotatedTarget               gbifts:exparatype ;
+        sssom:subject_label               "Ex-paratype" ;
+        sssom:object_label                "exparatype" ;
+        sssom:object_source               <http://rs.gbif.org/vocabulary/gbif/type_status> ;
+        sssom:mapping_justification       semapv:ManualMappingCuration ;
+        sssom:author_id                   orcid:0000-0002-5819-9134
+    ] , [
+        a                                 owl:Axiom ;
+        owl:annotatedSource               tst:iconotype ;
+        owl:annotatedProperty             skos:closeMatch ;
+        owl:annotatedTarget               gbifts:iconotype ;
+        sssom:subject_label               "Iconotype" ;
+        sssom:object_label                "iconotype" ;
+        sssom:object_source               <http://rs.gbif.org/vocabulary/gbif/type_status> ;
+        sssom:mapping_justification       semapv:ManualMappingCuration ;
+        sssom:author_id                   orcid:0000-0002-5819-9134 ;
+        sssom:comment                     "This vocabulary also covers an illustration serving as a type; GBIF limits it to an image of a type specimen."
+    ] , [
+        a                                 owl:Axiom ;
+        owl:annotatedSource               tst:notatype ;
+        owl:annotatedProperty             skos:exactMatch ;
+        owl:annotatedTarget               gbifts:notatype ;
+        sssom:subject_label               "Notatype" ;
+        sssom:object_label                "notatype" ;
+        sssom:object_source               <http://rs.gbif.org/vocabulary/gbif/type_status> ;
+        sssom:mapping_justification       semapv:ManualMappingCuration ;
+        sssom:author_id                   orcid:0000-0002-5819-9134
+    ] , [
+        a                                 owl:Axiom ;
+        owl:annotatedSource               tst:paraneotype ;
+        owl:annotatedProperty             skos:closeMatch ;
+        owl:annotatedTarget               gbifts:paraneotype ;
+        sssom:subject_label               "Paraneotype" ;
+        sssom:object_label                "paraneotype" ;
+        sssom:object_source               <http://rs.gbif.org/vocabulary/gbif/type_status> ;
+        sssom:mapping_justification       semapv:ManualMappingCuration ;
+        sssom:author_id                   orcid:0000-0002-5819-9134 ;
+        sssom:comment                     "GBIF definition ('syntype series ... other than the neotype') does not match how the term is used."
+    ] , [
+        a                                 owl:Axiom ;
+        owl:annotatedSource               tst:plastoholotype ;
+        owl:annotatedProperty             skos:exactMatch ;
+        owl:annotatedTarget               gbifts:plastoholotype ;
+        sssom:subject_label               "Plastoholotype" ;
+        sssom:object_label                "plastoholotype" ;
+        sssom:object_source               <http://rs.gbif.org/vocabulary/gbif/type_status> ;
+        sssom:mapping_justification       semapv:ManualMappingCuration ;
+        sssom:author_id                   orcid:0000-0002-5819-9134
+    ] , [
+        a                                 owl:Axiom ;
+        owl:annotatedSource               tst:plastoisotype ;
+        owl:annotatedProperty             skos:exactMatch ;
+        owl:annotatedTarget               gbifts:plastoisotype ;
+        sssom:subject_label               "Plastoisotype" ;
+        sssom:object_label                "plastoisotype" ;
+        sssom:object_source               <http://rs.gbif.org/vocabulary/gbif/type_status> ;
+        sssom:mapping_justification       semapv:ManualMappingCuration ;
+        sssom:author_id                   orcid:0000-0002-5819-9134
+    ] , [
+        a                                 owl:Axiom ;
+        owl:annotatedSource               tst:plastolectotype ;
+        owl:annotatedProperty             skos:exactMatch ;
+        owl:annotatedTarget               gbifts:plastolectotype ;
+        sssom:subject_label               "Plastolectotype" ;
+        sssom:object_label                "plastolectotype" ;
+        sssom:object_source               <http://rs.gbif.org/vocabulary/gbif/type_status> ;
+        sssom:mapping_justification       semapv:ManualMappingCuration ;
+        sssom:author_id                   orcid:0000-0002-5819-9134
+    ] , [
+        a                                 owl:Axiom ;
+        owl:annotatedSource               tst:plastoneotype ;
+        owl:annotatedProperty             skos:exactMatch ;
+        owl:annotatedTarget               gbifts:plastoneotype ;
+        sssom:subject_label               "Plastoneotype" ;
+        sssom:object_label                "plastoneotype" ;
+        sssom:object_source               <http://rs.gbif.org/vocabulary/gbif/type_status> ;
+        sssom:mapping_justification       semapv:ManualMappingCuration ;
+        sssom:author_id                   orcid:0000-0002-5819-9134
+    ] , [
+        a                                 owl:Axiom ;
+        owl:annotatedSource               tst:plastoparatype ;
+        owl:annotatedProperty             skos:exactMatch ;
+        owl:annotatedTarget               gbifts:plastoparatype ;
+        sssom:subject_label               "Plastoparatype" ;
+        sssom:object_label                "plastoparatype" ;
+        sssom:object_source               <http://rs.gbif.org/vocabulary/gbif/type_status> ;
+        sssom:mapping_justification       semapv:ManualMappingCuration ;
+        sssom:author_id                   orcid:0000-0002-5819-9134
+    ] , [
+        a                                 owl:Axiom ;
+        owl:annotatedSource               tst:plastosyntype ;
+        owl:annotatedProperty             skos:exactMatch ;
+        owl:annotatedTarget               gbifts:plastosyntype ;
+        sssom:subject_label               "Plastosyntype" ;
+        sssom:object_label                "plastosyntype" ;
+        sssom:object_source               <http://rs.gbif.org/vocabulary/gbif/type_status> ;
+        sssom:mapping_justification       semapv:ManualMappingCuration ;
+        sssom:author_id                   orcid:0000-0002-5819-9134
+    ] , [
+        a                                 owl:Axiom ;
+        owl:annotatedSource               tst:plastotype ;
+        owl:annotatedProperty             skos:exactMatch ;
+        owl:annotatedTarget               gbifts:plastotype ;
+        sssom:subject_label               "Plastotype" ;
+        sssom:object_label                "plastotype" ;
+        sssom:object_source               <http://rs.gbif.org/vocabulary/gbif/type_status> ;
+        sssom:mapping_justification       semapv:ManualMappingCuration ;
+        sssom:author_id                   orcid:0000-0002-5819-9134
+    ] , [
+        a                                 owl:Axiom ;
+        owl:annotatedSource               tst:secondary-type ;
+        owl:annotatedProperty             skos:exactMatch ;
+        owl:annotatedTarget               gbifts:secondarytype ;
+        sssom:subject_label               "Secondary type" ;
+        sssom:object_label                "secondarytype" ;
+        sssom:object_source               <http://rs.gbif.org/vocabulary/gbif/type_status> ;
+        sssom:mapping_justification       semapv:ManualMappingCuration ;
+        sssom:author_id                   orcid:0000-0002-5819-9134
+    ] , [
+        a                                 owl:Axiom ;
+        owl:annotatedSource               tst:supplementary-type ;
+        owl:annotatedProperty             skos:exactMatch ;
+        owl:annotatedTarget               gbifts:supplementarytype ;
+        sssom:subject_label               "Supplementary type" ;
+        sssom:object_label                "supplementarytype" ;
+        sssom:object_source               <http://rs.gbif.org/vocabulary/gbif/type_status> ;
+        sssom:mapping_justification       semapv:ManualMappingCuration ;
+        sssom:author_id                   orcid:0000-0002-5819-9134
+    ] .

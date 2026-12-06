@@ -1,0 +1,217 @@
+# Type Status — SKOS Mappings
+# Source: TypeStatusTerms.xlsx
+# Generated: 2026-10-29
+#
+# This file contains only SKOS match triples.
+# The main vocabulary file carries full concept metadata.
+
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+# ============================================================================
+# Mappings
+# ============================================================================
+
+<https://kos.geospecimens.org/def/type-status/allolectotype>
+    a                   skos:Concept ;
+    skos:prefLabel      "Allolectotype"@en ;
+    skos:exactMatch     <http://rs.gbif.org/vocabulary/gbif/type_status/allolectotype> .
+
+<https://kos.geospecimens.org/def/type-status/alloneotype>
+    a                   skos:Concept ;
+    skos:prefLabel      "Alloneotype"@en ;
+    skos:exactMatch     <http://rs.gbif.org/vocabulary/gbif/type_status/alloneotype> .
+
+<https://kos.geospecimens.org/def/type-status/allotype>
+    a                   skos:Concept ;
+    skos:prefLabel      "Allotype"@en ;
+    skos:exactMatch     <http://rs.gbif.org/vocabulary/gbif/type_status/allotype> .
+
+<https://kos.geospecimens.org/def/type-status/cotype>
+    a                   skos:Concept ;
+    skos:prefLabel      "Cotype"@en ;
+    skos:exactMatch     <http://rs.gbif.org/vocabulary/gbif/type_status/cotype> .
+
+<https://kos.geospecimens.org/def/type-status/epitype>
+    a                   skos:Concept ;
+    skos:prefLabel      "Epitype"@en ;
+    skos:exactMatch     <http://rs.gbif.org/vocabulary/gbif/type_status/epitype> .
+
+<https://kos.geospecimens.org/def/type-status/ex-epitype>
+    a                   skos:Concept ;
+    skos:prefLabel      "Ex-epitype"@en ;
+    skos:exactMatch     <http://rs.gbif.org/vocabulary/gbif/type_status/exepitype> .
+
+<https://kos.geospecimens.org/def/type-status/ex-holotype>
+    a                   skos:Concept ;
+    skos:prefLabel      "Ex-holotype"@en ;
+    skos:exactMatch     <http://rs.gbif.org/vocabulary/gbif/type_status/exholotype> .
+
+<https://kos.geospecimens.org/def/type-status/ex-isotype>
+    a                   skos:Concept ;
+    skos:prefLabel      "Ex-isotype"@en ;
+    skos:exactMatch     <http://rs.gbif.org/vocabulary/gbif/type_status/exisotype> .
+
+<https://kos.geospecimens.org/def/type-status/ex-lectotype>
+    a                   skos:Concept ;
+    skos:prefLabel      "Ex-lectotype"@en ;
+    skos:exactMatch     <http://rs.gbif.org/vocabulary/gbif/type_status/exlectotype> .
+
+<https://kos.geospecimens.org/def/type-status/ex-neotype>
+    a                   skos:Concept ;
+    skos:prefLabel      "Ex-neotype"@en ;
+    skos:exactMatch     <http://rs.gbif.org/vocabulary/gbif/type_status/exneotype> .
+
+<https://kos.geospecimens.org/def/type-status/ex-paratype>
+    a                   skos:Concept ;
+    skos:prefLabel      "Ex-paratype"@en ;
+    skos:exactMatch     <http://rs.gbif.org/vocabulary/gbif/type_status/exparatype> .
+
+<https://kos.geospecimens.org/def/type-status/ex-syntype>
+    a                   skos:Concept ;
+    skos:prefLabel      "Ex-syntype"@en ;
+    skos:closeMatch     <http://rs.gbif.org/vocabulary/gbif/type_status/exsyntype> .
+
+<https://kos.geospecimens.org/def/type-status/ex-type>
+    a                   skos:Concept ;
+    skos:prefLabel      "Ex-type"@en ;
+    skos:exactMatch     <http://rs.gbif.org/vocabulary/gbif/type_status/extype> .
+
+<https://kos.geospecimens.org/def/type-status/hapantotype>
+    a                   skos:Concept ;
+    skos:prefLabel      "Hapantotype"@en ;
+    skos:exactMatch     <http://rs.gbif.org/vocabulary/gbif/type_status/hapantotype> .
+
+<https://kos.geospecimens.org/def/type-status/holotype>
+    a                   skos:Concept ;
+    skos:prefLabel      "Holotype"@en ;
+    skos:exactMatch     <http://rs.gbif.org/vocabulary/gbif/type_status/holotype> .
+
+<https://kos.geospecimens.org/def/type-status/iconotype>
+    a                   skos:Concept ;
+    skos:prefLabel      "Iconotype"@en ;
+    skos:closeMatch     <http://rs.gbif.org/vocabulary/gbif/type_status/iconotype> .
+
+<https://kos.geospecimens.org/def/type-status/isolectotype>
+    a                   skos:Concept ;
+    skos:prefLabel      "Isolectotype"@en ;
+    skos:exactMatch     <http://rs.gbif.org/vocabulary/gbif/type_status/isolectotype> .
+
+<https://kos.geospecimens.org/def/type-status/isoneotype>
+    a                   skos:Concept ;
+    skos:prefLabel      "Isoneotype"@en ;
+    skos:exactMatch     <http://rs.gbif.org/vocabulary/gbif/type_status/isoneotype> .
+
+<https://kos.geospecimens.org/def/type-status/isosyntype>
+    a                   skos:Concept ;
+    skos:prefLabel      "Isosyntype"@en ;
+    skos:exactMatch     <http://rs.gbif.org/vocabulary/gbif/type_status/isosyntype> .
+
+<https://kos.geospecimens.org/def/type-status/isotype>
+    a                   skos:Concept ;
+    skos:prefLabel      "Isotype"@en ;
+    skos:exactMatch     <http://rs.gbif.org/vocabulary/gbif/type_status/isotype> .
+
+<https://kos.geospecimens.org/def/type-status/lectotype>
+    a                   skos:Concept ;
+    skos:prefLabel      "Lectotype"@en ;
+    skos:exactMatch     <http://rs.gbif.org/vocabulary/gbif/type_status/lectotype> .
+
+<https://kos.geospecimens.org/def/type-status/neotype>
+    a                   skos:Concept ;
+    skos:prefLabel      "Neotype"@en ;
+    skos:exactMatch     <http://rs.gbif.org/vocabulary/gbif/type_status/neotype> .
+
+<https://kos.geospecimens.org/def/type-status/notatype>
+    a                   skos:Concept ;
+    skos:prefLabel      "Notatype"@en ;
+    skos:exactMatch     <http://rs.gbif.org/vocabulary/gbif/type_status/notatype> .
+
+<https://kos.geospecimens.org/def/type-status/original-material>
+    a                   skos:Concept ;
+    skos:prefLabel      "Original material"@en ;
+    skos:closeMatch     <http://rs.gbif.org/vocabulary/gbif/type_status/originalmaterial> .
+
+<https://kos.geospecimens.org/def/type-status/paralectotype>
+    a                   skos:Concept ;
+    skos:prefLabel      "Paralectotype"@en ;
+    skos:exactMatch     <http://rs.gbif.org/vocabulary/gbif/type_status/paralectotype> .
+
+<https://kos.geospecimens.org/def/type-status/paraneotype>
+    a                   skos:Concept ;
+    skos:prefLabel      "Paraneotype"@en ;
+    skos:closeMatch     <http://rs.gbif.org/vocabulary/gbif/type_status/paraneotype> .
+
+<https://kos.geospecimens.org/def/type-status/paratype>
+    a                   skos:Concept ;
+    skos:prefLabel      "Paratype"@en ;
+    skos:exactMatch     <http://rs.gbif.org/vocabulary/gbif/type_status/paratype> .
+
+<https://kos.geospecimens.org/def/type-status/plastoholotype>
+    a                   skos:Concept ;
+    skos:prefLabel      "Plastoholotype"@en ;
+    skos:exactMatch     <http://rs.gbif.org/vocabulary/gbif/type_status/plastoholotype> .
+
+<https://kos.geospecimens.org/def/type-status/plastoisotype>
+    a                   skos:Concept ;
+    skos:prefLabel      "Plastoisotype"@en ;
+    skos:exactMatch     <http://rs.gbif.org/vocabulary/gbif/type_status/plastoisotype> .
+
+<https://kos.geospecimens.org/def/type-status/plastolectotype>
+    a                   skos:Concept ;
+    skos:prefLabel      "Plastolectotype"@en ;
+    skos:exactMatch     <http://rs.gbif.org/vocabulary/gbif/type_status/plastolectotype> .
+
+<https://kos.geospecimens.org/def/type-status/plastoneotype>
+    a                   skos:Concept ;
+    skos:prefLabel      "Plastoneotype"@en ;
+    skos:exactMatch     <http://rs.gbif.org/vocabulary/gbif/type_status/plastoneotype> .
+
+<https://kos.geospecimens.org/def/type-status/plastoparatype>
+    a                   skos:Concept ;
+    skos:prefLabel      "Plastoparatype"@en ;
+    skos:exactMatch     <http://rs.gbif.org/vocabulary/gbif/type_status/plastoparatype> .
+
+<https://kos.geospecimens.org/def/type-status/plastosyntype>
+    a                   skos:Concept ;
+    skos:prefLabel      "Plastosyntype"@en ;
+    skos:exactMatch     <http://rs.gbif.org/vocabulary/gbif/type_status/plastosyntype> .
+
+<https://kos.geospecimens.org/def/type-status/plastotype>
+    a                   skos:Concept ;
+    skos:prefLabel      "Plastotype"@en ;
+    skos:exactMatch     <http://rs.gbif.org/vocabulary/gbif/type_status/plastotype> .
+
+<https://kos.geospecimens.org/def/type-status/secondary-type>
+    a                   skos:Concept ;
+    skos:prefLabel      "Secondary type"@en ;
+    skos:exactMatch     <http://rs.gbif.org/vocabulary/gbif/type_status/secondarytype> .
+
+<https://kos.geospecimens.org/def/type-status/supplementary-type>
+    a                   skos:Concept ;
+    skos:prefLabel      "Supplementary type"@en ;
+    skos:exactMatch     <http://rs.gbif.org/vocabulary/gbif/type_status/supplementarytype> .
+
+<https://kos.geospecimens.org/def/type-status/syntype>
+    a                   skos:Concept ;
+    skos:prefLabel      "Syntype"@en ;
+    skos:exactMatch     <http://rs.gbif.org/vocabulary/gbif/type_status/syntype> .
+
+<https://kos.geospecimens.org/def/type-status/topotype>
+    a                   skos:Concept ;
+    skos:prefLabel      "Topotype"@en ;
+    skos:exactMatch     <http://rs.gbif.org/vocabulary/gbif/type_status/topotype> .
+
+<https://kos.geospecimens.org/def/type-status/type>
+    a                   skos:Concept ;
+    skos:prefLabel      "Type"@en ;
+    skos:exactMatch     <http://rs.gbif.org/vocabulary/gbif/type_status/type> .
+
+<https://kos.geospecimens.org/def/type-status/type-genus>
+    a                   skos:Concept ;
+    skos:prefLabel      "Type genus"@en ;
+    skos:exactMatch     <http://rs.gbif.org/vocabulary/gbif/type_status/typeGenus> .
+
+<https://kos.geospecimens.org/def/type-status/type-species>
+    a                   skos:Concept ;
+    skos:prefLabel      "Type species"@en ;
+    skos:exactMatch     <http://rs.gbif.org/vocabulary/gbif/type_status/typeSpecies> .

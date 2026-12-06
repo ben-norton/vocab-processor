@@ -1,0 +1,75 @@
+property,entity,data_type,required,description,rdf_property,sql_column,found_in
+id,classification item,integer,yes,"Surrogate primary key. Sequential, generated at table creation.",dct:identifier (via concept IRI),id,meteorite_classification.csv; additional_classifications.csv; meteorite_data_dictionary.csv; meteorite-classification.xlsx; create_meteorite_classifications.sql
+uuid,classification item,char(36),no,Universally unique identifier for the row (registry convention).,,uuid,create_meteorite_classifications.sql; create_rock_classifications.sql; create_mineral_names.sql
+parent_id,classification item,integer,no,Self-referencing foreign key to the parent item; empty only for the root (Meteorites).,skos:broader; xkos:specializes,parent_id,meteorite_classification.csv; additional_classifications.csv; meteorite_data_dictionary.csv; meteorite-classification.xlsx; create_meteorite_classifications.sql; create_mineral_names.sql
+parent,classification item,string,no,Name of the parent item (convenience label; duplicates parent_id).,,,additional_classifications.csv; meteorite-classification.xlsx
+narrower,classification item,IRI,no,Inverse of parent_id: child items of this item.,skos:narrower; xkos:generalizes,(self-join on parent_id),meteorite-classification.ttl; create_meteorite_classifications.sql
+rank,classification item,string,yes,"Hierarchy level from Fig. 1 rows. One of: root, division, class, clan, group, subgroup.",skos:member (from xkos:ClassificationLevel),rank,meteorite_classification.csv; additional_classifications.csv; meteorite_data_dictionary.csv; meteorite-classification.xlsx; meteorite-classification.ttl; create_meteorite_classifications.sql
+rank_uri,classification item,IRI,no,URI of the rank concept in the rank scheme ({base_iri}/rank/{rank}).,xkos:organizedBy (on level),rank_uri,meteorite-classification.ttl; create_meteorite_classifications.sql
+code,classification item,string,yes,Short label/abbreviation as printed in the Fig. 1 box (e.g. an iron group or clan code).,skos:notation,classification_code,meteorite_classification.csv; additional_classifications.csv; meteorite_data_dictionary.csv; meteorite-classification.xlsx; meteorite-classification.ttl; create_meteorite_classifications.sql; create_rock_classifications.sql
+name,classification item,string,yes,Expanded or descriptive name for the node.,skos:prefLabel,name,meteorite_classification.csv; additional_classifications.csv; meteorite_data_dictionary.csv; meteorite-classification.xlsx; meteorite-classification.ttl; create_meteorite_classifications.sql
+concept_uri,classification item,IRI,no,Concept IRI: concept_namespace plus a slug of name.,(subject IRI),concept_uri,meteorite_classification_scheme.csv; meteorite-classification.ttl; create_meteorite_classifications.sql
+concept_identifier,classification item,string,yes,Slug of name used as the concept's identifier literal.,dct:identifier,,meteorite-classification.ttl
+depth,classification item,integer,yes,Number of edges from the root; root = 0. Derived from parent_id chain.,,depth,meteorite_classification.csv; additional_classifications.csv; meteorite_data_dictionary.csv; meteorite-classification.xlsx; create_meteorite_classifications.sql
+materialized_path,classification item,string,yes,"Slash-delimited chain of ids from root to node, with leading and trailing '/'. Supports prefix descendant queries.",,materialized_path,meteorite_classification.csv; additional_classifications.csv; meteorite_data_dictionary.csv; meteorite-classification.xlsx; create_meteorite_classifications.sql
+path_labels,classification item,string,yes,Human-readable slash-delimited chain of codes from root to node.,,path_labels,meteorite_classification.csv; additional_classifications.csv; meteorite_data_dictionary.csv; meteorite-classification.xlsx; create_meteorite_classifications.sql
+description,classification item,string,yes,"Short prose description of the node, paraphrased from the cited source(s).",skos:definition,description,meteorite_classification.csv; additional_classifications.csv; meteorite_data_dictionary.csv; meteorite-classification.xlsx; meteorite-classification.ttl; create_meteorite_classifications.sql
+description_html,classification item,text,no,HTML-formatted rendering of description (registry convention).,,description_html,create_meteorite_classifications.sql; create_rock_classifications.sql
+source,classification item,string,yes,Primary literature source(s) for the description; short forms matched against meteorite_sources.csv.,dct:source,source,meteorite_classification.csv; additional_classifications.csv; meteorite_data_dictionary.csv; meteorite-classification.xlsx; meteorite-classification.ttl; create_meteorite_classifications.sql
+source_uri,classification item,IRI,no,Resolvable URI of the primary source (registry convention).,,source_uri,create_meteorite_classifications.sql; create_rock_classifications.sql
+notes,classification item,string,no,"Transcription/provenance notes (e.g. nodes connected directly to a division, or grouping connectors unlabeled in the figure).",skos:editorialNote,remarks,meteorite_classification.csv; additional_classifications.csv; meteorite_data_dictionary.csv; meteorite-classification.xlsx; meteorite-classification.ttl; create_meteorite_classifications.sql
+status,classification item,IRI,yes,Registry status of the concept (scheme-level status value applied to every concept).,reg:status,,meteorite_classification_scheme.csv; meteorite-classification.ttl
+in_scheme,classification item,IRI,yes,Scheme the concept belongs to.,skos:inScheme; uneskos:memberOf,classification_system_id,meteorite-classification.ttl; create_meteorite_classifications.sql
+top_concept_of,classification item,IRI,no,Set on the root concept only.,skos:topConceptOf,,meteorite-classification.ttl
+classification_system_id,classification item,integer,no,Foreign key to the classification_systems table.,,classification_system_id,create_meteorite_classifications.sql; create_rock_classifications.sql
+created_at,classification item,timestamp,no,Row creation timestamp (registry convention).,,created_at,create_meteorite_classifications.sql; create_rock_classifications.sql; create_mineral_names.sql
+updated_at,classification item,timestamp,no,Row update timestamp (registry convention).,,updated_at,create_meteorite_classifications.sql; create_rock_classifications.sql; create_mineral_names.sql
+ancestor_id,closure,integer,yes,Foreign key to meteorite_classification.id; an ancestor (or the node itself).,,,meteorite_closure.csv; meteorite_data_dictionary.csv
+descendant_id,closure,integer,yes,Foreign key to meteorite_classification.id; a descendant (or the node itself).,,,meteorite_closure.csv; meteorite_data_dictionary.csv
+depth (closure),closure,integer,yes,Number of edges from ancestor to descendant. 0 = self-reference (every node has one).,,,meteorite_closure.csv; meteorite_data_dictionary.csv
+cite_key,source,string,yes,Bibliography key; appended to reference_namespace to form the reference IRI.,(subject IRI),,meteorite_sources.csv; meteorite-classification.xlsx; meteorite-classification.ttl
+short_form,source,string,yes,Short citation matched against the item source column.,rdfs:label,,meteorite_sources.csv; meteorite-classification.xlsx; meteorite-classification.ttl
+full_citation,source,string,yes,Full bibliographic citation.,dct:bibliographicCitation,,meteorite_sources.csv; meteorite-classification.xlsx; meteorite-classification.ttl
+identifier,source,string,no,"DOI, ISBN or URL of the source.",dct:identifier,source_uri,meteorite_sources.csv; meteorite-classification.xlsx; meteorite-classification.ttl
+base_iri,scheme,IRI,yes,Base IRI (no trailing slash); other values reference it as {base_iri}.,,,meteorite_classification_scheme.csv; meteorite-classification.xlsx
+scheme_iri,scheme,IRI,yes,Main classification skos:ConceptScheme IRI.,(subject IRI),,meteorite_classification_scheme.csv; meteorite-classification.xlsx; meteorite-classification.ttl
+concept_namespace,scheme,IRI,yes,Concept IRI namespace.,,,meteorite_classification_scheme.csv; meteorite-classification.xlsx
+concept_prefix,scheme,string,yes,Turtle prefix for concept_namespace (mc).,,,meteorite_classification_scheme.csv; meteorite-classification.xlsx
+level_namespace,scheme,IRI,yes,xkos:ClassificationLevel IRI namespace.,,,meteorite_classification_scheme.csv; meteorite-classification.xlsx
+level_prefix,scheme,string,yes,Turtle prefix for level_namespace (mclvl).,,,meteorite_classification_scheme.csv; meteorite-classification.xlsx
+rank_namespace,scheme,IRI,yes,Rank concept IRI namespace; target of xkos:organizedBy.,,,meteorite_classification_scheme.csv; meteorite-classification.xlsx
+rank_prefix,scheme,string,yes,Turtle prefix for rank_namespace (mcrank).,,,meteorite_classification_scheme.csv; meteorite-classification.xlsx
+reference_namespace,scheme,IRI,yes,dct:BibliographicResource IRI namespace.,,,meteorite_classification_scheme.csv; meteorite-classification.xlsx
+reference_prefix,scheme,string,yes,Turtle prefix for reference_namespace (mcref).,,,meteorite_classification_scheme.csv; meteorite-classification.xlsx
+title,scheme,string,yes,Title of the main scheme.,dct:title,,meteorite_classification_scheme.csv; meteorite-classification.xlsx; meteorite-classification.ttl
+description (scheme),scheme,string,yes,Description of the main scheme.,dct:description,,meteorite_classification_scheme.csv; meteorite-classification.xlsx; meteorite-classification.ttl
+scheme_identifier,scheme,IRI,yes,Identifier of each scheme.,dct:identifier,,meteorite-classification.ttl
+source_reference,scheme,string,yes,cite_key used as the main scheme's source.,dct:source,,meteorite_classification_scheme.csv; meteorite-classification.xlsx; meteorite-classification.ttl
+creator_iri,scheme,IRI,yes,Creator of the main scheme.,dct:creator,,meteorite_classification_scheme.csv; meteorite-classification.xlsx; meteorite-classification.ttl
+language_iri,scheme,IRI,yes,Language of both schemes (EU language authority IRI).,dct:language,,meteorite_classification_scheme.csv; meteorite-classification.xlsx; meteorite-classification.ttl
+created,scheme,date,yes,Creation date of both schemes (YYYY-MM-DD).,dct:created,,meteorite_classification_scheme.csv; meteorite-classification.xlsx; meteorite-classification.ttl
+modified,scheme,date,yes,Modification date of both schemes (YYYY-MM-DD); blank uses the build date.,dct:modified,,meteorite_classification_scheme.csv; meteorite-classification.xlsx; meteorite-classification.ttl
+status (scheme),scheme,IRI,yes,Registry status of both schemes and every concept.,reg:status,,meteorite_classification_scheme.csv; meteorite-classification.xlsx; meteorite-classification.ttl
+publisher_iri,scheme,IRI,yes,Publisher of both schemes (typed foaf:Agent).,dct:publisher,,meteorite_classification_scheme.csv; meteorite-classification.xlsx; meteorite-classification.ttl
+has_top_concept,scheme,IRI,yes,Top concept(s) of the scheme.,skos:hasTopConcept,,meteorite-classification.ttl
+contains,scheme,IRI,yes,Enumeration of every item in the scheme.,uneskos:contains,,meteorite-classification.ttl
+number_of_levels,scheme,positiveInteger,yes,Number of classification levels in the scheme.,xkos:numberOfLevels,,meteorite-classification.ttl
+levels,scheme,rdf:List,yes,Ordered list of the scheme's classification levels.,xkos:levels,,meteorite-classification.ttl
+rank_scheme_iri,rank scheme,IRI,yes,Rank vocabulary skos:ConceptScheme IRI.,(subject IRI),,meteorite_classification_scheme.csv; meteorite-classification.xlsx; meteorite-classification.ttl
+rank_scheme_title,rank scheme,string,yes,Title of the rank scheme.,dct:title,,meteorite_classification_scheme.csv; meteorite-classification.xlsx; meteorite-classification.ttl
+rank_scheme_description,rank scheme,string,yes,Description of the rank scheme.,dct:description,,meteorite_classification_scheme.csv; meteorite-classification.xlsx; meteorite-classification.ttl
+rank_order,rank,integer,yes,"Order of the rank (1 = division ... 5 = subgroup).",skos:notation,,meteorite-classification.ttl
+rank_next,rank,IRI,no,Next (lower) rank.,xkos:next,,meteorite-classification.ttl
+rank_previous,rank,IRI,no,Previous (higher) rank.,xkos:previous,,meteorite-classification.ttl
+level_label,classification level,string,yes,Label of the classification level.,skos:prefLabel,,meteorite-classification.ttl
+level_depth,classification level,positiveInteger,yes,Depth of the classification level (1-5).,xkos:depth,,meteorite-classification.ttl
+level_organized_by,classification level,IRI,yes,Rank concept that organises the level.,xkos:organizedBy,rank_uri,meteorite-classification.ttl; create_meteorite_classifications.sql
+level_member,classification level,IRI,yes,Items assigned to the level (derived from rank).,skos:member,rank,meteorite-classification.ttl; create_meteorite_classifications.sql
+publisher_name,agent,string,yes,Name of the publisher.,foaf:name,,meteorite_classification_scheme.csv; meteorite-classification.xlsx; meteorite-classification.ttl
+publisher_homepage,agent,IRI,yes,Homepage of the publisher.,foaf:homepage,,meteorite_classification_scheme.csv; meteorite-classification.xlsx; meteorite-classification.ttl
+table,data dictionary,string,yes,File/table the dictionary row describes.,,,meteorite_data_dictionary.csv; meteorite-classification.xlsx
+column,data dictionary,string,yes,Column the dictionary row describes.,,,meteorite_data_dictionary.csv; meteorite-classification.xlsx
+data_type,data dictionary,string,no,Data type of the column.,,,meteorite_data_dictionary.csv; meteorite-classification.xlsx
+required,data dictionary,string,no,Whether the column is required.,,,meteorite_data_dictionary.csv; meteorite-classification.xlsx
+description (dictionary),data dictionary,string,yes,Definition of the column.,,,meteorite_data_dictionary.csv; meteorite-classification.xlsx
+example,data dictionary,string,no,Example value.,,,meteorite_data_dictionary.csv; meteorite-classification.xlsx

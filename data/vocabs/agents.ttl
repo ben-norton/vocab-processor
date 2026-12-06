@@ -161,3 +161,12 @@
         prov:hadRole isoroles:editor , isoroles:custodian ;
     ] ;
 .
+
+<https://kos.geospecimens.org/def/type-status>
+    a skos:ConceptScheme ;
+    prov:qualifiedAssociation [
+        a prov:Association ;
+        prov:agent <https://kos.geospecimens.org/org/ben-norton> ;
+        prov:hadRole isoroles:publisher , isoroles:author , isoroles:custodian , isoroles:pointOfContact ;
+    ] ;
+.

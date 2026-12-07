@@ -71,13 +71,14 @@ prov:qualifiedAttribution [
 | `description` | `dcterms:description` | Triple-quoted `@en` |
 | `publisher` / `creator` / `contributor` | `dcterms:publisher` / `creator` / `contributor` | IRIs of the agents mapped to the scheme in `Agents.xlsx` with role `isoroles:publisher` / `isoroles:author` or `originator` / `isoroles:contributor`; falls back to the `@en` literal from the Concept Scheme sheet when no agent has the role |
 | `provenance` | `dcterms:provenance` | `@en` |
-| `created` / `modified` | `dcterms:created` / `modified` | `YYYYMMDD` integer converted to `xsd:date` (`2026-04-09`) |
+| `created` / `modified` | `dcterms:created` / `modified` | `xsd:date`; accepts ISO 8601 text (`2026-04-09`, the convention since 2026-12-07), `YYYYMMDD` integers or text, and Excel dates |
 | `version` | `dcat:version` | Plain string (DCAT convention) |
 | `scopeNote` / `usageNote` / `historyNote` / `note` | `skos:scopeNote` / `vann:usageNote` / `skos:historyNote` / `skos:note` | `@en` |
 | `keywords` | `dcat:keyword` | Comma-split into multiple `@en` literals |
 | `citation` | `schema:citation` | `@en` |
 | `derivedFrom` | `prov:wasDerivedFrom` | Pipe-separated values split into items; entries matching `^https?://` emitted as IRIs, others as `@en` literals |
-| `derivationMode` | `reg:derivationMode` | IRI; normalized from the spreadsheet's `regstatus:derivationMode`, which uses an undeclared prefix |
+| `derivationMode` | `reg:derivationMode` | IRI; the legacy key `regstatus:derivationMode` (undeclared prefix) is still accepted, but the workbooks now use `reg:derivationMode` |
+| `kosType` | `bartoc:kos-type` | KOS type as an NKOS `nkostype` IRI, emitted as `bartoc:kos-type` (`http://bartoc.org/kos-type`). Read from the `bartoc:kos-type` row only (`nkostype:` and `dcterms:type` rows were retired on 2026-12-07 and are errors); comma-split, deduplicated, and `skos:ConceptScheme` (already the `rdf:type`) is dropped |
 | `status` | `reg:status` | IRI |
 | `license` | `schema:license` | IRI |
 | `hasTopConcept` | `skos:hasTopConcept` | See top-concept reconciliation below |
@@ -99,12 +100,23 @@ prov:qualifiedAttribution [
 | `registryStatus` | `reg:status` | IRI |
 | `isTopConceptOf` | `skos:topConceptOf` | IRI |
 | `notation` | `skos:notation` | Untyped string literal (plain, no language tag) |
+| `hiddenLabel` | `skos:hiddenLabel` | Comma-split into multiple `@en` literals |
+| `scopeNote` | `skos:scopeNote` | `@en`; both the bare header `skos:scopeNote` and the tagged `skos:scopeNote@en` are accepted |
+| `narrower` / `related` | `skos:narrower` / `skos:related` | Comma-split IRIs |
+| `source` | `dcterms:source` | Pipe-split; items matching `^https?://` emitted as IRIs, others as `@en` literals |
+| `note` | `skos:note` | `@en` |
+| `example` | `skos:example` | Pipe-split into multiple `@en` literals |
+| `isReplacedBy` (`dcterms:isReplacedBy`) | `dcterms:isReplacedBy` | Comma-split IRIs; expected whenever `reg:status` is `superseded` |
+| `isDefinedBy` (`rdfs:isDefinedBy`) | `rdfs:isDefinedBy` | Comma-split IRIs |
+| `created` / `modified` | `dcterms:created` / `dcterms:modified` | `xsd:date`, same parsing as the scheme-level dates |
+| `rdfType` (`rdf:type`) | `rdf:type` | `skos:Concept` is always emitted; a cell naming another class (e.g. `rdf:Property`) is added as a second type |
+| `isMaterialAggregate` (`kosmeta:isMaterialAggregate`) | `kosmeta:is-material-aggregate` | `xsd:boolean`; accepts TRUE/FALSE, true/false, yes/no, 1/0 |
 
-Each concept is also typed `a skos:Concept`.
+Each concept is also typed `a skos:Concept`. Any Concepts-sheet header that does not normalise to one of these keys (or to a language-tag variant of a known label/note) is listed in the output file's "Data issues / transformation notes" header as an ERROR and makes `xlsx-to-ttl.py` exit 1 (the TTL is still written), so a new column can never be dropped silently again. See `docs/specifications/vocabulary-validation.md`, stage 2, for every workbook check.
 
 ### Namespaces sheet → `@prefix` declarations
 
-A fixed set of standard prefixes is always emitted regardless of the source sheet (`dcat`, `dcterms`, `isoroles`, `owl`, `prov`, `rdf`, `rdfs`, `reg`, `schema`, `skos`, `status`, `vann`, `vocdermods`, `xsd`). Workbook-specific prefixes from the sheet are added after that, deduplicated by namespace value against the standard set.
+A fixed set of standard prefixes is always emitted regardless of the source sheet (`dcat`, `dcterms`, `isoroles`, `kosmeta`, `owl`, `prov`, `rdf`, `rdfs`, `reg`, `schema`, `skos`, `status`, `vann`, `vocdermods`, `xsd`); the post-pass prefix cleanup then removes any that the file does not use. Workbook-specific prefixes from the sheet are added after that, deduplicated by namespace value against the standard set.
 
 ## Modeling decisions
 

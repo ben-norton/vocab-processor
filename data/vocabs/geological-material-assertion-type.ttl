@@ -1,10 +1,11 @@
 # Geological Material Assertion Types — SKOS ConceptScheme
 # Generated from GeologicalMaterialAssertionTypes.xlsx
 # Source sheets used: Concept Scheme, Concepts, Namespaces, Mappings
-# Agents: 2 mapped to this scheme in Agents.xlsx, 4 described below
-# Generated: 2026-10-29
+# Agents: 2 mapped to this scheme in Agents.xlsx, 3 described below
+# Generated: 2026-12-07
 
 # Standard prefixes
+@prefix bartoc:      <http://bartoc.org/> .
 @prefix dcat:        <http://www.w3.org/ns/dcat#> .
 @prefix dcterms:     <http://purl.org/dc/terms/> .
 @prefix isoroles:    <http://def.isotc211.org/iso19115-1/2014/CitationAndResponsiblePartyInformation/code/CI_RoleCode/> .
@@ -20,7 +21,6 @@
 # Workbook-specific prefixes (from the Namespaces sheet)
 
 # Agent prefixes (from Agents.xlsx)
-@prefix agrelon:  <https://d-nb.info/standards/elementset/agrelon#> .
 @prefix cmns-av:  <https://www.omg.org/spec/Commons/AnnotationVocabulary/> .
 @prefix org:      <http://www.w3.org/ns/org#> .
 
@@ -31,17 +31,17 @@
 <https://kos.geospecimens.org/def/geological-material-assertion-type>
     a                        skos:ConceptScheme ;
     dcterms:title            "Geological Material Assertion Types"@en ;
-    dcterms:description      """The Geological Material Assertion Types vocabulary provides a standardized set of assertion types for describing the observable, measurable, and structural qualities of geological materials, with particular emphasis on mineral specimens held in earth science collections. It currently contains 17 concepts covering specimen dimensions (verbatim size, measured width, height, and depth in millimeters, maximum axial dimension), crystallographic and morphological characteristics (aggregate form, crystal habit, crystal form, twinning law, cleavage, exsolution texture), optical and surface properties (color, luster, luminescence description), and compositional or associational features (associated minerals, inclusions, alteration description). Each concept is expressed as an rdf:Property with a definition, usage guidance, and examples. The vocabulary was developed by the TDWG Mineralogy Extension Task Group and is intended for use in conjunction with the Darwin Core Data Package (DwC-DP, https://dwc.tdwg.org/dp/), where its terms supply values for the assertionType field of the MaterialAssertion table. In Darwin Core Archives, the same terms may be used in MeasurementOrFact or as keys in dynamicProperties."""@en ;
-    dcterms:publisher        <https://kos.geospecimens.org/org/ben-norton> ;
-    dcterms:creator          <https://kos.geospecimens.org/org/ben-norton> ;
-    dcterms:contributor      "TDWG Mineralogy Extension Task Group"@en ;
-    dcterms:provenance       "Compiled by the TDWG Mineralogy Extension Task Group for community use and to support the extension release by providing standardized categories for Specimen Part Names, especially those associated with Minerals"@en ;
+    dcterms:description      """The Geological Material Assertion Types vocabulary provides a standardized set of assertion types for describing the observable, measurable, and structural qualities of geological materials, with particular emphasis on mineral specimens held in earth science collections. Its concepts cover specimen dimensions (verbatim size, measured width, height, and depth in millimeters, maximum axial dimension), crystallographic and morphological characteristics (aggregate form, crystal habit, crystal form, twinning law, cleavage, exsolution texture), optical and surface properties (color, luster, luminescence description), and compositional or associational features (associated minerals, inclusions, alteration description). Each concept is expressed as an rdf:Property with a definition, usage guidance, and examples. The vocabulary was developed by the TDWG Mineralogy Extension Task Group and is intended for use in conjunction with the Darwin Core Data Package (DwC-DP, https://dwc.tdwg.org/dp/), where its terms supply values for the assertionType field of the MaterialAssertion table. In Darwin Core Archives, the same terms may be used in MeasurementOrFact or as keys in dynamicProperties."""@en ;
+    dcterms:publisher        <https://kos.geospecimens.org/org/geospecimens> ;
+    dcterms:creator          <https://kos.geospecimens.org/org/minext> ;
+    dcterms:provenance       "Compiled by the TDWG Mineralogy Extension Task Group for community use and to support the Mineralogy Extension release. The terms were originally drafted by the Task Group as Darwin Core terms for the extension, but following the August 2026 Darwin Core public review they were deferred to this Assertion Type vocabulary as the resource type better suited to them. The vocabulary is intended to supply controlled values for dwc:assertionType (and the corresponding assertionTypeIRI) in Darwin Core. In the Darwin Core Data Package (DwC-DP), assertions about geological materials are recorded in the Material Assertion table, one of the package's assertion tables (alongside Occurrence Assertion, Event Assertion, Organism Assertion, Chronometric Age Assertion, Media Assertion and others), which carries the fields assertionType, assertionTypeIRI and assertionTypeSource. In Darwin Core Archives the same terms serve the dwc:Assertion class, whose properties are exchanged through the MeasurementOrFact extension, of which the Material Assertion table is a version. The scope of the vocabulary is deliberately narrow: it covers the observable, measurable and structural qualities of mineral specimens. Mineralogy occupies a small share of the biodiversity data landscape, but for mineralogical collections these assertions are among the most important data they hold, and a controlled vocabulary for them is essential to consistent exchange."@en ;
     dcterms:created          "2026-09-11"^^xsd:date ;
-    dcterms:modified         "2026-09-11"^^xsd:date ;
-    dcat:version             "2026-09-11" ;
-    skos:scopeNote           "Terms are targeted to described observable, measureable, and structural qualities of minerals belonging to collections in the earth sciences domain"@en ;
-    vann:usageNote           "The terms in this vocabulary can be leveraged by any material as defined by Darwin Core, but designed specifically to meet the needs of the Mineralogical Collections Community"@en ;
-    skos:historyNote         "This vocabulary was created following the results of a public review of the Mineralogy Extension terms during the 08/2026 Darwin Core Public Review"@en ;
+    dcterms:modified         "2026-12-07"^^xsd:date ;
+    dcat:version             "2026-12-07" ;
+    skos:scopeNote           "Terms describe the observable, measurable, and structural qualities of minerals belonging to collections in the earth sciences domain."@en ;
+    vann:usageNote           "The terms in this vocabulary can be leveraged by any material as defined by Darwin Core, but designed specifically to meet the needs of the Mineralogical Collections Community."@en ;
+    skos:historyNote         "This vocabulary was created following the results of a public review of the Mineralogy Extension terms during the Darwin Core public review of August 2026."@en ;
+    skos:changeNote          "Registry status of the concept scheme and of 17 concepts changed to accepted on 2026-12-07. Concepts with status deprecated, superseded or invalid are unchanged. On 2026-12-07: notations of Maximum Axial Dimension and Luminescence Description aligned with their IRIs; description, scope note and citation corrected. skos:notation set to the lower-camel-case form of every concept IRI, with skos:hiddenLabel matching it; provenance of Alteration Description reworded; luster link changed to https; publisher changed to geospecimens.org and contributor removed. On 2026-12-07 the KOS type was republished as bartoc:kos-type (previously dcterms:type), the Meta and Namespaces sheets were brought up to date, and minor text corrections were made. Examples of Aggregate Form, Inclusions, Cleavage, Color, Exsolution Texture and Twinning Law corrected."@en ;
     skos:note                "These terms were developed as part of the Mineralogy Extension to Darwin Core. Darwin Core DP introduces a new class, Material Assertions, which provides a mechanism for making assertions about specimens using externally maintained vocabularies. Because the terms in this vocabulary fit that pattern, it became the first Material Assertion vocabulary intended for use with Darwin Core. In Darwin Core Archives, these terms can be used in MeasurementOrFact or as keys in dynamicProperties."@en ;
     dcat:keyword             "Mineralogy Extension"@en ,
                              "Mineralogy"@en ,
@@ -49,10 +49,11 @@
                              "Darwin Core"@en ,
                              "Material Assertion"@en ,
                              "Darwin Core Data Package"@en ;
-    schema:citation          "Norton B, Walcott R, Burri T, Puschnig A, Dombrowski A, Greber N, Hints O, Mansur A, Ralph J, Richard S, Tacker C, Wieczorek J Geological Material Assertions Vocabulary (pending)."@en ;
+    schema:citation          "Norton B, Walcott R, Burri T, Puschnig A, Dombrowski A, Greber N, Hints O, Mansur A, Ralph J, Richard S, Tacker C, Wieczorek J. Geological Material Assertion Types Vocabulary (pending)."@en ;
     schema:license           <https://creativecommons.org/licenses/by/4.0/> ;
     reg:derivationMode       <https://linked.data.gov.au/def/vocdermods/none> ;
-    reg:status               <https://linked.data.gov.au/def/reg-statuses/submitted> ;
+    reg:status               <https://linked.data.gov.au/def/reg-statuses/accepted> ;
+    bartoc:kos-type          <http://w3id.org/nkos/nkostype#terminology> ;
     skos:hasTopConcept       <https://kos.geospecimens.org/def/geological-material-assertion-type/verbatim-size> ,
                              <https://kos.geospecimens.org/def/geological-material-assertion-type/measured-width-in-millimeters> ,
                              <https://kos.geospecimens.org/def/geological-material-assertion-type/measured-height-in-millimeters> ,
@@ -72,13 +73,13 @@
                              <https://kos.geospecimens.org/def/geological-material-assertion-type/alteration-description> ;
     prov:qualifiedAttribution [
         a                prov:Attribution ;
-        prov:agent       <https://kos.geospecimens.org/org/ben-norton> ;
-        dcat:hadRole     isoroles:publisher , isoroles:author ;
+        prov:agent       <https://kos.geospecimens.org/org/geospecimens> ;
+        dcat:hadRole     isoroles:publisher ;
     ] ;
     prov:qualifiedAttribution [
         a                prov:Attribution ;
         prov:agent       <https://kos.geospecimens.org/org/minext> ;
-        dcat:hadRole     isoroles:editor , isoroles:custodian ;
+        dcat:hadRole     isoroles:author , isoroles:editor , isoroles:custodian ;
     ] ;
 .
 
@@ -87,13 +88,18 @@
 # ============================================================================
 
 <https://kos.geospecimens.org/def/geological-material-assertion-type/verbatim-size>
-    a                        skos:Concept ;
+    a                        skos:Concept , rdf:Property ;
     skos:prefLabel           "Verbatim Size"@en ;
+    skos:hiddenLabel         "verbatimSize"@en ;
     skos:definition          """The verbatim size of a specimen as originally described in primary source material."""@en ;
+    skos:example             "10 cm x 5 cm X 5 cm"@en ,
+                             "largest diameter 16 cm"@en ,
+                             "width 3 inches"@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/geological-material-assertion-type> ;
-    reg:status               <https://linked.data.gov.au/def/reg-statuses/submitted> ;
+    reg:status               <https://linked.data.gov.au/def/reg-statuses/accepted> ;
     skos:topConceptOf        <https://kos.geospecimens.org/def/geological-material-assertion-type> ;
     skos:notation            "verbatimSize" ;
+    dcterms:modified         "2026-12-07"^^xsd:date ;
     skos:relatedMatch        <https://schema.org/size> ;
     skos:closeMatch          <http://vocab.getty.edu/aat/300435430> ;
     skos:broadMatch          <http://purl.org/dc/terms/extent> ,
@@ -106,14 +112,17 @@
 .
 
 <https://kos.geospecimens.org/def/geological-material-assertion-type/measured-width-in-millimeters>
-    a                        skos:Concept ;
+    a                        skos:Concept , rdf:Property ;
     skos:prefLabel           "Measured Width in Millimeters"@en ;
+    skos:hiddenLabel         "measuredWidthInMillimeters"@en ;
     skos:definition          """Measured width of specimen reported numerically in millimeters."""@en ;
     vann:usageNote           "Height, width, and depth measurements should be measured along perpendicular axes from a single shared point of origin."@en ;
+    skos:example             "10"@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/geological-material-assertion-type> ;
-    reg:status               <https://linked.data.gov.au/def/reg-statuses/submitted> ;
+    reg:status               <https://linked.data.gov.au/def/reg-statuses/accepted> ;
     skos:topConceptOf        <https://kos.geospecimens.org/def/geological-material-assertion-type> ;
     skos:notation            "measuredWidthInMillimeters" ;
+    dcterms:modified         "2026-12-07"^^xsd:date ;
     skos:broadMatch          <http://qudt.org/vocab/quantitykind/Width> ,
                              <http://vocab.getty.edu/aat/300055647> ,
                              <http://www.wikidata.org/entity/P2049> ,
@@ -126,14 +135,17 @@
 .
 
 <https://kos.geospecimens.org/def/geological-material-assertion-type/measured-height-in-millimeters>
-    a                        skos:Concept ;
+    a                        skos:Concept , rdf:Property ;
     skos:prefLabel           "Measured Height in Millimeters"@en ;
+    skos:hiddenLabel         "measuredHeightInMillimeters"@en ;
     skos:definition          """Measured height of specimen reported numerically in millimeters."""@en ;
     vann:usageNote           "Height, width, and depth measurements should be measured along perpendicular axes from a single shared point of origin."@en ;
+    skos:example             "5"@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/geological-material-assertion-type> ;
-    reg:status               <https://linked.data.gov.au/def/reg-statuses/submitted> ;
+    reg:status               <https://linked.data.gov.au/def/reg-statuses/accepted> ;
     skos:topConceptOf        <https://kos.geospecimens.org/def/geological-material-assertion-type> ;
     skos:notation            "measuredHeightInMillimeters" ;
+    dcterms:modified         "2026-12-07"^^xsd:date ;
     skos:broadMatch          <http://qudt.org/vocab/quantitykind/Height> ,
                              <http://vocab.getty.edu/aat/300055644> ,
                              <http://www.wikidata.org/entity/P2048> ,
@@ -147,14 +159,17 @@
 .
 
 <https://kos.geospecimens.org/def/geological-material-assertion-type/measured-depth-in-millimeters>
-    a                        skos:Concept ;
+    a                        skos:Concept , rdf:Property ;
     skos:prefLabel           "Measured Depth in Millimeters"@en ;
+    skos:hiddenLabel         "measuredDepthInMillimeters"@en ;
     skos:definition          """Measured depth of specimen reported numerically in millimeters."""@en ;
     vann:usageNote           "Height, width, and depth measurements should be measured along perpendicular axes from a single shared point of origin."@en ;
+    skos:example             "2"@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/geological-material-assertion-type> ;
-    reg:status               <https://linked.data.gov.au/def/reg-statuses/submitted> ;
+    reg:status               <https://linked.data.gov.au/def/reg-statuses/accepted> ;
     skos:topConceptOf        <https://kos.geospecimens.org/def/geological-material-assertion-type> ;
     skos:notation            "measuredDepthInMillimeters" ;
+    dcterms:modified         "2026-12-07"^^xsd:date ;
     skos:relatedMatch        <http://vocab.getty.edu/aat/300055646> ,
                              <http://qudt.org/vocab/quantitykind/Depth> ,
                              <http://vocab.nerc.ac.uk/collection/S06/current/S0600169/> ;
@@ -169,13 +184,17 @@
 .
 
 <https://kos.geospecimens.org/def/geological-material-assertion-type/maximum-axial-dimension>
-    a                        skos:Concept ;
+    a                        skos:Concept , rdf:Property ;
     skos:prefLabel           "Maximum Axial Dimension"@en ;
+    skos:hiddenLabel         "maximumAxialDimension"@en ;
     skos:definition          """Maximum axial dimension of largest crystal measured in millimeters."""@en ;
+    skos:changeNote          "Notation changed from maxCrystalDimensionInMillimeters to maximumAxialDimension on 2026-12-07 to match the concept IRI and label."@en ;
+    skos:example             "30"@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/geological-material-assertion-type> ;
-    reg:status               <https://linked.data.gov.au/def/reg-statuses/submitted> ;
+    reg:status               <https://linked.data.gov.au/def/reg-statuses/accepted> ;
     skos:topConceptOf        <https://kos.geospecimens.org/def/geological-material-assertion-type> ;
-    skos:notation            "maxCrystalDimensionInMillimeters" ;
+    skos:notation            "maximumAxialDimension" ;
+    dcterms:modified         "2026-12-07"^^xsd:date ;
     skos:relatedMatch        <http://data.loterre.fr/ark:/67375/26L-J17T6QB2-W> ,
                              <http://vocab.nerc.ac.uk/collection/S06/current/S0600015/> ;
     skos:broadMatch          <http://qudt.org/vocab/quantitykind/Length> ,
@@ -187,13 +206,18 @@
 .
 
 <https://kos.geospecimens.org/def/geological-material-assertion-type/associated-minerals>
-    a                        skos:Concept ;
+    a                        skos:Concept , rdf:Property ;
     skos:prefLabel           "Associated Minerals"@en ;
+    skos:hiddenLabel         "associatedMinerals"@en ;
     skos:definition          """List of secondary minerals associated with a mineral in a specimen."""@en ;
+    skos:example             "calcite"@en ,
+                             "dolomite"@en ,
+                             "baryte"@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/geological-material-assertion-type> ;
-    reg:status               <https://linked.data.gov.au/def/reg-statuses/submitted> ;
+    reg:status               <https://linked.data.gov.au/def/reg-statuses/accepted> ;
     skos:topConceptOf        <https://kos.geospecimens.org/def/geological-material-assertion-type> ;
     skos:notation            "associatedMinerals" ;
+    dcterms:modified         "2026-12-07"^^xsd:date ;
     skos:relatedMatch        <http://www.wikidata.org/entity/Q613970> ,
                              <http://data.loterre.fr/ark:/67375/26L-BFLWHRX8-C> ,
                              <http://data.bgs.ac.uk/id/GeoscienceThesaurus/Concept/4769> ,
@@ -204,14 +228,19 @@
 .
 
 <https://kos.geospecimens.org/def/geological-material-assertion-type/aggregate-form>
-    a                        skos:Concept ;
+    a                        skos:Concept , rdf:Property ;
     skos:prefLabel           "Aggregate Form"@en ;
+    skos:hiddenLabel         "aggregateForm"@en ;
     skos:definition          """Observable crystal shapes of an assemblage of minerals."""@en ;
     vann:usageNote           "Recommended best practice is to use a controlled vocabulary."@en ;
+    skos:example             "radial"@en ,
+                             "botryoidal"@en ,
+                             "oolitic"@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/geological-material-assertion-type> ;
-    reg:status               <https://linked.data.gov.au/def/reg-statuses/submitted> ;
+    reg:status               <https://linked.data.gov.au/def/reg-statuses/accepted> ;
     skos:topConceptOf        <https://kos.geospecimens.org/def/geological-material-assertion-type> ;
     skos:notation            "aggregateForm" ;
+    dcterms:modified         "2026-12-07"^^xsd:date ;
     skos:relatedMatch        <http://www.wikidata.org/entity/Q933412> ;
     skos:broadMatch          <http://data.bgs.ac.uk/id/GeoscienceThesaurus/Concept/3377> ,
                              <http://vocab.getty.edu/aat/300218792> ,
@@ -221,14 +250,21 @@
 .
 
 <https://kos.geospecimens.org/def/geological-material-assertion-type/crystal-habit>
-    a                        skos:Concept ;
+    a                        skos:Concept , rdf:Property ;
     skos:prefLabel           "Crystal Habit"@en ;
+    skos:hiddenLabel         "crystalHabit"@en ;
     skos:definition          """A general term for describing the outward appearance of a mineral."""@en ;
     vann:usageNote           "Recommended best practice is to use a controlled vocabulary. For a given type of crystal, the habit may vary from locality to locality depending on environment of growth."@en ;
+    skos:example             "isometric"@en ,
+                             "tabular"@en ,
+                             "fibrous"@en ,
+                             "dogtooth"@en ,
+                             "nailhead"@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/geological-material-assertion-type> ;
-    reg:status               <https://linked.data.gov.au/def/reg-statuses/submitted> ;
+    reg:status               <https://linked.data.gov.au/def/reg-statuses/accepted> ;
     skos:topConceptOf        <https://kos.geospecimens.org/def/geological-material-assertion-type> ;
     skos:notation            "crystalHabit" ;
+    dcterms:modified         "2026-12-07"^^xsd:date ;
     skos:closeMatch          <http://www.wikidata.org/entity/P565> ,
                              <http://www.wikidata.org/entity/Q505892> ,
                              <http://data.bgs.ac.uk/id/GeoscienceThesaurus/Concept/2408> ,
@@ -240,14 +276,19 @@
 .
 
 <https://kos.geospecimens.org/def/geological-material-assertion-type/crystal-form>
-    a                        skos:Concept ;
+    a                        skos:Concept , rdf:Property ;
     skos:prefLabel           "Crystal Form"@en ;
+    skos:hiddenLabel         "crystalForm"@en ;
     skos:definition          """Geometric shape of a crystal."""@en ;
     vann:usageNote           "Recommended best practice is to use a controlled vocabulary."@en ;
+    skos:example             "cube"@en ,
+                             "ditrigonal pyramid"@en ,
+                             "scalenohedron"@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/geological-material-assertion-type> ;
-    reg:status               <https://linked.data.gov.au/def/reg-statuses/submitted> ;
+    reg:status               <https://linked.data.gov.au/def/reg-statuses/accepted> ;
     skos:topConceptOf        <https://kos.geospecimens.org/def/geological-material-assertion-type> ;
     skos:notation            "crystalForm" ;
+    dcterms:modified         "2026-12-07"^^xsd:date ;
     skos:relatedMatch        <http://data.bgs.ac.uk/id/GeoscienceThesaurus/Concept/1192> ,
                              <http://www.wikidata.org/entity/P556> ,
                              <http://vocab.getty.edu/aat/300221157> ;
@@ -258,15 +299,20 @@
 .
 
 <https://kos.geospecimens.org/def/geological-material-assertion-type/twinning-law>
-    a                        skos:Concept ;
+    a                        skos:Concept , rdf:Property ;
     skos:prefLabel           "Twinning Law"@en ;
     skos:altLabel            "Twinning type"@en ,
                              "twinning description"@en ;
+    skos:hiddenLabel         "twinningLaw"@en ;
     skos:definition          """Short description of any physically discernible twinning."""@en ;
+    skos:example             "Dauphiné twinning/Dauphiné Law"@en ,
+                             "Japan twinning/Japan Law"@en ,
+                             "Brazil twinning/Brazil Law"@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/geological-material-assertion-type> ;
-    reg:status               <https://linked.data.gov.au/def/reg-statuses/submitted> ;
+    reg:status               <https://linked.data.gov.au/def/reg-statuses/accepted> ;
     skos:topConceptOf        <https://kos.geospecimens.org/def/geological-material-assertion-type> ;
     skos:notation            "twinningLaw" ;
+    dcterms:modified         "2026-12-07"^^xsd:date ;
     skos:relatedMatch        <http://www.wikidata.org/entity/Q109856> ;
     skos:closeMatch          <http://www.wikidata.org/entity/P537> ,
                              <http://data.bgs.ac.uk/id/GeoscienceThesaurus/Concept/5631> ,
@@ -274,14 +320,20 @@
 .
 
 <https://kos.geospecimens.org/def/geological-material-assertion-type/color>
-    a                        skos:Concept ;
+    a                        skos:Concept , rdf:Property ;
     skos:prefLabel           "Color"@en ;
+    skos:hiddenLabel         "color"@en ;
     skos:definition          """The intrinsic color of a geological material under natural light."""@en ;
     vann:usageNote           "Here, color is caused by the absorption, or lack of absorption of different wavelengths of natural light by a particular geological material."@en ;
+    skos:example             "blue"@en ,
+                             "green"@en ,
+                             "red"@en ,
+                             "iridescent"@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/geological-material-assertion-type> ;
-    reg:status               <https://linked.data.gov.au/def/reg-statuses/submitted> ;
+    reg:status               <https://linked.data.gov.au/def/reg-statuses/accepted> ;
     skos:topConceptOf        <https://kos.geospecimens.org/def/geological-material-assertion-type> ;
     skos:notation            "color" ;
+    dcterms:modified         "2026-12-07"^^xsd:date ;
     skos:relatedMatch        <http://www.wikidata.org/entity/P534> ;
     skos:closeMatch          <http://data.bgs.ac.uk/id/GeoscienceThesaurus/Concept/955> ,
                              <http://data.loterre.fr/ark:/67375/26L-FB7FG7K7-3> ;
@@ -294,13 +346,18 @@
 .
 
 <https://kos.geospecimens.org/def/geological-material-assertion-type/exsolution-texture>
-    a                        skos:Concept ;
+    a                        skos:Concept , rdf:Property ;
     skos:prefLabel           "Exsolution Texture"@en ;
+    skos:hiddenLabel         "exsolutionTexture"@en ;
     skos:definition          """A brief description of textures formed by exsolution."""@en ;
+    skos:example             "Ilmenite lamellae in olivine"@en ,
+                             "Clinopyroxene lamellae along the (100) plane of orthopyroxene"@en ,
+                             "Antiperthite exsolution"@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/geological-material-assertion-type> ;
-    reg:status               <https://linked.data.gov.au/def/reg-statuses/submitted> ;
+    reg:status               <https://linked.data.gov.au/def/reg-statuses/accepted> ;
     skos:topConceptOf        <https://kos.geospecimens.org/def/geological-material-assertion-type> ;
     skos:notation            "exsolutionTexture" ;
+    dcterms:modified         "2026-12-07"^^xsd:date ;
     skos:relatedMatch        <http://data.loterre.fr/ark:/67375/26L-ZFG9QXX7-3> ,
                              <http://www.wikidata.org/entity/Q65168124> ;
     skos:closeMatch          <http://data.bgs.ac.uk/id/GeoscienceThesaurus/Concept/1765> ;
@@ -308,13 +365,16 @@
 .
 
 <https://kos.geospecimens.org/def/geological-material-assertion-type/cleavage>
-    a                        skos:Concept ;
+    a                        skos:Concept , rdf:Property ;
     skos:prefLabel           "Cleavage"@en ;
+    skos:hiddenLabel         "cleavage"@en ;
     skos:definition          """Type of breakages along a plane of weakness, especially those parallel to crystal faces."""@en ;
+    skos:example             "Extraordinarily well-developed rectangular cleavage"@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/geological-material-assertion-type> ;
-    reg:status               <https://linked.data.gov.au/def/reg-statuses/submitted> ;
+    reg:status               <https://linked.data.gov.au/def/reg-statuses/accepted> ;
     skos:topConceptOf        <https://kos.geospecimens.org/def/geological-material-assertion-type> ;
     skos:notation            "cleavage" ;
+    dcterms:modified         "2026-12-07"^^xsd:date ;
     skos:relatedMatch        <http://data.bgs.ac.uk/id/GeoscienceThesaurus/Concept/851> ,
                              <http://www.wikidata.org/entity/P538> ;
     skos:closeMatch          <http://data.loterre.fr/ark:/67375/26L-JBS9F2WQ-J> ,
@@ -324,14 +384,19 @@
 .
 
 <https://kos.geospecimens.org/def/geological-material-assertion-type/luster>
-    a                        skos:Concept ;
+    a                        skos:Concept , rdf:Property ;
     skos:prefLabel           "Luster"@en ;
+    skos:hiddenLabel         "luster"@en ;
     skos:definition          """The reflection of light from the surface of a mineral, described by its quality and intensity."""@en ;
-    vann:usageNote           "Recommended best practice is to use a controlled vocabulary such as http://kos.geospecimens.org/def/luster."@en ;
+    vann:usageNote           "Recommended best practice is to use a controlled vocabulary such as https://kos.geospecimens.org/def/luster."@en ;
+    skos:example             "Metallic"@en ,
+                             "Glassy"@en ,
+                             "Waxy"@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/geological-material-assertion-type> ;
-    reg:status               <https://linked.data.gov.au/def/reg-statuses/submitted> ;
+    reg:status               <https://linked.data.gov.au/def/reg-statuses/accepted> ;
     skos:topConceptOf        <https://kos.geospecimens.org/def/geological-material-assertion-type> ;
     skos:notation            "luster" ;
+    dcterms:modified         "2026-12-07"^^xsd:date ;
     skos:relatedMatch        <http://vocab.getty.edu/aat/300056162> ,
                              <http://data.bgs.ac.uk/id/GeoscienceThesaurus/Concept/4431> ,
                              <http://data.loterre.fr/ark:/67375/26L-SKZTCTQV-2> ,
@@ -343,14 +408,19 @@
 .
 
 <https://kos.geospecimens.org/def/geological-material-assertion-type/inclusions>
-    a                        skos:Concept ;
+    a                        skos:Concept , rdf:Property ;
     skos:prefLabel           "Inclusions"@en ;
+    skos:hiddenLabel         "inclusions"@en ;
     skos:definition          """Short description of any inclusions present within a mineral that includes the phase and physical characteristics."""@en ;
     vann:usageNote           "Inclusions are defined as small foreign bodies (solid, liquid, or gas) within the physical bounds of a material commonly trapped during formation."@en ;
+    skos:example             "Star-shaped rutile needles in quartz"@en ,
+                             "Needles of tourmaline in quartz (blue quartz)"@en ,
+                             "Fluid inclusions (liquid bubble and single crystal) in quartz"@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/geological-material-assertion-type> ;
-    reg:status               <https://linked.data.gov.au/def/reg-statuses/submitted> ;
+    reg:status               <https://linked.data.gov.au/def/reg-statuses/accepted> ;
     skos:topConceptOf        <https://kos.geospecimens.org/def/geological-material-assertion-type> ;
     skos:notation            "inclusions" ;
+    dcterms:modified         "2026-12-07"^^xsd:date ;
     skos:closeMatch          <http://vocab.getty.edu/aat/300380049> ,
                              <http://www.wikidata.org/entity/Q728944> ,
                              <http://data.bgs.ac.uk/id/GeoscienceThesaurus/Concept/3355> ,
@@ -364,14 +434,19 @@
 .
 
 <https://kos.geospecimens.org/def/geological-material-assertion-type/luminescence-description>
-    a                        skos:Concept ;
+    a                        skos:Concept , rdf:Property ;
     skos:prefLabel           "Luminescence Description"@en ;
+    skos:hiddenLabel         "luminescenceDescription"@en ;
     skos:definition          """The type and nature of light emitted from the mineral upon receiving energy from an external source."""@en ;
+    skos:changeNote          "Notation changed from luminescence to luminescenceDescription on 2026-12-07 to match the concept IRI and label."@en ;
     vann:usageNote           "Includes all types of luminescence including fluorescence (all wavelengths) and phosphorescence. Recommended best practice is to use nomenclature in part based on the source of energy, or the trigger for the luminescence."@en ;
+    skos:example             "Green fluorescence"@en ,
+                             "Pink under short wave UV light"@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/geological-material-assertion-type> ;
-    reg:status               <https://linked.data.gov.au/def/reg-statuses/submitted> ;
+    reg:status               <https://linked.data.gov.au/def/reg-statuses/accepted> ;
     skos:topConceptOf        <https://kos.geospecimens.org/def/geological-material-assertion-type> ;
-    skos:notation            "luminescence" ;
+    skos:notation            "luminescenceDescription" ;
+    dcterms:modified         "2026-12-07"^^xsd:date ;
     skos:closeMatch          <http://vocab.getty.edu/aat/300056214> ,
                              <http://www.wikidata.org/entity/Q184240> ,
                              <http://data.bgs.ac.uk/id/GeoscienceThesaurus/Concept/3024> ,
@@ -388,15 +463,19 @@
 .
 
 <https://kos.geospecimens.org/def/geological-material-assertion-type/alteration-description>
-    a                        skos:Concept ;
+    a                        skos:Concept , rdf:Property ;
     skos:prefLabel           "Alteration Description"@en ;
+    skos:hiddenLabel         "alterationDescription"@en ;
     skos:definition          """A description of any observed changes in the composition of a geological material brought about by physical or chemical processes related to changes in the physical or chemical environment."""@en ;
-    dcterms:provenance       "http://linked.data.gov.au/def/geological-observation-type/alteration, http://www.opengis.net/gsml/4.1/GeoSciML-Extension"@en ;
-    vann:usageNote           "Definition adopted from the concepts under term sources: http://linked.data.gov.au/def/geological-observation-type/alteration, http://www.opengis.net/gsml/4.1/GeoSciML-Extension"@en ;
+    dcterms:provenance       "Definition adopted from the Geological Observation Type concept alteration (https://linked.data.gov.au/def/geological-observation-type/alteration) and the GeoSciML 4.1 Extension (http://www.opengis.net/gsml/4.1/GeoSciML-Extension)."@en ;
+    skos:example             "Dolomitization"@en ,
+                             "Fenitization"@en ,
+                             "Rodingitization"@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/geological-material-assertion-type> ;
-    reg:status               <https://linked.data.gov.au/def/reg-statuses/submitted> ;
+    reg:status               <https://linked.data.gov.au/def/reg-statuses/accepted> ;
     skos:topConceptOf        <https://kos.geospecimens.org/def/geological-material-assertion-type> ;
     skos:notation            "alterationDescription" ;
+    dcterms:modified         "2026-12-07"^^xsd:date ;
     skos:relatedMatch        <http://data.bgs.ac.uk/id/GeoscienceThesaurus/Concept/4584> ;
     skos:closeMatch          <http://linked.data.gov.au/def/geological-observation-type/alteration> ,
                              <http://data.bgs.ac.uk/id/GeoscienceThesaurus/Concept/3343> ,
@@ -410,16 +489,12 @@
 # Agents (from Agents.xlsx)
 # ============================================================================
 
-<https://kos.geospecimens.org/org/ben-norton>
-    a schema:Person ;
-    schema:name "Ben Norton" ;
-    schema:identifier <https://orcid.org/0000-0002-5819-9134> ;
-    schema:email "ben.norton@yale.edu" ;
-    schema:url "https://mbnorton.com"^^xsd:anyURI ;
-    schema:parentOrganization <https://kos.geospecimens.org/org/yale-university> ;
-    schema:memberOf <https://kos.geospecimens.org/org/minext> ;
-    agrelon:hasEmployer <https://kos.geospecimens.org/org/yale-university> ;
-    agrelon:isMemberOf <https://kos.geospecimens.org/org/minext> ;
+<https://kos.geospecimens.org/org/geospecimens>
+    a schema:Organization ;
+    schema:name "geospecimens.org" ;
+    schema:url "https://kos.geospecimens.org/"^^xsd:anyURI ;
+    schema:homepage "https://kos.geospecimens.org/"^^xsd:anyURI ;
+    rdfs:comment "Publisher of the KOS Geospecimens Platform vocabularies; matches the foaf:Agent used by build_xkos_ap_no.py for the meteorite classification."@en ;
 .
 
 <https://kos.geospecimens.org/org/minext>
@@ -430,14 +505,6 @@
     cmns-av:acronym "MinExt" ;
     schema:memberOf <https://kos.geospecimens.org/org/tdwg> ;
     org:unitOf <https://kos.geospecimens.org/org/tdwg> ;
-.
-
-<https://kos.geospecimens.org/org/yale-university>
-    a schema:Organization ;
-    schema:name "Yale University" ;
-    schema:url "https://www.yale.edu"^^xsd:anyURI ;
-    schema:homepage "https://www.yale.edu"^^xsd:anyURI ;
-    rdfs:comment "Also identified by GBIF GRSciColl IRI: https://scientific-collections.gbif.org/institution/75f50140-830d-4630-a290-3d6e951a7c29"@en ;
 .
 
 <https://kos.geospecimens.org/org/tdwg>

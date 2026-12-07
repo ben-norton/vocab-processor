@@ -50,7 +50,7 @@ Setup: activate the venv (`init.bat`, or `.\.venv-geospecimens-process-vocabular
 | Mappings | a `Mappings` sheet in a vocabulary workbook | `python src/build_mappings_ttl.py` | `data/vocabs/{slug}-mappings.ttl` |
 | Glossaries | `sources/glossaries/<slug>/` (four-file set) | `python src/build_glossary_json.py <slug>` and `python src/build_glossary_ttl.py <slug>` (or `--all`) | `data/glossaries/<slug>/` |
 | Classification schemes | `sources/classification-systems/<system>/*.xlsx` | `python src/build_classification_csvs.py <system>`, then `python src/build_xkos_ap_no.py` | the system's CSVs, then `data/vocabs/meteorite-classification.ttl` |
-| Validate | — | `python src/validate-ttl.py [path ...]` | 8 SKOS conformance checks; exits 1 on any error |
+| Validate | — | `python src/validate-ttl.py [path ...]` | 15 groups of SKOS conformance checks (see `docs/specifications/vocabulary-validation.md`); exits 1 on any error; summary report in `docs/validation_results/` |
 | Publish | — | `python src/publish_to_vocab_publisher.py [--dry-run]` | copies `data/` to `vocab-publisher/data` (see below) |
 
 Publishing works in four steps:

@@ -4,6 +4,7 @@
 
 
 # Standard prefixes
+@prefix bartoc:  <http://bartoc.org/> .
 @prefix dcat:    <http://www.w3.org/ns/dcat#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix prov:    <http://www.w3.org/ns/prov#> .
@@ -24,191 +25,191 @@
     dcterms:title            "Collections Digitization Glossary"@en ;
     skos:definition          """Controlled glossary for the people, data, and workflows involved in digitising museum and natural-history collections."""@en ;
     dcterms:description      """Controlled glossary for the people, data, and workflows involved in digitising museum and natural-history collections."""@en ;
-    dcterms:creator          "2026-05-16" ;
-    dcterms:publisher        "Date-based versioning based on the last release date" ;
+    dcterms:creator          "Ben Norton" ;
+    dcterms:publisher        "Ben Norton" ;
     dcterms:created          "2026-03-05"^^xsd:date ;
     dcterms:modified         "2026-03-05"^^xsd:date ;
     dcat:version             "2026-05-16" ;
+    bartoc:kos-type          <http://bartoc.org/kos-type/glossary> ;
     vann:preferredNamespaceUri <https://kos.geospecimens.org/glossary/collections-digitization/> ;
     vann:preferredNamespacePrefix "colldigi" ;
     skos:historyNote         "See https://kos.geospecimens.org/glossary/cdt/sources"@en ;
     dcterms:license          <https://creativecommons.org/licenses/by/4.0/> ;
-    dcterms:rights           "See https://kos.geospecimens.org/glossary/cdt/sources" ;
     rdfs:seeAlso             <https://kos.geospecimens.org> ;
-    skos:hasTopConcept       <https://kos.geospecimens.org/glossary/collections-digitization/term/accession-assessment> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/accessioning> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/acquisition> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/action> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/action-specification> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/activity> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/agent> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/anthropology> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/archaeological-material> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/archaeology> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/ark> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/asset> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/astromaterial> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/astromaterial-collection> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/barcode> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/bioinformatics-pipeline> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/biological-collection> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/biological-material> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/biological-object> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/biology> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/catalog-record> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/collection> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/collection-management> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/collection-management-system> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/collection-object> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/collection-workflow> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/concept-harmonization> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/conservator> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/contributor> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/crystallography> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/cultural-heritage> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/cultural-studies> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/curated-holding> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/curator> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/data-curation-and-archival> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/data-capture> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/data-cleaning> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/data-collector> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/data-curation> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/data-curation-workflow> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/data-curator> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/data-entry> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/data-governance> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/data-integration> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/data-lifecycle> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/data-management-plan> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/data-manager> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/data-migration> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/data-mobility> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/data-policy> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/data-preparation> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/data-product> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/data-product-specification> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/data-profiling> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/data-provider> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/data-publication-workflow> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/data-publishing> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/data-quality> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/data-steward> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/data-transformation> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/data-validation> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/dataset> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/deaccession> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/derivation> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/determination> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/digital-collections> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/doi> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/digitization> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/backlog> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/distribution> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/distribution-phase> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/entity> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/environmental-science> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/event> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/event-type> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/extract-transform-load> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/fair-principles> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/feature-of-interest> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/field> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/field-work> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/format-transformation> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/fossil> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/functional-specification> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/generated> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/geological-collection> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/geological-material> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/geologic-specimen> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/geology> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/glossary> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/identifier> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/identifier-assignment> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/initiator> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/igsn> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/iri> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/iterative-workflow> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/kind-of> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/library> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/lsid> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/loan> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/local-identifier> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/man-made-object> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/material-entity> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/material-sample> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/metadata> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/mobilization> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/module> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/museum> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/museum-collection> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/natural-sciences> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/online-collection> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/orcid> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/organization> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/paleontology> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/paleontology-collection> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/parallel-workflow> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/pid> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/physical-collection> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/physical-object> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/pipeline> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/plan> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/plan-specification> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/planned-process> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/preparation> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/preparation-object> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/preparator> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/preservation> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/primary-source> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/procedure> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/procedure-specification> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/process> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/process-protocol> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/project> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/project-phase> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/property> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/provenance> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/provenance-statement> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/quantity-kind> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/registrar> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/repository> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/requirements> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/research-data-publication-workflow> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/ror-id> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/role> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/sample> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/sample-collection-data-entry> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/semantic-interoperability> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/serial-workflow> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/social-sciences> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/source-data-verification> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/space-science> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/specialized-material-entity> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/specification> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/specimen> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/step> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/subprocess> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/task> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/handle> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/tool> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/transaction> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/transaction-identifier> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/trigger> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/uri> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/urn> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/uuid> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/validation> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/value> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/voucher-specimen> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/workflow> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/workflow-action> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/workflow-branch> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/workflow-event> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/workflow-management-system> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/workflow-phase> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/workflow-tool> ;
+    skos:hasTopConcept       <https://kos.geospecimens.org/glossary/collections-digitization/accession-assessment> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/accessioning> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/acquisition> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/action> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/action-specification> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/activity> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/agent> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/anthropology> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/archaeological-material> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/archaeology> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/ark> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/asset> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/astromaterial> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/astromaterial-collection> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/barcode> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/bioinformatics-pipeline> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/biological-collection> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/biological-material> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/biological-object> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/biology> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/catalog-record> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/collection> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/collection-management> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/collection-management-system> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/collection-object> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/collection-workflow> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/concept-harmonization> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/conservator> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/contributor> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/crystallography> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/cultural-heritage> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/cultural-studies> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/curated-holding> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/curator> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/data-curation-and-archival> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/data-capture> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/data-cleaning> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/data-collector> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/data-curation> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/data-curation-workflow> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/data-curator> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/data-entry> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/data-governance> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/data-integration> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/data-lifecycle> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/data-management-plan> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/data-manager> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/data-migration> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/data-mobility> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/data-policy> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/data-preparation> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/data-product> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/data-product-specification> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/data-profiling> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/data-provider> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/data-publication-workflow> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/data-publishing> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/data-quality> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/data-steward> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/data-transformation> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/data-validation> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/dataset> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/deaccession> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/derivation> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/determination> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/digital-collections> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/doi> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/digitization> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/backlog> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/distribution> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/distribution-phase> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/entity> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/environmental-science> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/event> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/event-type> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/extract-transform-load> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/fair-principles> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/feature-of-interest> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/field> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/field-work> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/format-transformation> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/fossil> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/functional-specification> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/generated> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/geological-collection> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/geological-material> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/geologic-specimen> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/geology> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/glossary> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/identifier> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/identifier-assignment> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/initiator> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/igsn> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/iri> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/iterative-workflow> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/kind-of> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/library> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/lsid> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/loan> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/local-identifier> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/man-made-object> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/material-entity> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/material-sample> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/metadata> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/mobilization> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/module> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/museum> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/museum-collection> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/natural-sciences> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/online-collection> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/orcid> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/organization> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/paleontology> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/paleontology-collection> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/parallel-workflow> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/pid> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/physical-collection> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/physical-object> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/pipeline> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/plan> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/plan-specification> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/planned-process> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/preparation> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/preparation-object> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/preparator> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/preservation> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/primary-source> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/procedure> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/procedure-specification> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/process> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/process-protocol> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/project> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/project-phase> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/property> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/provenance> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/provenance-statement> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/quantity-kind> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/registrar> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/repository> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/requirements> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/research-data-publication-workflow> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/ror-id> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/role> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/sample> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/sample-collection-data-entry> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/semantic-interoperability> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/serial-workflow> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/social-sciences> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/source-data-verification> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/space-science> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/specialized-material-entity> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/specification> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/specimen> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/step> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/subprocess> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/task> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/handle> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/tool> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/transaction> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/transaction-identifier> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/trigger> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/uri> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/urn> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/uuid> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/validation> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/value> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/voucher-specimen> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/workflow> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/workflow-action> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/workflow-branch> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/workflow-event> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/workflow-management-system> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/workflow-phase> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/workflow-tool> ;
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
@@ -216,7 +217,7 @@
 # Concepts
 # ==========================================================================
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/accession-assessment>
+<https://kos.geospecimens.org/glossary/collections-digitization/accession-assessment>
     a                        skos:Concept , prov:Activity ;
     skos:prefLabel           "Accession Assessment"@en ;
     skos:definition          """An activity with the goal of determining whether or not a specimen should be accessioned into a collection."""@en ;
@@ -229,7 +230,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/accessioning>
+<https://kos.geospecimens.org/glossary/collections-digitization/accessioning>
     a                        skos:Concept , prov:Activity ;
     skos:prefLabel           "Accessioning"@en ;
     skos:definition          """The formal, documented process to legally add an object or group of objects to a museum collection. A single accession transaction occurs when one or more objects are acquired in the same manner, from one source, and at one time."""@en ;
@@ -242,7 +243,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/acquisition>
+<https://kos.geospecimens.org/glossary/collections-digitization/acquisition>
     a                        skos:Concept , prov:Activity ;
     skos:prefLabel           "Acquisition"@en ;
     skos:definition          """An activity with the objective of gaining physical custody of an object for a museum collection through purchase, donation, bequest, transfer, or fieldwork. This includes the associated metadata primarily derived from primary sources."""@en ;
@@ -256,7 +257,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/action>
+<https://kos.geospecimens.org/glossary/collections-digitization/action>
     a                        skos:Concept , prov:Activity ;
     skos:prefLabel           "Action"@en ;
     skos:definition          """A semantically identifiable behavior of an entity or group of entities"""@en ;
@@ -269,7 +270,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/action-specification>
+<https://kos.geospecimens.org/glossary/collections-digitization/action-specification>
     a                        skos:Concept , prov:Plan ;
     skos:prefLabel           "Action Specification"@en ;
     skos:definition          """A specification composed of a sequence of instructions to achieve some objective."""@en ;
@@ -284,7 +285,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/activity>
+<https://kos.geospecimens.org/glossary/collections-digitization/activity>
     a                        skos:Concept , prov:Entity ;
     skos:prefLabel           "Activity"@en ;
     skos:definition          """An activity is something that occurs over a period of time and acts upon or with entities; it may include consuming, processing, transforming, modifying, relocating, using, or generating entities."""@en ;
@@ -298,7 +299,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/agent>
+<https://kos.geospecimens.org/glossary/collections-digitization/agent>
     a                        skos:Concept , prov:Entity ;
     skos:prefLabel           "Agent"@en ;
     skos:definition          """An agent is something that bears some form of responsibility for an activity taking place, for the existence of an entity, or for another agent's activity."""@en ;
@@ -313,7 +314,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/anthropology>
+<https://kos.geospecimens.org/glossary/collections-digitization/anthropology>
     a                        skos:Concept , prov:Activity ;
     skos:prefLabel           "Anthropology"@en ;
     skos:definition          """Anthropology is the scientific study of humans, human behavior and societies in the past and present."""@en ;
@@ -328,7 +329,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/archaeological-material>
+<https://kos.geospecimens.org/glossary/collections-digitization/archaeological-material>
     a                        skos:Concept , prov:Entity ;
     skos:prefLabel           "Archaeological material"@en ;
     skos:definition          """This class represents an archaeological material, that is a part of a lot of archaeological materials."""@en ;
@@ -342,7 +343,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/archaeology>
+<https://kos.geospecimens.org/glossary/collections-digitization/archaeology>
     a                        skos:Concept , prov:Activity ;
     skos:prefLabel           "Archaeology"@en ;
     skos:definition          """Archaeology, or archeology, is the study of human activity through the recovery and analysis of material culture."""@en ;
@@ -357,7 +358,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/ark>
+<https://kos.geospecimens.org/glossary/collections-digitization/ark>
     a                        skos:Concept , prov:Entity ;
     skos:prefLabel           "Archival Resource Key"@en ;
     skos:definition          """A resolvable URL that serves as a persistent identifier for information objects of any type Notation: ARK"""@en ;
@@ -371,7 +372,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/asset>
+<https://kos.geospecimens.org/glossary/collections-digitization/asset>
     a                        skos:Concept , prov:Entity ;
     skos:prefLabel           "Asset"@en ;
     skos:definition          """An asset represents the conceptual content of a resource."""@en ;
@@ -385,7 +386,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/astromaterial>
+<https://kos.geospecimens.org/glossary/collections-digitization/astromaterial>
     a                        skos:Concept , prov:Entity ;
     skos:prefLabel           "Astromaterial"@en ;
     skos:definition          """A material entity extraterrestrial in origin or a derivative of a process involving an extraterrestrial material (impactite)"""@en ;
@@ -398,7 +399,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/astromaterial-collection>
+<https://kos.geospecimens.org/glossary/collections-digitization/astromaterial-collection>
     a                        skos:Concept , prov:Entity ;
     skos:prefLabel           "Astromaterial Collection"@en ;
     skos:definition          """A curated collection comprised primarily of astromaterials"""@en ;
@@ -411,7 +412,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/barcode>
+<https://kos.geospecimens.org/glossary/collections-digitization/barcode>
     a                        skos:Concept , prov:Entity ;
     skos:prefLabel           "Barcode"@en ;
     skos:definition          """Digital coding system showing an eye-visible linear array of rectangular marks of (possibly) varying width, height and vertical alignment, separated by spaces of (possibly) varying width in which the positioning and size of marks and spaces are used to code information to identify various types of material objects"""@en ;
@@ -426,7 +427,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/bioinformatics-pipeline>
+<https://kos.geospecimens.org/glossary/collections-digitization/bioinformatics-pipeline>
     a                        skos:Concept , prov:Entity ;
     skos:prefLabel           "Bioinformatics Pipeline"@en ;
     skos:definition          """A software pipeline that is composed of a wide array of software algorithms to process biological raw data."""@en ;
@@ -440,7 +441,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/biological-collection>
+<https://kos.geospecimens.org/glossary/collections-digitization/biological-collection>
     a                        skos:Concept , prov:Entity ;
     skos:prefLabel           "Biological Collection"@en ;
     skos:definition          """A museum collection comprised predominantly of biological materials"""@en ;
@@ -453,7 +454,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/biological-material>
+<https://kos.geospecimens.org/glossary/collections-digitization/biological-material>
     a                        skos:Concept , prov:Entity ;
     skos:prefLabel           "Biological Material"@en ;
     skos:definition          """Material entity representative of one or more living organisms from a particular context, megascopic or microscopic"""@en ;
@@ -466,7 +467,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/biological-object>
+<https://kos.geospecimens.org/glossary/collections-digitization/biological-object>
     a                        skos:Concept , prov:Entity ;
     skos:prefLabel           "Biological Object"@en ;
     skos:definition          """Individual items (physical objects) of a material nature, which live, have lived, or are natural products of or from living organisms."""@en ;
@@ -480,7 +481,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/biology>
+<https://kos.geospecimens.org/glossary/collections-digitization/biology>
     a                        skos:Concept , prov:Activity ;
     skos:prefLabel           "Biology"@en ;
     skos:definition          """Biology is the science of life. It is concerned with the characteristics and behaviors of organisms"""@en ;
@@ -494,7 +495,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/catalog-record>
+<https://kos.geospecimens.org/glossary/collections-digitization/catalog-record>
     a                        skos:Concept , prov:Entity ;
     skos:prefLabel           "Catalog Record"@en ;
     skos:definition          """Written or electronic documentation that captures the unique identifying number assigned to a museum object or group of objects, along with a physical description, condition, provenience, and other pertinent information that facilitates physical and intellectual access."""@en ;
@@ -507,7 +508,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/collection>
+<https://kos.geospecimens.org/glossary/collections-digitization/collection>
     a                        skos:Concept , prov:Entity ;
     skos:prefLabel           "Collection"@en ;
     skos:definition          """Designates an accumulated group of objects with a focal characteristic that is assembled and maintained by an agent over time."""@en ;
@@ -521,7 +522,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/collection-management>
+<https://kos.geospecimens.org/glossary/collections-digitization/collection-management>
     a                        skos:Concept , prov:Activity ;
     skos:prefLabel           "Collection Management"@en ;
     skos:definition          """All practices and procedures implemented by a museum in acquiring, documenting, handling, accessing, cataloguing, storing, securing, lending, conserving and disposing of collection objects"""@en ;
@@ -535,7 +536,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/collection-management-system>
+<https://kos.geospecimens.org/glossary/collections-digitization/collection-management-system>
     a                        skos:Concept , prov:Entity ;
     skos:prefLabel           "Collection Management System"@en ;
     skos:definition          """An integrated software tool with a metadata structure specifically designed for capturing, curating, preserving, and accessing data associated with museum collections"""@en ;
@@ -548,7 +549,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/collection-object>
+<https://kos.geospecimens.org/glossary/collections-digitization/collection-object>
     a                        skos:Concept , prov:Entity ;
     skos:prefLabel           "Collection Object"@en ;
     skos:definition          """A physical or digital object that belongs to a museum collection"""@en ;
@@ -561,7 +562,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/collection-workflow>
+<https://kos.geospecimens.org/glossary/collections-digitization/collection-workflow>
     a                        skos:Concept , prov:Activity ;
     skos:prefLabel           "Collection Workflow"@en ;
     skos:definition          """A planned activity that defines role(s), procedures, task(s), and a specific structure in direct support of the care and digitization of museum collections"""@en ;
@@ -575,7 +576,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/concept-harmonization>
+<https://kos.geospecimens.org/glossary/collections-digitization/concept-harmonization>
     a                        skos:Concept , prov:Activity ;
     skos:prefLabel           "Concept Harmonization"@en ;
     skos:definition          """Activity leading to the establishment of a correspondence between two or more closely related or overlapping concepts having in order to eliminate or reduce minor differences between them."""@en ;
@@ -589,7 +590,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/conservator>
+<https://kos.geospecimens.org/glossary/collections-digitization/conservator>
     a                        skos:Concept , prov:Role ;
     skos:prefLabel           "Conservator"@en ;
     skos:definition          """Person who performs the operations necessary to maintain the integrity and value of material objects in an information and documentation organization"""@en ;
@@ -604,7 +605,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/contributor>
+<https://kos.geospecimens.org/glossary/collections-digitization/contributor>
     a                        skos:Concept , prov:Role ;
     skos:prefLabel           "Contributor"@en ;
     skos:definition          """An entity responsible for making contributions to the resource."""@en ;
@@ -618,7 +619,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/crystallography>
+<https://kos.geospecimens.org/glossary/collections-digitization/crystallography>
     a                        skos:Concept , prov:Activity ;
     skos:prefLabel           "Crystallography"@en ;
     skos:definition          """Crystallography is the scientific study of crystals."""@en ;
@@ -633,7 +634,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/cultural-heritage>
+<https://kos.geospecimens.org/glossary/collections-digitization/cultural-heritage>
     a                        skos:Concept , prov:Entity ;
     skos:prefLabel           "Cultural Heritage"@en ;
     skos:definition          """Legacy of physical objects and intangible attributes of a group or a society that are inherited from past generations, maintained and protected in the present and preserved for future generations"""@en ;
@@ -646,7 +647,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/cultural-studies>
+<https://kos.geospecimens.org/glossary/collections-digitization/cultural-studies>
     a                        skos:Concept , prov:Activity ;
     skos:prefLabel           "Cultural Studies"@en ;
     skos:definition          """Cultural studies is a field of theoretically, politically, and empirically engaged cultural analysis that concentrates upon the political dynamics of contemporary culture, its historical foundations, defining traits, conflicts, and contingencies."""@en ;
@@ -660,7 +661,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/curated-holding>
+<https://kos.geospecimens.org/glossary/collections-digitization/curated-holding>
     a                        skos:Concept , prov:Entity ;
     skos:prefLabel           "Curated Holding"@en ;
     skos:definition          """Comprises aggregations of physical objects that are curated and preserved by one or more Agents over time for a specific purpose and audience, and according to a particular collection development plan."""@en ;
@@ -674,7 +675,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/curator>
+<https://kos.geospecimens.org/glossary/collections-digitization/curator>
     a                        skos:Concept , prov:Role ;
     skos:prefLabel           "Curator"@en ;
     skos:definition          """Person responsible for overseeing a collection with expertise in the same domain as the collection"""@en ;
@@ -688,7 +689,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/data-curation-and-archival>
+<https://kos.geospecimens.org/glossary/collections-digitization/data-curation-and-archival>
     a                        skos:Concept , prov:Activity ;
     skos:prefLabel           "Data Archiving"@en ;
     skos:definition          """An activity that includes the preservation of data in a repository, archive, or a deposition database; and curation of data and metadata, database accessions, annotation, and data provenance with the goal of ensuring that data is findable and reusable."""@en ;
@@ -702,7 +703,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/data-capture>
+<https://kos.geospecimens.org/glossary/collections-digitization/data-capture>
     a                        skos:Concept , prov:Activity ;
     skos:prefLabel           "Data Capture"@en ;
     skos:definition          """Deliberate action that results in the registration of a record into a record keeping system."""@en ;
@@ -715,7 +716,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/data-cleaning>
+<https://kos.geospecimens.org/glossary/collections-digitization/data-cleaning>
     a                        skos:Concept , prov:Activity ;
     skos:prefLabel           "Data Cleaning"@en ;
     skos:definition          """Refers to the step or series of steps for cleaning and curating data in a workflow."""@en ;
@@ -730,7 +731,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/data-collector>
+<https://kos.geospecimens.org/glossary/collections-digitization/data-collector>
     a                        skos:Concept , prov:Role ;
     skos:prefLabel           "Data Collector"@en ;
     skos:definition          """Person/institution responsible for finding or gathering/collecting data"""@en ;
@@ -743,7 +744,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/data-curation>
+<https://kos.geospecimens.org/glossary/collections-digitization/data-curation>
     a                        skos:Concept , prov:Activity ;
     skos:prefLabel           "Data Curation"@en ;
     skos:definition          """A planned process in which existing data is collected, organized, and improved in preparation for subsequent use."""@en ;
@@ -757,7 +758,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/data-curation-workflow>
+<https://kos.geospecimens.org/glossary/collections-digitization/data-curation-workflow>
     a                        skos:Concept , prov:Activity ;
     skos:prefLabel           "Data Curation Workflow"@en ;
     skos:definition          """A type of workflow that includes active steps to curate data as an aid to ongoing management of data through its lifecycle."""@en ;
@@ -771,7 +772,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/data-curator>
+<https://kos.geospecimens.org/glossary/collections-digitization/data-curator>
     a                        skos:Concept , prov:Role ;
     skos:prefLabel           "Data Curator"@en ;
     skos:definition          """Person tasked with reviewing, enhancing, cleaning, or standardizing metadata and the associated data submitted for storage, use, and maintenance within a centralized data store or repository"""@en ;
@@ -784,7 +785,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/data-entry>
+<https://kos.geospecimens.org/glossary/collections-digitization/data-entry>
     a                        skos:Concept , prov:Activity ;
     skos:prefLabel           "Data Entry"@en ;
     skos:definition          """The process by which original, source data is inputted by a human into a digital, structured format for later use and analysis."""@en ;
@@ -798,7 +799,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/data-governance>
+<https://kos.geospecimens.org/glossary/collections-digitization/data-governance>
     a                        skos:Concept , prov:Plan ;
     skos:prefLabel           "Data Governance"@en ;
     skos:definition          """The control of data entry and maintenance to ensure the data meets defined standards, qualities, or constraints."""@en ;
@@ -812,7 +813,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/data-integration>
+<https://kos.geospecimens.org/glossary/collections-digitization/data-integration>
     a                        skos:Concept , prov:Plan ;
     skos:prefLabel           "Data Integration"@en ;
     skos:definition          """Systematic combining of data from different independent and potentially heterogeneous sources, to create a more compatible, unified view of these data for research purposes"""@en ;
@@ -826,7 +827,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/data-lifecycle>
+<https://kos.geospecimens.org/glossary/collections-digitization/data-lifecycle>
     a                        skos:Concept , prov:Plan ;
     skos:prefLabel           "Data Lifecycle"@en ;
     skos:definition          """Entire period of time that data exists. This life cycle describes the flow of data starting from planning, collecting, processing, analysing, preserving, sharing and finally reusing the data."""@en ;
@@ -840,7 +841,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/data-management-plan>
+<https://kos.geospecimens.org/glossary/collections-digitization/data-management-plan>
     a                        skos:Concept , prov:Plan ;
     skos:prefLabel           "Data Management Plan"@en ;
     skos:definition          """Statement describing how data will be managed throughout a specified life cycle including terms regarding archiving and potential preservation of the data in a data repository. The plan is considered to be a 'living' document, i.e. one which can be updated when necessary."""@en ;
@@ -854,7 +855,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/data-manager>
+<https://kos.geospecimens.org/glossary/collections-digitization/data-manager>
     a                        skos:Concept , prov:Role ;
     skos:prefLabel           "Data Manager"@en ;
     skos:definition          """A person primarily responsible for database creation, data collection, validation, integration, coding, review, quality evaluation, and archiving, as well as for preparation of reports and data displays."""@en ;
@@ -868,7 +869,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/data-migration>
+<https://kos.geospecimens.org/glossary/collections-digitization/data-migration>
     a                        skos:Concept , prov:Activity ;
     skos:prefLabel           "Data Migration"@en ;
     skos:definition          """The process of transporting data between computers, storage devices, or formats."""@en ;
@@ -882,7 +883,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/data-mobility>
+<https://kos.geospecimens.org/glossary/collections-digitization/data-mobility>
     a                        skos:Concept , prov:Activity ;
     skos:prefLabel           "Data Mobility"@en ;
     skos:definition          """The ability of information to be accessed and exchanged between systems"""@en ;
@@ -895,7 +896,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/data-policy>
+<https://kos.geospecimens.org/glossary/collections-digitization/data-policy>
     a                        skos:Concept , prov:Plan ;
     skos:prefLabel           "Data Policy"@en ;
     skos:definition          """Set of high-level principles that establish a guiding framework for data-related issues."""@en ;
@@ -910,7 +911,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/data-preparation>
+<https://kos.geospecimens.org/glossary/collections-digitization/data-preparation>
     a                        skos:Concept , prov:Activity ;
     skos:prefLabel           "Data Preparation"@en ;
     skos:definition          """Data preparation is the process of manipulating (or pre-processing) data (which may come from disparate data sources) to improve their quality or reduce bias in subsequent analysis."""@en ;
@@ -923,7 +924,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/data-product>
+<https://kos.geospecimens.org/glossary/collections-digitization/data-product>
     a                        skos:Concept , prov:Entity ;
     skos:prefLabel           "Data Product"@en ;
     skos:definition          """A collection of one or more data items that are packaged for or by a specific application."""@en ;
@@ -937,7 +938,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/data-product-specification>
+<https://kos.geospecimens.org/glossary/collections-digitization/data-product-specification>
     a                        skos:Concept , prov:Plan ;
     skos:prefLabel           "Data Product Specification"@en ;
     skos:definition          """Detailed description of a dataset or dataset series together with additional information that will enable it to be created, supplied to and used by another party"""@en ;
@@ -951,7 +952,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/data-profiling>
+<https://kos.geospecimens.org/glossary/collections-digitization/data-profiling>
     a                        skos:Concept , prov:Activity ;
     skos:prefLabel           "Data Profiling"@en ;
     skos:definition          """The statistical analysis and assessment of the quality of data values within a dataset for consistency, uniqueness and logic."""@en ;
@@ -966,7 +967,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/data-provider>
+<https://kos.geospecimens.org/glossary/collections-digitization/data-provider>
     a                        skos:Concept , prov:Role ;
     skos:prefLabel           "Data Provider"@en ;
     skos:definition          """An agent or agents that produces data or reference metadata"""@en ;
@@ -980,7 +981,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/data-publication-workflow>
+<https://kos.geospecimens.org/glossary/collections-digitization/data-publication-workflow>
     a                        skos:Concept , prov:Activity ;
     skos:prefLabel           "Data Publication Workflow"@en ;
     skos:definition          """Activities and processes in a digital environment that lead to the publication of data, associated metadata and accompanying documentation as a web-based resource."""@en ;
@@ -993,7 +994,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/data-publishing>
+<https://kos.geospecimens.org/glossary/collections-digitization/data-publishing>
     a                        skos:Concept , prov:Activity ;
     skos:prefLabel           "Data Publishing"@en ;
     skos:definition          """Process whereby data are subjected to an assessment process to determine whether they should be acquired by a repository; followed by a rigorous acquisition and ingest process that results in products being publicly made available and supported for the long-term by that repository."""@en ;
@@ -1007,7 +1008,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/data-quality>
+<https://kos.geospecimens.org/glossary/collections-digitization/data-quality>
     a                        skos:Concept , prov:Plan ;
     skos:prefLabel           "Data Quality"@en ;
     skos:definition          """The reliability and application efficiency of data."""@en ;
@@ -1021,7 +1022,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/data-steward>
+<https://kos.geospecimens.org/glossary/collections-digitization/data-steward>
     a                        skos:Concept , prov:Role ;
     skos:prefLabel           "Data Steward"@en ;
     skos:definition          """Role within an organization responsible for ensuring metadata quality, integrity, and access in a manner that is consistent with policies and practices established through data governance to ensure the data is fit for reuse."""@en ;
@@ -1034,7 +1035,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/data-transformation>
+<https://kos.geospecimens.org/glossary/collections-digitization/data-transformation>
     a                        skos:Concept , prov:Activity ;
     skos:prefLabel           "Data Transformation"@en ;
     skos:definition          """A process whereby data is changed from one format or structure to another."""@en ;
@@ -1048,7 +1049,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/data-validation>
+<https://kos.geospecimens.org/glossary/collections-digitization/data-validation>
     a                        skos:Concept , prov:Activity ;
     skos:prefLabel           "Data Validation"@en ;
     skos:definition          """Process used to determine if data are inaccurate, incomplete, or unreasonable."""@en ;
@@ -1063,7 +1064,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/dataset>
+<https://kos.geospecimens.org/glossary/collections-digitization/dataset>
     a                        skos:Concept , prov:Entity ;
     skos:prefLabel           "Dataset"@en ;
     skos:definition          """An identifiable collection of data"""@en ;
@@ -1078,7 +1079,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/deaccession>
+<https://kos.geospecimens.org/glossary/collections-digitization/deaccession>
     a                        skos:Concept , prov:Activity ;
     skos:prefLabel           "Deaccession"@en ;
     skos:definition          """The formal, documented process by which a museum or institution permanently removes an object from its permanent collection."""@en ;
@@ -1092,7 +1093,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/derivation>
+<https://kos.geospecimens.org/glossary/collections-digitization/derivation>
     a                        skos:Concept , prov:Entity ;
     skos:prefLabel           "Derivation"@en ;
     skos:definition          """A transformation of an entity into another, an update of an entity resulting in a new one, or the construction of a new entity based on a pre-existing entity."""@en ;
@@ -1107,7 +1108,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/determination>
+<https://kos.geospecimens.org/glossary/collections-digitization/determination>
     a                        skos:Concept , prov:Entity ;
     skos:prefLabel           "Determination"@en ;
     skos:definition          """The systematic identification and classification of a collection object"""@en ;
@@ -1122,7 +1123,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/digital-collections>
+<https://kos.geospecimens.org/glossary/collections-digitization/digital-collections>
     a                        skos:Concept , prov:Entity ;
     skos:prefLabel           "Digital Collections"@en ;
     skos:definition          """Designates an aggregation of digital objects, including digital versions of physical media, digitised resources, or born-digital items. The collection may be online presented or not."""@en ;
@@ -1137,7 +1138,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/doi>
+<https://kos.geospecimens.org/glossary/collections-digitization/doi>
     a                        skos:Concept , prov:Entity ;
     skos:prefLabel           "Digital Object Identifier"@en ;
     skos:definition          """Persistent identifiers standardized by the ISO. DOIs a re an implementation of the handle system and adhere to the URI (Universal Resource Identifier) system. Notation: DOI"""@en ;
@@ -1151,7 +1152,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/digitization>
+<https://kos.geospecimens.org/glossary/collections-digitization/digitization>
     a                        skos:Concept , prov:Activity ;
     skos:prefLabel           "Digitization"@en ;
     skos:definition          """Process of converting analogue materials into digital form"""@en ;
@@ -1164,7 +1165,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/backlog>
+<https://kos.geospecimens.org/glossary/collections-digitization/backlog>
     a                        skos:Concept , prov:Entity ;
     skos:prefLabel           "Digitization Backlog"@en ;
     skos:definition          """Accessioned collection objects for which digitization has not yet begun — meaning no specimen metadata has been captured in a collections management system or similar software."""@en ;
@@ -1178,7 +1179,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/distribution>
+<https://kos.geospecimens.org/glossary/collections-digitization/distribution>
     a                        skos:Concept , prov:Entity ;
     skos:prefLabel           "Distribution"@en ;
     skos:definition          """A specific serialized representation of a dataset."""@en ;
@@ -1192,7 +1193,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/distribution-phase>
+<https://kos.geospecimens.org/glossary/collections-digitization/distribution-phase>
     a                        skos:Concept , prov:Plan ;
     skos:prefLabel           "Distribution Phase"@en ;
     skos:definition          """The stage in a project when a serialized version of a mobilized dataset is made available"""@en ;
@@ -1205,7 +1206,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/entity>
+<https://kos.geospecimens.org/glossary/collections-digitization/entity>
     a                        skos:Concept , prov:Entity ;
     skos:prefLabel           "Entity"@en ;
     skos:definition          """An entity is a physical, digital, conceptual, or other kind of thing with some fixed aspects; entities may be real or imaginary."""@en ;
@@ -1219,7 +1220,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/environmental-science>
+<https://kos.geospecimens.org/glossary/collections-digitization/environmental-science>
     a                        skos:Concept , prov:Activity ;
     skos:prefLabel           "Environmental Science"@en ;
     skos:definition          """Environmental science is the science of the interactions between the physical, chemical, and biological components of the environment, but with particular attention to the effects of humans on the natural environment."""@en ;
@@ -1234,7 +1235,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/event>
+<https://kos.geospecimens.org/glossary/collections-digitization/event>
     a                        skos:Concept , prov:Activity ;
     skos:prefLabel           "Event"@en ;
     skos:definition          """Something that happens or occurs in time and space."""@en ;
@@ -1249,7 +1250,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/event-type>
+<https://kos.geospecimens.org/glossary/collections-digitization/event-type>
     a                        skos:Concept , prov:Activity ;
     skos:prefLabel           "Event Type"@en ;
     skos:definition          """Categorization scheme for grouping events by purpose"""@en ;
@@ -1264,7 +1265,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/extract-transform-load>
+<https://kos.geospecimens.org/glossary/collections-digitization/extract-transform-load>
     a                        skos:Concept , prov:Activity ;
     skos:prefLabel           "Extract Transform Load"@en ;
     skos:definition          """A planned data integration process that extracts concretizations of information from a data source, prepares and transforms them, then loads the transformed concretizations into a target data store."""@en ;
@@ -1277,7 +1278,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/fair-principles>
+<https://kos.geospecimens.org/glossary/collections-digitization/fair-principles>
     a                        skos:Concept , prov:Plan ;
     skos:prefLabel           "FAIR Principles"@en ;
     skos:definition          """The FAIR principles are guidelines to improve the Findability, Accessibility, Interoperability, and Reuse of digital assets. The principles emphasise machine-actionability (i.e., the capacity of computational systems to find, access, interoperate, and reuse data with none or minimal human intervention) because humans increasingly rely on computational support to deal with data as a result of the increase in volume, complexity, and creation speed of data. The principles refer to three types of entities: data (or any digital object), metadata (information about that digital object), and infrastructure."""@en ;
@@ -1291,7 +1292,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/feature-of-interest>
+<https://kos.geospecimens.org/glossary/collections-digitization/feature-of-interest>
     a                        skos:Concept , prov:Entity ;
     skos:prefLabel           "Feature of Interest"@en ;
     skos:definition          """The thing being sampled or transformed in an act of sampling."""@en ;
@@ -1305,7 +1306,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/field>
+<https://kos.geospecimens.org/glossary/collections-digitization/field>
     a                        skos:Concept , prov:Entity ;
     skos:prefLabel           "Field"@en ;
     skos:definition          """User-interface element in which data is entered or presented"""@en ;
@@ -1318,7 +1319,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/field-work>
+<https://kos.geospecimens.org/glossary/collections-digitization/field-work>
     a                        skos:Concept , prov:Activity ;
     skos:prefLabel           "Field Work"@en ;
     skos:definition          """Investigation or other type of formal activity practiced by direct observation in the field as a form of primary reconnaissance"""@en ;
@@ -1331,7 +1332,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/format-transformation>
+<https://kos.geospecimens.org/glossary/collections-digitization/format-transformation>
     a                        skos:Concept , prov:Activity ;
     skos:prefLabel           "Format Transformation"@en ;
     skos:definition          """A type of data transformation that preserves the content of a dataset while converting its representation format."""@en ;
@@ -1344,7 +1345,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/fossil>
+<https://kos.geospecimens.org/glossary/collections-digitization/fossil>
     a                        skos:Concept , prov:Entity ;
     skos:prefLabel           "Fossil"@en ;
     skos:definition          """Any remains, trace, or imprint of a plant or animal preserved in the Earth's crust since some past geologic or prehistoric time; loosely, any evidence of past life."""@en ;
@@ -1357,7 +1358,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/functional-specification>
+<https://kos.geospecimens.org/glossary/collections-digitization/functional-specification>
     a                        skos:Concept , prov:Plan ;
     skos:prefLabel           "Functional Specification"@en ;
     skos:definition          """A functional specification is a specification that describes the characteristics of an object."""@en ;
@@ -1372,7 +1373,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/generated>
+<https://kos.geospecimens.org/glossary/collections-digitization/generated>
     a                        skos:Concept , prov:Activity ;
     skos:prefLabel           "Generated"@en ;
     skos:definition          """The completion of production of a new entity by an activity."""@en ;
@@ -1387,7 +1388,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/geological-collection>
+<https://kos.geospecimens.org/glossary/collections-digitization/geological-collection>
     a                        skos:Concept , prov:Entity ;
     skos:prefLabel           "Geological Collection"@en ;
     skos:definition          """A museum collection comprised predominantly of geological materials."""@en ;
@@ -1400,7 +1401,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/geological-material>
+<https://kos.geospecimens.org/glossary/collections-digitization/geological-material>
     a                        skos:Concept , prov:Entity ;
     skos:prefLabel           "Geological Material"@en ;
     skos:definition          """A material entity comprised of a natural amount of matter generated by some geologic process"""@en ;
@@ -1414,7 +1415,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/geologic-specimen>
+<https://kos.geospecimens.org/glossary/collections-digitization/geologic-specimen>
     a                        skos:Concept , prov:Entity ;
     skos:prefLabel           "Geological Specimen"@en ;
     skos:definition          """A collection object that is a geologic material"""@en ;
@@ -1427,7 +1428,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/geology>
+<https://kos.geospecimens.org/glossary/collections-digitization/geology>
     a                        skos:Concept , prov:Activity ;
     skos:prefLabel           "Geology"@en ;
     skos:definition          """Study of the planet earth, its composition, structure, physical and chemical processes, and history since its origin."""@en ;
@@ -1441,7 +1442,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/glossary>
+<https://kos.geospecimens.org/glossary/collections-digitization/glossary>
     a                        skos:Concept , prov:Entity ;
     skos:prefLabel           "Glossary"@en ;
     skos:definition          """A collection of defined concepts within a domain"""@en ;
@@ -1455,7 +1456,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/identifier>
+<https://kos.geospecimens.org/glossary/collections-digitization/identifier>
     a                        skos:Concept , prov:Entity ;
     skos:prefLabel           "Identifier"@en ;
     skos:definition          """A word, number, letter, symbol, or any combination of these used to uniquely identify or reference an individual instance of an entity within a specific information domain."""@en ;
@@ -1470,7 +1471,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/identifier-assignment>
+<https://kos.geospecimens.org/glossary/collections-digitization/identifier-assignment>
     a                        skos:Concept , prov:Activity ;
     skos:prefLabel           "Identifier assignment"@en ;
     skos:definition          """An activity that results in the allocation of an identifier that may be locally or globally unique"""@en ;
@@ -1485,7 +1486,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/initiator>
+<https://kos.geospecimens.org/glossary/collections-digitization/initiator>
     a                        skos:Concept , prov:Activity ;
     skos:prefLabel           "Initiator"@en ;
     skos:definition          """Something that sets into motion some course of events or causes something to happen."""@en ;
@@ -1500,7 +1501,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/igsn>
+<https://kos.geospecimens.org/glossary/collections-digitization/igsn>
     a                        skos:Concept , prov:Entity ;
     skos:prefLabel           "International Generic Sample Number"@en ;
     skos:definition          """Globally unique, persistent and domain-agnostic identifiers for physical samples resolved through a Handle System. Mirrors the format and usage of DOIs Notation: IGSN"""@en ;
@@ -1514,7 +1515,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/iri>
+<https://kos.geospecimens.org/glossary/collections-digitization/iri>
     a                        skos:Concept , prov:Entity ;
     skos:prefLabel           "Internationalized Resource Identifier"@en ;
     skos:definition          """An internet protocol standard which builds on the Uniform Resource Identifier (URI) protocol by greatly expanding the set of permitted characters. Notation: IRI"""@en ;
@@ -1529,7 +1530,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/iterative-workflow>
+<https://kos.geospecimens.org/glossary/collections-digitization/iterative-workflow>
     a                        skos:Concept , prov:Activity ;
     skos:prefLabel           "Iterative Workflow"@en ;
     skos:definition          """A workflow whose steps are the repetition of the same task type."""@en ;
@@ -1543,7 +1544,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/kind-of>
+<https://kos.geospecimens.org/glossary/collections-digitization/kind-of>
     a                        skos:Concept , prov:Entity ;
     skos:prefLabel           "Kind (of)"@en ;
     skos:definition          """A grouping of entities that share a common set of characteristics in a particular context."""@en ;
@@ -1557,7 +1558,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/library>
+<https://kos.geospecimens.org/glossary/collections-digitization/library>
     a                        skos:Concept , prov:Entity ;
     skos:prefLabel           "Library"@en ;
     skos:definition          """Organization, or part of an organization, the main aim of which is to facilitate the use of such information resources, services and facilities as are required to meet the informational, research, educational, cultural or recreational needs of its users"""@en ;
@@ -1570,7 +1571,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/lsid>
+<https://kos.geospecimens.org/glossary/collections-digitization/lsid>
     a                        skos:Concept , prov:Entity ;
     skos:prefLabel           "Life Science Identifier"@en ;
     skos:definition          """A type of uniform resource name (URN) that conforms to the URN standards defined by the IETF. Notation: LSID"""@en ;
@@ -1584,7 +1585,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/loan>
+<https://kos.geospecimens.org/glossary/collections-digitization/loan>
     a                        skos:Concept , prov:Activity ;
     skos:prefLabel           "Loan"@en ;
     skos:definition          """The temporary transfer of custody of museum property on either a short- term (three years or less) or long-term basis."""@en ;
@@ -1598,7 +1599,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/local-identifier>
+<https://kos.geospecimens.org/glossary/collections-digitization/local-identifier>
     a                        skos:Concept , prov:Entity ;
     skos:prefLabel           "Local Identifier"@en ;
     skos:definition          """Designates an assigned code that is uniquely and meaningfully defined only in the local source system or within the scope of an internal management system."""@en ;
@@ -1613,7 +1614,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/man-made-object>
+<https://kos.geospecimens.org/glossary/collections-digitization/man-made-object>
     a                        skos:Concept , prov:Entity ;
     skos:prefLabel           "Man-made Object"@en ;
     skos:definition          """Comprises all persistent physical objects of any size that are purposely created by human activity and have physical boundaries that separate them completely in an objective way from other objects."""@en ;
@@ -1628,7 +1629,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/material-entity>
+<https://kos.geospecimens.org/glossary/collections-digitization/material-entity>
     a                        skos:Concept , prov:Entity ;
     skos:prefLabel           "Material Entity"@en ;
     skos:definition          """An entity that exists in full during the length of time of its existence, persists through this time while maintaining its identity and has no temporal parts."""@en ;
@@ -1642,7 +1643,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/material-sample>
+<https://kos.geospecimens.org/glossary/collections-digitization/material-sample>
     a                        skos:Concept , prov:Entity ;
     skos:prefLabel           "Material Sample"@en ;
     skos:definition          """A material entity that represents an entity of interest in whole or in part dwc:MaterialSample. Top concept in material sample object type hierarchy. Represents any material sample object."""@en ;
@@ -1656,7 +1657,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/metadata>
+<https://kos.geospecimens.org/glossary/collections-digitization/metadata>
     a                        skos:Concept , prov:Entity ;
     skos:prefLabel           "Metadata"@en ;
     skos:definition          """Data that defines and describes other data"""@en ;
@@ -1669,7 +1670,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/mobilization>
+<https://kos.geospecimens.org/glossary/collections-digitization/mobilization>
     a                        skos:Concept , prov:Activity ;
     skos:prefLabel           "Mobilization"@en ;
     skos:definition          """The process of preparing and transferring data from an internal resource or system to external networks for the purposes of distribution"""@en ;
@@ -1682,7 +1683,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/module>
+<https://kos.geospecimens.org/glossary/collections-digitization/module>
     a                        skos:Concept , prov:Entity ;
     skos:prefLabel           "Module"@en ;
     skos:definition          """A self-contained component (unit or item) that is used in combination with other components."""@en ;
@@ -1696,7 +1697,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/museum>
+<https://kos.geospecimens.org/glossary/collections-digitization/museum>
     a                        skos:Concept , prov:Entity ;
     skos:prefLabel           "Museum"@en ;
     skos:definition          """An institution that cares for (conserves) a collection of artifacts and other objects of scientific, artistic, cultural, or historical importance."""@en ;
@@ -1710,7 +1711,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/museum-collection>
+<https://kos.geospecimens.org/glossary/collections-digitization/museum-collection>
     a                        skos:Concept , prov:Entity ;
     skos:prefLabel           "Museum Collection"@en ;
     skos:definition          """An object aggregate that has as member parts a material sample that is located in a museum as a result of a process of curation."""@en ;
@@ -1725,7 +1726,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/natural-sciences>
+<https://kos.geospecimens.org/glossary/collections-digitization/natural-sciences>
     a                        skos:Concept , prov:Activity ;
     skos:prefLabel           "Natural Sciences"@en ;
     skos:definition          """The natural sciences are those branches of empirical science that produce a comprehension of the natural world through the use of data collected from it by observation and measurement to construct deterministic and/or stochastic quantitative models of its phenomena."""@en ;
@@ -1739,7 +1740,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/online-collection>
+<https://kos.geospecimens.org/glossary/collections-digitization/online-collection>
     a                        skos:Concept , prov:Entity ;
     skos:prefLabel           "Online Collection"@en ;
     skos:definition          """A virtual collection primarily designed and collocated for online presentation. The items presented in an online collection may refer to physical objects or digital resources, or both."""@en ;
@@ -1753,7 +1754,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/orcid>
+<https://kos.geospecimens.org/glossary/collections-digitization/orcid>
     a                        skos:Concept , prov:Entity ;
     skos:prefLabel           "Open Researcher and Contributor ID"@en ;
     skos:definition          """A unique, persistent identifier (PID) for individuals to use as they engage in research, scholarship, and innovation activities. Notation: ORCiD"""@en ;
@@ -1767,7 +1768,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/organization>
+<https://kos.geospecimens.org/glossary/collections-digitization/organization>
     a                        skos:Concept , prov:Entity ;
     skos:prefLabel           "Organization"@en ;
     skos:definition          """An organization is a social or legal institution such as a company, society, etc."""@en ;
@@ -1781,7 +1782,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/paleontology>
+<https://kos.geospecimens.org/glossary/collections-digitization/paleontology>
     a                        skos:Concept , prov:Activity ;
     skos:prefLabel           "Paleontology"@en ;
     skos:definition          """Study of life in past geologic time based on fossil plants and animals."""@en ;
@@ -1795,7 +1796,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/paleontology-collection>
+<https://kos.geospecimens.org/glossary/collections-digitization/paleontology-collection>
     a                        skos:Concept , prov:Entity ;
     skos:prefLabel           "Paleontology Collection"@en ;
     skos:definition          """A museum collection comprised predominantly of fossils"""@en ;
@@ -1808,7 +1809,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/parallel-workflow>
+<https://kos.geospecimens.org/glossary/collections-digitization/parallel-workflow>
     a                        skos:Concept , prov:Activity ;
     skos:prefLabel           "Parallel Workflow"@en ;
     skos:definition          """A workflow with some tasks running concurrently."""@en ;
@@ -1823,7 +1824,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/pid>
+<https://kos.geospecimens.org/glossary/collections-digitization/pid>
     a                        skos:Concept , prov:Entity ;
     skos:prefLabel           "Persistent Identifier"@en ;
     skos:definition          """A globally unique, interoperable, machine-readable and resolvable identifier that disambiguates an entity and provides long-term access to it independent of the entity's physical location or current ownership. The term denotes a general concept and is not tied to any particular standardized format (e.g., UUID)."""@en ;
@@ -1837,7 +1838,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/physical-collection>
+<https://kos.geospecimens.org/glossary/collections-digitization/physical-collection>
     a                        skos:Concept , prov:Entity ;
     skos:prefLabel           "Physical Collection"@en ;
     skos:definition          """Designates an aggregated group of tangible objects"""@en ;
@@ -1851,7 +1852,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/physical-object>
+<https://kos.geospecimens.org/glossary/collections-digitization/physical-object>
     a                        skos:Concept , prov:Entity ;
     skos:prefLabel           "Physical Object"@en ;
     skos:definition          """Items of a material nature that are units for documentation and have physical boundaries that separate them completely in an objective way from other objects."""@en ;
@@ -1867,7 +1868,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/pipeline>
+<https://kos.geospecimens.org/glossary/collections-digitization/pipeline>
     a                        skos:Concept , prov:Entity ;
     skos:prefLabel           "Data Pipeline"@en ;
     skos:definition          """Full set of logically connected steps needed to transform input data into a result, for which one or more outputs of one data transformation step can be the input of one or more subsequent steps"""@en ;
@@ -1880,7 +1881,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/plan>
+<https://kos.geospecimens.org/glossary/collections-digitization/plan>
     a                        skos:Concept , prov:Entity ;
     skos:prefLabel           "Plan"@en ;
     skos:definition          """An entity that represents a set of intended actions or steps executed by one or more agents to achieve some goals."""@en ;
@@ -1894,7 +1895,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/plan-specification>
+<https://kos.geospecimens.org/glossary/collections-digitization/plan-specification>
     a                        skos:Concept , prov:Plan ;
     skos:prefLabel           "Plan specification"@en ;
     skos:definition          """A directive information entity with action specifications and objective specifications as parts, and that may be concretized as a realizable entity that, if realized, is realized in a process in which the bearer tries to achieve the objectives by taking the actions specified."""@en ;
@@ -1908,7 +1909,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/planned-process>
+<https://kos.geospecimens.org/glossary/collections-digitization/planned-process>
     a                        skos:Concept , prov:Activity ;
     skos:prefLabel           "Planned process"@en ;
     skos:definition          """A process that is initiated by an agent who intends to carry out a plan to achieve an objective through one or more actions as described in a plan specification."""@en ;
@@ -1922,7 +1923,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/preparation>
+<https://kos.geospecimens.org/glossary/collections-digitization/preparation>
     a                        skos:Concept , prov:Activity ;
     skos:prefLabel           "Preparation"@en ;
     skos:definition          """An activity, taking place after specimen acquisition, to make a material suitable for a specific purpose such as laboratory (tissue) analysis or long-term preservation"""@en ;
@@ -1935,7 +1936,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/preparation-object>
+<https://kos.geospecimens.org/glossary/collections-digitization/preparation-object>
     a                        skos:Concept ;
     skos:prefLabel           "Preparation Object"@en ;
     skos:definition          """The result of a process performed after specimen collection to render a material entity (collection object) suitable for a defined purpose, such as laboratory (tissue) analysis or long-term preservation."""@en ;
@@ -1949,7 +1950,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/preparator>
+<https://kos.geospecimens.org/glossary/collections-digitization/preparator>
     a                        skos:Concept , prov:Role ;
     skos:prefLabel           "Preparator"@en ;
     skos:definition          """Person carrying out the operations required for the conservation of dead animals for decoration purposes or for scientific study"""@en ;
@@ -1963,7 +1964,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/preservation>
+<https://kos.geospecimens.org/glossary/collections-digitization/preservation>
     a                        skos:Concept , prov:Activity ;
     skos:prefLabel           "Preservation"@en ;
     skos:definition          """Act to prevent or impede biological or physical deterioration of biological material"""@en ;
@@ -1977,7 +1978,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/primary-source>
+<https://kos.geospecimens.org/glossary/collections-digitization/primary-source>
     a                        skos:Concept , prov:Entity ;
     skos:prefLabel           "Primary Source"@en ;
     skos:definition          """Materials that provide first-hand documentation or knowledge, usually of people, places, events or time periods."""@en ;
@@ -1992,7 +1993,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/procedure>
+<https://kos.geospecimens.org/glossary/collections-digitization/procedure>
     a                        skos:Concept , prov:Activity ;
     skos:prefLabel           "Procedure"@en ;
     skos:definition          """An intentional planned process performed by an agent within the context of a workflow"""@en ;
@@ -2007,7 +2008,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/procedure-specification>
+<https://kos.geospecimens.org/glossary/collections-digitization/procedure-specification>
     a                        skos:Concept , prov:Plan ;
     skos:prefLabel           "Procedure Specification"@en ;
     skos:definition          """A specification on the order, transitions and trigger of multiple action specifications that are part of some aggregate action specification."""@en ;
@@ -2021,7 +2022,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/process>
+<https://kos.geospecimens.org/glossary/collections-digitization/process>
     a                        skos:Concept , prov:Activity ;
     skos:prefLabel           "Process"@en ;
     skos:definition          """A coordinated (parallel and/or serial) sequence of tasks that are connected in order to achieve a common goal as part of a workflow"""@en ;
@@ -2034,7 +2035,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/process-protocol>
+<https://kos.geospecimens.org/glossary/collections-digitization/process-protocol>
     a                        skos:Concept , prov:Plan ;
     skos:prefLabel           "Process Protocol"@en ;
     skos:definition          """A standard operating procedure (SOP) that is a collection of activities and the rules that describe when each activity is performed to achieve a specific purpose or objective(s)."""@en ;
@@ -2048,7 +2049,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/project>
+<https://kos.geospecimens.org/glossary/collections-digitization/project>
     a                        skos:Concept , prov:Activity ;
     skos:prefLabel           "Project"@en ;
     skos:definition          """A temporary endeavor undertaken to achieve defined objectives"""@en ;
@@ -2061,7 +2062,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/project-phase>
+<https://kos.geospecimens.org/glossary/collections-digitization/project-phase>
     a                        skos:Concept , prov:Plan ;
     skos:prefLabel           "Project Phase"@en ;
     skos:definition          """A collection of logically-related project activities, usually culminating in the completion of an intended goal or deliverable"""@en ;
@@ -2074,7 +2075,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/property>
+<https://kos.geospecimens.org/glossary/collections-digitization/property>
     a                        skos:Concept , prov:Entity ;
     skos:prefLabel           "Property"@en ;
     skos:definition          """A variable that can be considered (as an investigated property) within a processing step"""@en ;
@@ -2088,7 +2089,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/provenance>
+<https://kos.geospecimens.org/glossary/collections-digitization/provenance>
     a                        skos:Concept , prov:Entity ;
     skos:prefLabel           "Provenance"@en ;
     skos:definition          """Information that documents the history of a described object and related described activities, and that contains information about the origin or source of the described object, any changes that can have taken place since it was originated, and who has had custody of it since it was originated"""@en ;
@@ -2102,7 +2103,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/provenance-statement>
+<https://kos.geospecimens.org/glossary/collections-digitization/provenance-statement>
     a                        skos:Concept , prov:Entity ;
     skos:prefLabel           "Provenance Statement"@en ;
     skos:definition          """Any changes in ownership and custody of a resource since its creation that are significant for its authenticity, integrity, and interpretation."""@en ;
@@ -2116,7 +2117,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/quantity-kind>
+<https://kos.geospecimens.org/glossary/collections-digitization/quantity-kind>
     a                        skos:Concept , prov:Entity ;
     skos:prefLabel           "Quantity Kind"@en ;
     skos:definition          """Any observable property that can be measured and quantified numerically."""@en ;
@@ -2131,7 +2132,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/registrar>
+<https://kos.geospecimens.org/glossary/collections-digitization/registrar>
     a                        skos:Concept , prov:Role ;
     skos:prefLabel           "Registrar"@en ;
     skos:definition          """Person responsible for the surveilling, handling and the action(s) of physical placement of material objects in a museum"""@en ;
@@ -2145,7 +2146,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/repository>
+<https://kos.geospecimens.org/glossary/collections-digitization/repository>
     a                        skos:Concept , prov:Entity ;
     skos:prefLabel           "Repository"@en ;
     skos:definition          """A Web-based resources that preserve, manage, and provide access to many types of digital materials in a variety of formats."""@en ;
@@ -2159,7 +2160,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/requirements>
+<https://kos.geospecimens.org/glossary/collections-digitization/requirements>
     a                        skos:Concept , prov:Plan ;
     skos:prefLabel           "Requirements"@en ;
     skos:definition          """A proposition that states a set of conditions that have to be fulfilled to achieve some specific objective."""@en ;
@@ -2173,7 +2174,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/research-data-publication-workflow>
+<https://kos.geospecimens.org/glossary/collections-digitization/research-data-publication-workflow>
     a                        skos:Concept , prov:Activity ;
     skos:prefLabel           "Research Data Publication Workflow"@en ;
     skos:definition          """Activities and processes in a digital environment that lead to the publication of research data, associated metadata and accompanying documentation and software code on the Web."""@en ;
@@ -2188,7 +2189,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/ror-id>
+<https://kos.geospecimens.org/glossary/collections-digitization/ror-id>
     a                        skos:Concept , prov:Entity ;
     skos:prefLabel           "Research Organization Registry Identifier"@en ;
     skos:definition          """A ROR ID is a unique ID, expressed as a URL, that resolves to research organization's record in the ROR registry for the purposes of facilitating discovery and disambiguation.  Notation: ROR ID"""@en ;
@@ -2202,7 +2203,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/role>
+<https://kos.geospecimens.org/glossary/collections-digitization/role>
     a                        skos:Concept , prov:Entity ;
     skos:prefLabel           "Role"@en ;
     skos:definition          """The function of an entity or agent with respect to an activity, in the context of a usage, generation, invalidation, association, start, and end."""@en ;
@@ -2216,7 +2217,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/sample>
+<https://kos.geospecimens.org/glossary/collections-digitization/sample>
     a                        skos:Concept , prov:Entity ;
     skos:prefLabel           "Sample"@en ;
     skos:definition          """A material entity that represents a specific known entity (feature of interest)"""@en ;
@@ -2229,7 +2230,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/sample-collection-data-entry>
+<https://kos.geospecimens.org/glossary/collections-digitization/sample-collection-data-entry>
     a                        skos:Concept , prov:Activity ;
     skos:prefLabel           "Sample Collection Data Entry"@en ;
     skos:definition          """A planned process that involves the initial entering of data about sample collection into a database."""@en ;
@@ -2243,7 +2244,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/semantic-interoperability>
+<https://kos.geospecimens.org/glossary/collections-digitization/semantic-interoperability>
     a                        skos:Concept , prov:Plan ;
     skos:prefLabel           "Semantic Interoperability"@en ;
     skos:definition          """The capability of different information systems to communicate information consistent with the intended meaning, which encompasses the data structure elements involved, the terminology appearing as data and the associated identifiers"""@en ;
@@ -2257,7 +2258,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/serial-workflow>
+<https://kos.geospecimens.org/glossary/collections-digitization/serial-workflow>
     a                        skos:Concept , prov:Activity ;
     skos:prefLabel           "Serial Workflow"@en ;
     skos:definition          """A workflow whose tasks are carried in a sequence defined in a planned process"""@en ;
@@ -2271,7 +2272,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/social-sciences>
+<https://kos.geospecimens.org/glossary/collections-digitization/social-sciences>
     a                        skos:Concept , prov:Activity ;
     skos:prefLabel           "Social Sciences"@en ;
     skos:definition          """The social sciences are academic disciplines concerned with the study of the social life of human groups and individuals including anthropology, economics, geography, history, political science, psychology, social studies, and sociology."""@en ;
@@ -2285,7 +2286,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/source-data-verification>
+<https://kos.geospecimens.org/glossary/collections-digitization/source-data-verification>
     a                        skos:Concept , prov:Activity ;
     skos:prefLabel           "Source Data Verification"@en ;
     skos:definition          """Confirming the accuracy, authenticity, and thoroughness of information by comparing it to original information and records."""@en ;
@@ -2299,7 +2300,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/space-science>
+<https://kos.geospecimens.org/glossary/collections-digitization/space-science>
     a                        skos:Concept , prov:Activity ;
     skos:prefLabel           "Space Science"@en ;
     skos:definition          """Space science encompasses all of the scientific disciplines that involve space exploration and study natural phenomena and physical bodies occurring in outer space, such as space medicine and astrobiology."""@en ;
@@ -2314,7 +2315,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/specialized-material-entity>
+<https://kos.geospecimens.org/glossary/collections-digitization/specialized-material-entity>
     a                        skos:Concept , prov:Entity ;
     skos:prefLabel           "Specialized Material Entity"@en ;
     skos:definition          """A specialized material entity is a material entity that is defined by having some quality, role or capability."""@en ;
@@ -2328,7 +2329,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/specification>
+<https://kos.geospecimens.org/glossary/collections-digitization/specification>
     a                        skos:Concept , prov:Plan ;
     skos:prefLabel           "Specification"@en ;
     skos:definition          """A specification is a description of the essential technical attributes/requirements for an object or procedure, and may be used to determine that the object / procedure meets its requirements/attributes."""@en ;
@@ -2342,7 +2343,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/specimen>
+<https://kos.geospecimens.org/glossary/collections-digitization/specimen>
     a                        skos:Concept , prov:Entity ;
     skos:prefLabel           "Specimen"@en ;
     skos:definition          """A material entity that represents a generalized population or kind of something defined within some context."""@en ;
@@ -2356,7 +2357,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/step>
+<https://kos.geospecimens.org/glossary/collections-digitization/step>
     a                        skos:Concept , prov:Plan ;
     skos:prefLabel           "Step"@en ;
     skos:definition          """An atomic unit of a workflow plan that describes a specific task performed by an Agent"""@en ;
@@ -2370,7 +2371,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/subprocess>
+<https://kos.geospecimens.org/glossary/collections-digitization/subprocess>
     a                        skos:Concept , prov:Activity ;
     skos:prefLabel           "Subprocess"@en ;
     skos:definition          """A process that is included within another Process."""@en ;
@@ -2384,7 +2385,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/task>
+<https://kos.geospecimens.org/glossary/collections-digitization/task>
     a                        skos:Concept , prov:Activity ;
     skos:prefLabel           "Task"@en ;
     skos:definition          """An atomic unit of a task in a workflow procedure where one or more distinct, clearly defined actions are performed and may be characterized by a starting and ending time"""@en ;
@@ -2398,7 +2399,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/handle>
+<https://kos.geospecimens.org/glossary/collections-digitization/handle>
     a                        skos:Concept , prov:Entity ;
     skos:prefLabel           "The Handle system"@en ;
     skos:definition          """The Handle System provides a general-purpose global name service enabling secure name resolution over the Internet, designed to enable a broad set of communities to use the technology to identify digital content independent of location. The DOI system utilises the Handle System as one component in building an added value application, for the persistent, semantically interoperable, identification of intellectual property entities. Notation: Handle"""@en ;
@@ -2411,7 +2412,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/tool>
+<https://kos.geospecimens.org/glossary/collections-digitization/tool>
     a                        skos:Concept , prov:Entity ;
     skos:prefLabel           "Tool"@en ;
     skos:definition          """Physical or digital resource that helps an agent perform an action"""@en ;
@@ -2425,7 +2426,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/transaction>
+<https://kos.geospecimens.org/glossary/collections-digitization/transaction>
     a                        skos:Concept , prov:Activity ;
     skos:prefLabel           "Transaction"@en ;
     skos:definition          """A cooperative interaction between two agents, involving the exchange or transfer of exchangeable products, services, rights, or funds or the processing of some request by one entity on behalf of the other"""@en ;
@@ -2438,7 +2439,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/transaction-identifier>
+<https://kos.geospecimens.org/glossary/collections-digitization/transaction-identifier>
     a                        skos:Concept , prov:Entity ;
     skos:prefLabel           "Transaction Identifier"@en ;
     skos:definition          """A global or local identifiers for a specific transaction"""@en ;
@@ -2451,7 +2452,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/trigger>
+<https://kos.geospecimens.org/glossary/collections-digitization/trigger>
     a                        skos:Concept , prov:Activity ;
     skos:prefLabel           "Trigger"@en ;
     skos:definition          """A specific event in a planned process that initializes a new workflow branch"""@en ;
@@ -2465,7 +2466,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/uri>
+<https://kos.geospecimens.org/glossary/collections-digitization/uri>
     a                        skos:Concept , prov:Entity ;
     skos:prefLabel           "Uniform Resource Identifier"@en ;
     skos:definition          """A Uniform Resource Identifier (URI) is a compact sequence of characters that identifies an abstract or physical resource. Notation: URI"""@en ;
@@ -2480,7 +2481,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/urn>
+<https://kos.geospecimens.org/glossary/collections-digitization/urn>
     a                        skos:Concept , prov:Entity ;
     skos:prefLabel           "Universal Resource Name"@en ;
     skos:definition          """A URI that identifies a resource by name in a particular namespace. URNs provide globally-unique names for resources as opposed to providing information about their location (URL). Notation: URN"""@en ;
@@ -2495,7 +2496,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/uuid>
+<https://kos.geospecimens.org/glossary/collections-digitization/uuid>
     a                        skos:Concept , prov:Entity ;
     skos:prefLabel           "Universally Unique Identifier (Version 4)"@en ;
     skos:definition          """Most commonly used universal identifier for machine-readable resources Notations: UUID, GUID"""@en ;
@@ -2510,7 +2511,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/validation>
+<https://kos.geospecimens.org/glossary/collections-digitization/validation>
     a                        skos:Concept , prov:Activity ;
     skos:prefLabel           "Validation"@en ;
     skos:definition          """A planned process with objective to check that the accuracy or the quality of a claim or prediction satisfies some criteria and which is assessed by comparing with independent results"""@en ;
@@ -2524,7 +2525,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/value>
+<https://kos.geospecimens.org/glossary/collections-digitization/value>
     a                        skos:Concept , prov:Entity ;
     skos:prefLabel           "Value"@en ;
     skos:definition          """An articulation that is by social convention understood to be potentially assignable to a variable"""@en ;
@@ -2538,7 +2539,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/voucher-specimen>
+<https://kos.geospecimens.org/glossary/collections-digitization/voucher-specimen>
     a                        skos:Concept , prov:Entity ;
     skos:prefLabel           "Voucher specimen"@en ;
     skos:definition          """A specimen that physically and permanently documents data in  published literature by verifying the identity of the organism(s) used in the  study and by doing so ensures that a study which otherwise could not be  repeated can be accurately reviewed or reassessed."""@en ;
@@ -2552,7 +2553,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/workflow>
+<https://kos.geospecimens.org/glossary/collections-digitization/workflow>
     a                        skos:Concept , prov:Activity ;
     skos:prefLabel           "Workflow"@en ;
     skos:definition          """A recorded sequence of connected steps, which may be automated, specifying a reliably repeatable sequence of operations to be undertaken during the lifecycle of data"""@en ;
@@ -2566,7 +2567,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/workflow-action>
+<https://kos.geospecimens.org/glossary/collections-digitization/workflow-action>
     a                        skos:Concept , prov:Activity ;
     skos:prefLabel           "Workflow Action"@en ;
     skos:definition          """An Event with at least one participatory Agent that executes a Task that typically defined in a Plan as part of a Workflow"""@en ;
@@ -2580,7 +2581,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/workflow-branch>
+<https://kos.geospecimens.org/glossary/collections-digitization/workflow-branch>
     a                        skos:Concept , prov:Entity ;
     skos:prefLabel           "Workflow Branch"@en ;
     skos:definition          """A new instance of a workflow that splits from an existing workflow triggered by a planned activity such as acquiring a new collection object from an existing one (subsampling). The new workflow runs in parallel and is optionally reconnected for mobilization purposes."""@en ;
@@ -2593,7 +2594,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/workflow-event>
+<https://kos.geospecimens.org/glossary/collections-digitization/workflow-event>
     a                        skos:Concept , prov:Activity ;
     skos:prefLabel           "Workflow Event"@en ;
     skos:definition          """Something that happens during a process as part of a workflow and commonly affects the flow of the process."""@en ;
@@ -2607,7 +2608,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/workflow-management-system>
+<https://kos.geospecimens.org/glossary/collections-digitization/workflow-management-system>
     a                        skos:Concept , prov:Entity ;
     skos:prefLabel           "Workflow Management System"@en ;
     skos:definition          """A system that defines, creates and manages the execution of workflows through the use of software, running on one or more workflow engines, which is able to interpret the process definition, interact with workflow participants and, where required, invoke the use of IT tools and applications."""@en ;
@@ -2620,7 +2621,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/workflow-phase>
+<https://kos.geospecimens.org/glossary/collections-digitization/workflow-phase>
     a                        skos:Concept , prov:Activity ;
     skos:prefLabel           "Workflow Phase"@en ;
     skos:definition          """A distinguished part of a workflow comprised of a grouping of processes based on conceptual, thematic, functional and temporal criteria"""@en ;
@@ -2634,7 +2635,7 @@
     reg:status               <https://linked.data.gov.au/def/reg-statuses/stable> ;
 .
 
-<https://kos.geospecimens.org/glossary/collections-digitization/term/workflow-tool>
+<https://kos.geospecimens.org/glossary/collections-digitization/workflow-tool>
     a                        skos:Concept , prov:Entity ;
     skos:prefLabel           "Workflow Tool"@en ;
     skos:definition          """Device, system or software used by an Agent to perform specific workflow tasks"""@en ;
@@ -2655,208 +2656,208 @@
     a                        skos:Collection ;
     skos:prefLabel           "Collections"@en ;
     skos:inScheme            <https://kos.geospecimens.org/glossary/collections-digitization> ;
-    skos:member              <https://kos.geospecimens.org/glossary/collections-digitization/term/accession-assessment> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/accessioning> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/acquisition> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/anthropology> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/archaeological-material> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/archaeology> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/astromaterial> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/astromaterial-collection> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/barcode> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/biological-collection> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/biological-material> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/biological-object> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/biology> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/catalog-record> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/collection> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/collection-management> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/collection-management-system> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/collection-object> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/crystallography> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/cultural-heritage> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/cultural-studies> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/curated-holding> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/curator> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/deaccession> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/determination> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/digital-collections> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/digitization> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/backlog> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/distribution> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/environmental-science> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/field-work> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/fossil> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/geological-collection> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/geological-material> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/geologic-specimen> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/geology> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/identifier> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/library> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/loan> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/man-made-object> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/material-entity> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/material-sample> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/museum> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/museum-collection> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/natural-sciences> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/online-collection> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/paleontology> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/paleontology-collection> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/physical-collection> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/physical-object> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/preparation> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/preparation-object> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/preparator> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/preservation> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/primary-source> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/provenance> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/provenance-statement> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/registrar> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/sample> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/sample-collection-data-entry> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/social-sciences> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/space-science> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/specialized-material-entity> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/specimen> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/voucher-specimen> ;
+    skos:member              <https://kos.geospecimens.org/glossary/collections-digitization/accession-assessment> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/accessioning> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/acquisition> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/anthropology> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/archaeological-material> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/archaeology> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/astromaterial> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/astromaterial-collection> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/barcode> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/biological-collection> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/biological-material> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/biological-object> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/biology> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/catalog-record> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/collection> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/collection-management> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/collection-management-system> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/collection-object> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/crystallography> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/cultural-heritage> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/cultural-studies> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/curated-holding> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/curator> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/deaccession> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/determination> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/digital-collections> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/digitization> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/backlog> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/distribution> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/environmental-science> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/field-work> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/fossil> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/geological-collection> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/geological-material> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/geologic-specimen> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/geology> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/identifier> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/library> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/loan> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/man-made-object> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/material-entity> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/material-sample> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/museum> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/museum-collection> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/natural-sciences> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/online-collection> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/paleontology> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/paleontology-collection> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/physical-collection> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/physical-object> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/preparation> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/preparation-object> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/preparator> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/preservation> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/primary-source> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/provenance> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/provenance-statement> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/registrar> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/sample> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/sample-collection-data-entry> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/social-sciences> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/space-science> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/specialized-material-entity> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/specimen> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/voucher-specimen> ;
 .
 
 <https://kos.geospecimens.org/glossary/collections-digitization/collection/data>
     a                        skos:Collection ;
     skos:prefLabel           "Data"@en ;
     skos:inScheme            <https://kos.geospecimens.org/glossary/collections-digitization> ;
-    skos:member              <https://kos.geospecimens.org/glossary/collections-digitization/term/bioinformatics-pipeline> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/concept-harmonization> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/data-capture> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/data-cleaning> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/data-curation> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/data-entry> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/data-governance> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/data-integration> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/data-lifecycle> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/data-management-plan> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/data-migration> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/data-mobility> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/data-policy> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/data-preparation> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/data-product> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/data-product-specification> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/data-profiling> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/data-publishing> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/data-quality> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/data-transformation> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/data-validation> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/dataset> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/extract-transform-load> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/fair-principles> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/feature-of-interest> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/field> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/format-transformation> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/kind-of> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/local-identifier> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/metadata> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/module> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/pipeline> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/repository> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/requirements> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/semantic-interoperability> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/validation> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/value> ;
+    skos:member              <https://kos.geospecimens.org/glossary/collections-digitization/bioinformatics-pipeline> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/concept-harmonization> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/data-capture> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/data-cleaning> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/data-curation> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/data-entry> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/data-governance> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/data-integration> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/data-lifecycle> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/data-management-plan> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/data-migration> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/data-mobility> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/data-policy> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/data-preparation> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/data-product> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/data-product-specification> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/data-profiling> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/data-publishing> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/data-quality> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/data-transformation> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/data-validation> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/dataset> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/extract-transform-load> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/fair-principles> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/feature-of-interest> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/field> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/format-transformation> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/kind-of> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/local-identifier> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/metadata> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/module> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/pipeline> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/repository> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/requirements> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/semantic-interoperability> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/validation> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/value> ;
 .
 
 <https://kos.geospecimens.org/glossary/collections-digitization/collection/global>
     a                        skos:Collection ;
     skos:prefLabel           "Global"@en ;
     skos:inScheme            <https://kos.geospecimens.org/glossary/collections-digitization> ;
-    skos:member              <https://kos.geospecimens.org/glossary/collections-digitization/term/action> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/action-specification> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/agent> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/asset> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/derivation> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/entity> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/event> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/event-type> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/generated> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/glossary> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/organization> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/process-protocol> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/project> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/quantity-kind> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/role> ;
+    skos:member              <https://kos.geospecimens.org/glossary/collections-digitization/action> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/action-specification> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/agent> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/asset> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/derivation> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/entity> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/event> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/event-type> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/generated> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/glossary> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/organization> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/process-protocol> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/project> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/quantity-kind> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/role> ;
 .
 
 <https://kos.geospecimens.org/glossary/collections-digitization/collection/identifiers>
     a                        skos:Collection ;
     skos:prefLabel           "Identifiers"@en ;
     skos:inScheme            <https://kos.geospecimens.org/glossary/collections-digitization> ;
-    skos:member              <https://kos.geospecimens.org/glossary/collections-digitization/term/ark> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/doi> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/igsn> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/iri> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/lsid> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/orcid> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/pid> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/ror-id> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/handle> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/uri> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/urn> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/uuid> ;
+    skos:member              <https://kos.geospecimens.org/glossary/collections-digitization/ark> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/doi> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/igsn> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/iri> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/lsid> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/orcid> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/pid> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/ror-id> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/handle> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/uri> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/urn> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/uuid> ;
 .
 
 <https://kos.geospecimens.org/glossary/collections-digitization/collection/roles>
     a                        skos:Collection ;
     skos:prefLabel           "Roles"@en ;
     skos:inScheme            <https://kos.geospecimens.org/glossary/collections-digitization> ;
-    skos:member              <https://kos.geospecimens.org/glossary/collections-digitization/term/conservator> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/contributor> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/data-collector> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/data-curator> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/data-manager> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/data-provider> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/data-steward> ;
+    skos:member              <https://kos.geospecimens.org/glossary/collections-digitization/conservator> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/contributor> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/data-collector> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/data-curator> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/data-manager> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/data-provider> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/data-steward> ;
 .
 
 <https://kos.geospecimens.org/glossary/collections-digitization/collection/workflows>
     a                        skos:Collection ;
     skos:prefLabel           "Workflows"@en ;
     skos:inScheme            <https://kos.geospecimens.org/glossary/collections-digitization> ;
-    skos:member              <https://kos.geospecimens.org/glossary/collections-digitization/term/activity> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/collection-workflow> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/data-curation-and-archival> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/data-curation-workflow> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/data-publication-workflow> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/distribution-phase> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/functional-specification> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/identifier-assignment> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/initiator> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/iterative-workflow> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/mobilization> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/parallel-workflow> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/plan> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/plan-specification> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/planned-process> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/procedure> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/procedure-specification> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/process> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/project-phase> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/property> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/research-data-publication-workflow> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/serial-workflow> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/source-data-verification> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/specification> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/step> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/subprocess> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/task> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/tool> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/transaction> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/transaction-identifier> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/trigger> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/workflow> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/workflow-action> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/workflow-branch> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/workflow-event> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/workflow-management-system> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/workflow-phase> ,
-                             <https://kos.geospecimens.org/glossary/collections-digitization/term/workflow-tool> ;
+    skos:member              <https://kos.geospecimens.org/glossary/collections-digitization/activity> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/collection-workflow> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/data-curation-and-archival> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/data-curation-workflow> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/data-publication-workflow> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/distribution-phase> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/functional-specification> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/identifier-assignment> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/initiator> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/iterative-workflow> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/mobilization> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/parallel-workflow> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/plan> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/plan-specification> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/planned-process> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/procedure> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/procedure-specification> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/process> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/project-phase> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/property> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/research-data-publication-workflow> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/serial-workflow> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/source-data-verification> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/specification> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/step> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/subprocess> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/task> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/tool> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/transaction> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/transaction-identifier> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/trigger> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/workflow> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/workflow-action> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/workflow-branch> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/workflow-event> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/workflow-management-system> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/workflow-phase> ,
+                             <https://kos.geospecimens.org/glossary/collections-digitization/workflow-tool> ;
 .

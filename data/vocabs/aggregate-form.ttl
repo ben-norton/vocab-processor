@@ -1,10 +1,11 @@
 # Aggregate Form — SKOS ConceptScheme
 # Generated from AggregateForm.xlsx
 # Source sheets used: Concept Scheme, Concepts, Namespaces, Mappings
-# Agents: 2 mapped to this scheme in Agents.xlsx, 4 described below
-# Generated: 2026-10-29
+# Agents: 2 mapped to this scheme in Agents.xlsx, 3 described below
+# Generated: 2026-12-07
 
 # Standard prefixes
+@prefix bartoc:      <http://bartoc.org/> .
 @prefix dcat:        <http://www.w3.org/ns/dcat#> .
 @prefix dcterms:     <http://purl.org/dc/terms/> .
 @prefix isoroles:    <http://def.isotc211.org/iso19115-1/2014/CitationAndResponsiblePartyInformation/code/CI_RoleCode/> .
@@ -19,7 +20,6 @@
 # Workbook-specific prefixes (from the Namespaces sheet)
 
 # Agent prefixes (from Agents.xlsx)
-@prefix agrelon:  <https://d-nb.info/standards/elementset/agrelon#> .
 @prefix cmns-av:  <https://www.omg.org/spec/Commons/AnnotationVocabulary/> .
 @prefix org:      <http://www.w3.org/ns/org#> .
 
@@ -29,26 +29,26 @@
 
 <https://kos.geospecimens.org/def/aggregate-form>
     a                        skos:ConceptScheme ;
-    skos:prefLabel           "Aggregate Form"@en ;
     dcterms:title            "Aggregate Form"@en ;
-    skos:definition          """Aggregate Form is a SKOS concept scheme that enumerates the characteristic macroscopic forms adopted by mineral specimens when individual crystals or grains grow together as a collective mass. The vocabulary describes the overall three-dimensional architecture of a mineral aggregate — the arrangement, orientation, and shape of its constituent grains or crystals — as distinct from the crystallographic form of a single crystal or the bulk rock texture of a hand specimen."""@en ;
     dcterms:description      """Aggregate Form is a SKOS concept scheme that enumerates the characteristic macroscopic forms adopted by mineral specimens when individual crystals or grains grow together as a collective mass. The vocabulary describes the overall three-dimensional architecture of a mineral aggregate — the arrangement, orientation, and shape of its constituent grains or crystals — as distinct from the crystallographic form of a single crystal or the bulk rock texture of a hand specimen."""@en ;
-    dcterms:publisher        <https://kos.geospecimens.org/org/ben-norton> ;
-    dcterms:creator          <https://kos.geospecimens.org/org/ben-norton> ;
-    dcterms:contributor      "https://kos.geospecimens.org/org/minext"@en ;
-    dcterms:provenance       "Most values represent aggregations of multiple resources except for values with the specific source 'Chesterman, C. W. (1978). National Audubon Society field guide to rocks and minerals: North America. Knopf.'"@en ;
+    dcterms:publisher        <https://kos.geospecimens.org/org/geospecimens> ;
+    dcterms:creator          <https://kos.geospecimens.org/org/minext> ;
+    dcterms:provenance       "Definitions were compiled from several sources. Concepts that carry a dcterms:provenance take their definition from Chesterman, C. W. (1978). National Audubon Society field guide to rocks and minerals: North America. Knopf."@en ;
     dcterms:created          "2026-05-06"^^xsd:date ;
-    dcterms:modified         "2026-05-06"^^xsd:date ;
-    dcat:version             "2026-05-06" ;
+    dcterms:modified         "2026-12-07"^^xsd:date ;
+    dcat:version             "2026-12-07" ;
     skos:scopeNote           "This vocabulary applies to specimens where the dominant observable character is the habit of the aggregate as a whole rather than the form of any single crystal."@en ;
-    vann:usageNote           "Term from this vocabulary should be applied when describing the characteristic form of the mineral aggregate visible at the hand-specimen scale. A single specimen may legitimately receive more than one term where distinct aggregate forms co-occur"@en ;
+    vann:usageNote           "Terms from this vocabulary should be applied when describing the characteristic form of the mineral aggregate visible at the hand-specimen scale. A single specimen may legitimately receive more than one term where distinct aggregate forms co-occur."@en ;
+    skos:changeNote          "Registry status of the concept scheme and of 26 concepts changed to accepted on 2026-12-07. Concepts with status deprecated, superseded or invalid are unchanged. On 2026-12-07: Micaceous made narrower than Foliated, Lamellar, which became a top concept; derivation source recorded. All definitions revised as complete sentences with consistent punctuation; labels of the acicular sub-forms changed to the 'Acicular, Parallel' convention; publisher changed to geospecimens.org and contributor removed. On 2026-12-07 the KOS type was republished as bartoc:kos-type (previously dcterms:type), the Meta and Namespaces sheets were brought up to date, and minor text corrections were made."@en ;
     dcat:keyword             "Mineralogical Collection"@en ,
                              "Mineral Properties"@en ,
                              "Minerals"@en ;
-    schema:citation          "Norton B, Walcott R, Burri T, Puschnig A, Dombrowski A, Greber N, Hints O, Mansur A, Ralph J, Richard S, Tacker C. Geological Material Sample Type Vocabulary (pending)."@en ;
+    schema:citation          "Norton B, Walcott R, Burri T, Puschnig A, Dombrowski A, Greber N, Hints O, Mansur A, Ralph J, Richard S, Tacker C. Aggregate Form Vocabulary (pending)."@en ;
+    prov:wasDerivedFrom      "Chesterman, C. W. (1978). National Audubon Society field guide to rocks and minerals: North America. Knopf."@en ;
     schema:license           <https://creativecommons.org/licenses/by/4.0/> ;
     reg:derivationMode       <https://linked.data.gov.au/def/vocdermods/subsetting-and-extension> ;
-    reg:status               <https://linked.data.gov.au/def/reg-statuses/experimental> ;
+    reg:status               <https://linked.data.gov.au/def/reg-statuses/accepted> ;
+    bartoc:kos-type          <http://w3id.org/nkos/nkostype#terminology> ;
     skos:hasTopConcept       <https://kos.geospecimens.org/def/aggregate-form/acicular> ,
                              <https://kos.geospecimens.org/def/aggregate-form/banded> ,
                              <https://kos.geospecimens.org/def/aggregate-form/botryoidal> ,
@@ -58,11 +58,11 @@
                              <https://kos.geospecimens.org/def/aggregate-form/dendritic> ,
                              <https://kos.geospecimens.org/def/aggregate-form/druse> ,
                              <https://kos.geospecimens.org/def/aggregate-form/fibrous> ,
+                             <https://kos.geospecimens.org/def/aggregate-form/foliated-lamellar> ,
                              <https://kos.geospecimens.org/def/aggregate-form/geode> ,
                              <https://kos.geospecimens.org/def/aggregate-form/granular> ,
                              <https://kos.geospecimens.org/def/aggregate-form/mammillary> ,
                              <https://kos.geospecimens.org/def/aggregate-form/massive> ,
-                             <https://kos.geospecimens.org/def/aggregate-form/micaceous> ,
                              <https://kos.geospecimens.org/def/aggregate-form/oolitic> ,
                              <https://kos.geospecimens.org/def/aggregate-form/pisolitic> ,
                              <https://kos.geospecimens.org/def/aggregate-form/radiating> ,
@@ -71,13 +71,13 @@
                              <https://kos.geospecimens.org/def/aggregate-form/wheat-sheaf> ;
     prov:qualifiedAttribution [
         a                prov:Attribution ;
-        prov:agent       <https://kos.geospecimens.org/org/ben-norton> ;
-        dcat:hadRole     isoroles:publisher , isoroles:author ;
+        prov:agent       <https://kos.geospecimens.org/org/geospecimens> ;
+        dcat:hadRole     isoroles:publisher ;
     ] ;
     prov:qualifiedAttribution [
         a                prov:Attribution ;
         prov:agent       <https://kos.geospecimens.org/org/minext> ;
-        dcat:hadRole     isoroles:editor , isoroles:custodian ;
+        dcat:hadRole     isoroles:author , isoroles:editor , isoroles:custodian ;
     ] ;
 .
 
@@ -89,46 +89,50 @@
     a                        skos:Concept ;
     skos:prefLabel           "Acicular"@en ;
     skos:prefLabel           "stenglig"@de ;
-    skos:definition          """Long prismatic needle-like form"""@en ;
+    skos:definition          """An aggregate of long, prismatic, needle-like crystals."""@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/aggregate-form> ;
-    reg:status               <https://linked.data.gov.au/def/reg-statuses/submitted> ;
+    reg:status               <https://linked.data.gov.au/def/reg-statuses/accepted> ;
     skos:topConceptOf        <https://kos.geospecimens.org/def/aggregate-form> ;
     skos:notation            "acicular" ;
+    dcterms:modified         "2026-12-07"^^xsd:date ;
 .
 
 <https://kos.geospecimens.org/def/aggregate-form/acicular-parallel>
     a                        skos:Concept ;
-    skos:prefLabel           "Acicular Parallel"@en ;
+    skos:prefLabel           "Acicular, Parallel"@en ;
     skos:prefLabel           "parallelstenglig"@de ;
-    skos:definition          """Parallel orientation of acicular grains"""@en ;
+    skos:definition          """An aggregate of acicular crystals in parallel orientation."""@en ;
     skos:broader             <https://kos.geospecimens.org/def/aggregate-form/acicular> ;
     skos:inScheme            <https://kos.geospecimens.org/def/aggregate-form> ;
-    reg:status               <https://linked.data.gov.au/def/reg-statuses/submitted> ;
+    reg:status               <https://linked.data.gov.au/def/reg-statuses/accepted> ;
     skos:notation            "acicularParallel" ;
+    dcterms:modified         "2026-12-07"^^xsd:date ;
     skos:broadMatch          <https://kos.geospecimens.org/def/aggregate-form/acicular> ;
 .
 
 <https://kos.geospecimens.org/def/aggregate-form/acicular-radial>
     a                        skos:Concept ;
-    skos:prefLabel           "Acicular Radial"@en ;
+    skos:prefLabel           "Acicular, Radial"@en ;
     skos:prefLabel           "radialstenglig"@de ;
-    skos:definition          """Radial orientation of acicular grains (e.g. aragonite aggregates)"""@en ;
+    skos:definition          """An aggregate of acicular crystals radiating from a common center (e.g. aragonite)."""@en ;
     skos:broader             <https://kos.geospecimens.org/def/aggregate-form/acicular> ;
     skos:inScheme            <https://kos.geospecimens.org/def/aggregate-form> ;
-    reg:status               <https://linked.data.gov.au/def/reg-statuses/submitted> ;
+    reg:status               <https://linked.data.gov.au/def/reg-statuses/accepted> ;
     skos:notation            "acicularRadial" ;
+    dcterms:modified         "2026-12-07"^^xsd:date ;
     skos:broadMatch          <https://kos.geospecimens.org/def/aggregate-form/acicular> ;
 .
 
 <https://kos.geospecimens.org/def/aggregate-form/acicular-random>
     a                        skos:Concept ;
-    skos:prefLabel           "Acicular Random"@en ;
+    skos:prefLabel           "Acicular, Random"@en ;
     skos:prefLabel           "wirrstenglig"@de ;
-    skos:definition          """Randomly oriented acicular grains"""@en ;
+    skos:definition          """An aggregate of randomly oriented acicular crystals."""@en ;
     skos:broader             <https://kos.geospecimens.org/def/aggregate-form/acicular> ;
     skos:inScheme            <https://kos.geospecimens.org/def/aggregate-form> ;
-    reg:status               <https://linked.data.gov.au/def/reg-statuses/submitted> ;
+    reg:status               <https://linked.data.gov.au/def/reg-statuses/accepted> ;
     skos:notation            "acicularRandom" ;
+    dcterms:modified         "2026-12-07"^^xsd:date ;
     skos:broadMatch          <https://kos.geospecimens.org/def/aggregate-form/acicular> ;
 .
 
@@ -136,99 +140,108 @@
     a                        skos:Concept ;
     skos:prefLabel           "Banded"@en ;
     skos:prefLabel           "gebändert"@de ;
-    skos:definition          """Parallel oriented fibres resulting from distinct periods of crystallization"""@en ;
+    skos:definition          """An aggregate of parallel-oriented grains in layers that record distinct periods of crystallization."""@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/aggregate-form> ;
-    reg:status               <https://linked.data.gov.au/def/reg-statuses/submitted> ;
+    reg:status               <https://linked.data.gov.au/def/reg-statuses/accepted> ;
     skos:topConceptOf        <https://kos.geospecimens.org/def/aggregate-form> ;
     skos:notation            "banded" ;
+    dcterms:modified         "2026-12-07"^^xsd:date ;
 .
 
 <https://kos.geospecimens.org/def/aggregate-form/botryoidal>
     a                        skos:Concept ;
     skos:prefLabel           "Botryoidal"@en ;
-    skos:definition          """Resembling a bunch of grapes; also called globular (e.g. malachite)."""@en ;
+    skos:definition          """An aggregate of rounded masses resembling a bunch of grapes; also called globular (e.g. malachite)."""@en ;
     dcterms:provenance       "Chesterman, C. W. (1978). National Audubon Society field guide to rocks and minerals: North America. Knopf."@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/aggregate-form> ;
-    reg:status               <https://linked.data.gov.au/def/reg-statuses/submitted> ;
+    reg:status               <https://linked.data.gov.au/def/reg-statuses/accepted> ;
     skos:topConceptOf        <https://kos.geospecimens.org/def/aggregate-form> ;
     skos:notation            "botryoidal" ;
+    dcterms:modified         "2026-12-07"^^xsd:date ;
 .
 
 <https://kos.geospecimens.org/def/aggregate-form/columnar>
     a                        skos:Concept ;
     skos:prefLabel           "Columnar"@en ;
-    skos:definition          """Slender, parallel columns (e.g. beryl)."""@en ;
+    skos:definition          """An aggregate of slender, parallel columns (e.g. beryl)."""@en ;
     dcterms:provenance       "Chesterman, C. W. (1978). National Audubon Society field guide to rocks and minerals: North America. Knopf."@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/aggregate-form> ;
-    reg:status               <https://linked.data.gov.au/def/reg-statuses/submitted> ;
+    reg:status               <https://linked.data.gov.au/def/reg-statuses/accepted> ;
     skos:topConceptOf        <https://kos.geospecimens.org/def/aggregate-form> ;
     skos:notation            "columnar" ;
+    dcterms:modified         "2026-12-07"^^xsd:date ;
 .
 
 <https://kos.geospecimens.org/def/aggregate-form/concentric>
     a                        skos:Concept ;
     skos:prefLabel           "Concentric"@en ;
     skos:prefLabel           "konzentrisch"@de ;
-    skos:definition          """Minerals grew in distinct bands around a center as in malachite or agate. Often the bands consist of parallel oriented fibres like in cut botryoidal hematite aggregate."""@en ;
+    skos:definition          """An aggregate in which the mineral grew in distinct bands around a center, as in malachite or agate; the bands often consist of parallel-oriented fibers, as in cut botryoidal hematite."""@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/aggregate-form> ;
-    reg:status               <https://linked.data.gov.au/def/reg-statuses/submitted> ;
+    reg:status               <https://linked.data.gov.au/def/reg-statuses/accepted> ;
     skos:topConceptOf        <https://kos.geospecimens.org/def/aggregate-form> ;
     skos:notation            "concentric" ;
+    dcterms:modified         "2026-12-07"^^xsd:date ;
 .
 
 <https://kos.geospecimens.org/def/aggregate-form/coxcomb>
     a                        skos:Concept ;
     skos:prefLabel           "Coxcomb"@en ;
-    skos:definition          """A serrated crust like arrangement of twinned crystals (marcasite)."""@en ;
+    skos:definition          """A serrated, crust-like arrangement of twinned crystals (e.g. marcasite)."""@en ;
     dcterms:provenance       "Chesterman, C. W. (1978). National Audubon Society field guide to rocks and minerals: North America. Knopf."@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/aggregate-form> ;
-    reg:status               <https://linked.data.gov.au/def/reg-statuses/submitted> ;
+    reg:status               <https://linked.data.gov.au/def/reg-statuses/accepted> ;
     skos:topConceptOf        <https://kos.geospecimens.org/def/aggregate-form> ;
     skos:notation            "coxcomb" ;
+    dcterms:modified         "2026-12-07"^^xsd:date ;
 .
 
 <https://kos.geospecimens.org/def/aggregate-form/dendritic>
     a                        skos:Concept ;
     skos:prefLabel           "Dendritic"@en ;
     skos:prefLabel           "dendritisch"@de ;
-    skos:definition          """Mineral exhibiting a branching, tree- or root- like structure."""@en ;
+    skos:definition          """An aggregate with a branching, tree-like or root-like structure."""@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/aggregate-form> ;
-    reg:status               <https://linked.data.gov.au/def/reg-statuses/submitted> ;
+    reg:status               <https://linked.data.gov.au/def/reg-statuses/accepted> ;
     skos:topConceptOf        <https://kos.geospecimens.org/def/aggregate-form> ;
     skos:notation            "dendritic" ;
+    dcterms:modified         "2026-12-07"^^xsd:date ;
 .
 
 <https://kos.geospecimens.org/def/aggregate-form/druse>
     a                        skos:Concept ;
     skos:prefLabel           "Druse"@en ;
-    skos:definition          """A coating or crust of small projecting crystals on the wall or vein of a cavity (e.g. quartz)."""@en ;
+    skos:definition          """A coating or crust of small projecting crystals on the wall of a cavity or vein (e.g. quartz)."""@en ;
     dcterms:provenance       "Chesterman, C. W. (1978). National Audubon Society field guide to rocks and minerals: North America. Knopf."@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/aggregate-form> ;
-    reg:status               <https://linked.data.gov.au/def/reg-statuses/submitted> ;
+    reg:status               <https://linked.data.gov.au/def/reg-statuses/accepted> ;
     skos:topConceptOf        <https://kos.geospecimens.org/def/aggregate-form> ;
     skos:notation            "druse" ;
+    dcterms:modified         "2026-12-07"^^xsd:date ;
 .
 
 <https://kos.geospecimens.org/def/aggregate-form/fibrous>
     a                        skos:Concept ;
     skos:prefLabel           "Fibrous"@en ;
     skos:prefLabel           "faserig"@de ;
-    skos:definition          """Minerals crystallise in needlelike grains or fibers as in asbestos."""@en ;
+    skos:definition          """An aggregate of needle-like grains or fibers, as in asbestos."""@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/aggregate-form> ;
-    reg:status               <https://linked.data.gov.au/def/reg-statuses/submitted> ;
+    reg:status               <https://linked.data.gov.au/def/reg-statuses/accepted> ;
     skos:topConceptOf        <https://kos.geospecimens.org/def/aggregate-form> ;
     skos:notation            "fibrous" ;
+    dcterms:modified         "2026-12-07"^^xsd:date ;
 .
 
 <https://kos.geospecimens.org/def/aggregate-form/fibrous-parallel>
     a                        skos:Concept ;
     skos:prefLabel           "Fibrous, Parallel"@en ;
     skos:prefLabel           "parallelfaserig"@de ;
-    skos:definition          """Parallel crystallization in needlelike grains or fibers as often exhibited by asbestos clefts."""@en ;
+    skos:definition          """An aggregate of needle-like grains or fibers in parallel orientation, as often exhibited by asbestos in veins."""@en ;
     skos:broader             <https://kos.geospecimens.org/def/aggregate-form/fibrous> ;
     skos:inScheme            <https://kos.geospecimens.org/def/aggregate-form> ;
-    reg:status               <https://linked.data.gov.au/def/reg-statuses/submitted> ;
+    reg:status               <https://linked.data.gov.au/def/reg-statuses/accepted> ;
     skos:notation            "fibrousParallel" ;
+    dcterms:modified         "2026-12-07"^^xsd:date ;
     skos:broadMatch          <https://kos.geospecimens.org/def/aggregate-form/fibrous> ;
 .
 
@@ -236,11 +249,12 @@
     a                        skos:Concept ;
     skos:prefLabel           "Fibrous, Random"@en ;
     skos:prefLabel           "Wirfaserig"@de ;
-    skos:definition          """Randomly oriented crystallization in needlelike grains or fibers as often exhibited by nepherite"""@en ;
+    skos:definition          """An aggregate of randomly oriented needle-like grains or fibers, as often exhibited by nephrite."""@en ;
     skos:broader             <https://kos.geospecimens.org/def/aggregate-form/fibrous> ;
     skos:inScheme            <https://kos.geospecimens.org/def/aggregate-form> ;
-    reg:status               <https://linked.data.gov.au/def/reg-statuses/submitted> ;
+    reg:status               <https://linked.data.gov.au/def/reg-statuses/accepted> ;
     skos:notation            "fibrousRandom" ;
+    dcterms:modified         "2026-12-07"^^xsd:date ;
     skos:broadMatch          <https://kos.geospecimens.org/def/aggregate-form/fibrous> ;
 .
 
@@ -248,149 +262,158 @@
     a                        skos:Concept ;
     skos:prefLabel           "Foliated, Lamellar"@en ;
     skos:prefLabel           "blättrig"@de ;
-    skos:definition          """Thin layers or leaves that can be separated from each other (e.g. mica)"""@en ;
-    skos:broader             <https://kos.geospecimens.org/def/aggregate-form/fibrous> ;
+    skos:definition          """An aggregate composed of thin, parallel layers or leaves that can be separated from one another; the general term for layered aggregates."""@en ;
+    skos:changeNote          "Made a top concept and definition sharpened on 2026-12-07; Micaceous is now its narrower concept."@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/aggregate-form> ;
-    reg:status               <https://linked.data.gov.au/def/reg-statuses/submitted> ;
+    reg:status               <https://linked.data.gov.au/def/reg-statuses/accepted> ;
+    skos:topConceptOf        <https://kos.geospecimens.org/def/aggregate-form> ;
     skos:notation            "foliatedLamellar" ;
-    skos:broadMatch          <https://kos.geospecimens.org/def/aggregate-form/fibrous> ;
+    dcterms:modified         "2026-12-07"^^xsd:date ;
 .
 
 <https://kos.geospecimens.org/def/aggregate-form/geode>
     a                        skos:Concept ;
     skos:prefLabel           "Geode"@en ;
-    skos:definition          """A rounded, hollow nodule, lined with crystals, usually quartz or calcite (e.g. amethyst)."""@en ;
+    skos:definition          """A rounded, hollow nodule lined with crystals, usually quartz or calcite (e.g. amethyst)."""@en ;
     dcterms:provenance       "Chesterman, C. W. (1978). National Audubon Society field guide to rocks and minerals: North America. Knopf."@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/aggregate-form> ;
-    reg:status               <https://linked.data.gov.au/def/reg-statuses/submitted> ;
+    reg:status               <https://linked.data.gov.au/def/reg-statuses/accepted> ;
     skos:topConceptOf        <https://kos.geospecimens.org/def/aggregate-form> ;
     skos:notation            "geode" ;
+    dcterms:modified         "2026-12-07"^^xsd:date ;
 .
 
 <https://kos.geospecimens.org/def/aggregate-form/granular>
     a                        skos:Concept ;
     skos:prefLabel           "Granular"@en ;
     skos:prefLabel           "körnig"@de ;
-    skos:definition          """Made up of mineral grains that are of approximately equal size."""@en ;
+    skos:definition          """An aggregate made up of mineral grains of approximately equal size."""@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/aggregate-form> ;
-    reg:status               <https://linked.data.gov.au/def/reg-statuses/submitted> ;
+    reg:status               <https://linked.data.gov.au/def/reg-statuses/accepted> ;
     skos:topConceptOf        <https://kos.geospecimens.org/def/aggregate-form> ;
     skos:notation            "granular" ;
+    dcterms:modified         "2026-12-07"^^xsd:date ;
 .
 
 <https://kos.geospecimens.org/def/aggregate-form/mammillary>
     a                        skos:Concept ;
     skos:prefLabel           "Mammillary"@en ;
-    skos:definition          """Forming smooth, rounded masses; "breastlike" (e.g. hematite)."""@en ;
+    skos:definition          """An aggregate forming smooth, rounded, breast-like masses (e.g. hematite)."""@en ;
     dcterms:provenance       "Chesterman, C. W. (1978). National Audubon Society field guide to rocks and minerals: North America. Knopf."@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/aggregate-form> ;
-    reg:status               <https://linked.data.gov.au/def/reg-statuses/submitted> ;
+    reg:status               <https://linked.data.gov.au/def/reg-statuses/accepted> ;
     skos:topConceptOf        <https://kos.geospecimens.org/def/aggregate-form> ;
     skos:notation            "mammillary" ;
+    dcterms:modified         "2026-12-07"^^xsd:date ;
 .
 
 <https://kos.geospecimens.org/def/aggregate-form/massive>
     a                        skos:Concept ;
     skos:prefLabel           "Massive"@en ;
-    skos:definition          """Interlocking mineral grains, lacking apparent structure (e.g. limonite)."""@en ;
+    skos:definition          """An aggregate of interlocking mineral grains lacking apparent structure (e.g. limonite)."""@en ;
     dcterms:provenance       "Chesterman, C. W. (1978). National Audubon Society field guide to rocks and minerals: North America. Knopf."@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/aggregate-form> ;
-    reg:status               <https://linked.data.gov.au/def/reg-statuses/submitted> ;
+    reg:status               <https://linked.data.gov.au/def/reg-statuses/accepted> ;
     skos:topConceptOf        <https://kos.geospecimens.org/def/aggregate-form> ;
     skos:notation            "massive" ;
+    dcterms:modified         "2026-12-07"^^xsd:date ;
 .
 
 <https://kos.geospecimens.org/def/aggregate-form/micaceous>
     a                        skos:Concept ;
     skos:prefLabel           "Micaceous"@en ;
-    skos:definition          """Forming thin, flat, easily separated sheets (e.g. muscovite)."""@en ;
+    skos:definition          """A foliated aggregate of very thin, flat, flexible sheets resembling mica (e.g. muscovite, chlorite)."""@en ;
+    skos:broader             <https://kos.geospecimens.org/def/aggregate-form/foliated-lamellar> ;
     dcterms:provenance       "Chesterman, C. W. (1978). National Audubon Society field guide to rocks and minerals: North America. Knopf."@en ;
+    skos:changeNote          "Moved under Foliated, Lamellar on 2026-12-07 to resolve near-duplicate definitions."@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/aggregate-form> ;
-    reg:status               <https://linked.data.gov.au/def/reg-statuses/submitted> ;
-    skos:topConceptOf        <https://kos.geospecimens.org/def/aggregate-form> ;
+    reg:status               <https://linked.data.gov.au/def/reg-statuses/accepted> ;
     skos:notation            "micaceous" ;
+    dcterms:modified         "2026-12-07"^^xsd:date ;
 .
 
 <https://kos.geospecimens.org/def/aggregate-form/oolitic>
     a                        skos:Concept ;
     skos:prefLabel           "Oolitic"@en ;
     skos:prefLabel           "oolithisch"@de ;
-    skos:definition          """Egg-formed, generally concentrically formed accretionary bodies of mm size like in oolithic limestone."""@en ;
+    skos:definition          """An aggregate of egg-shaped, generally concentrically formed accretionary bodies of millimeter size, as in oolitic limestone."""@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/aggregate-form> ;
-    reg:status               <https://linked.data.gov.au/def/reg-statuses/submitted> ;
+    reg:status               <https://linked.data.gov.au/def/reg-statuses/accepted> ;
     skos:topConceptOf        <https://kos.geospecimens.org/def/aggregate-form> ;
     skos:notation            "oolitic" ;
+    dcterms:modified         "2026-12-07"^^xsd:date ;
 .
 
 <https://kos.geospecimens.org/def/aggregate-form/pisolitic>
     a                        skos:Concept ;
     skos:prefLabel           "Pisolitic"@en ;
     skos:prefLabel           "pisolitisch"@de ;
-    skos:definition          """Egg-formed, generally concentrically formed accretionary bodies of mm-cm size like in bauxite."""@en ;
+    skos:definition          """An aggregate of egg-shaped, generally concentrically formed accretionary bodies of millimeter to centimeter size, as in bauxite."""@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/aggregate-form> ;
-    reg:status               <https://linked.data.gov.au/def/reg-statuses/submitted> ;
+    reg:status               <https://linked.data.gov.au/def/reg-statuses/accepted> ;
     skos:topConceptOf        <https://kos.geospecimens.org/def/aggregate-form> ;
     skos:notation            "pisolitic" ;
+    dcterms:modified         "2026-12-07"^^xsd:date ;
 .
 
 <https://kos.geospecimens.org/def/aggregate-form/radiating>
     a                        skos:Concept ;
     skos:prefLabel           "Radiating"@en ;
-    skos:definition          """Radial outward growth around a central point (e.g. wavellite)."""@en ;
+    skos:definition          """An aggregate of crystals growing radially outward from a central point (e.g. wavellite)."""@en ;
     dcterms:provenance       "Chesterman, C. W. (1978). National Audubon Society field guide to rocks and minerals: North America. Knopf."@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/aggregate-form> ;
-    reg:status               <https://linked.data.gov.au/def/reg-statuses/submitted> ;
+    reg:status               <https://linked.data.gov.au/def/reg-statuses/accepted> ;
     skos:topConceptOf        <https://kos.geospecimens.org/def/aggregate-form> ;
     skos:notation            "radiating" ;
+    dcterms:modified         "2026-12-07"^^xsd:date ;
 .
 
 <https://kos.geospecimens.org/def/aggregate-form/reniform>
     a                        skos:Concept ;
     skos:prefLabel           "Reniform"@en ;
-    skos:definition          """Kidney-shaped (e.g. pyrolusite)."""@en ;
+    skos:definition          """An aggregate forming kidney-shaped masses (e.g. pyrolusite)."""@en ;
     dcterms:provenance       "Chesterman, C. W. (1978). National Audubon Society field guide to rocks and minerals: North America. Knopf."@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/aggregate-form> ;
-    reg:status               <https://linked.data.gov.au/def/reg-statuses/submitted> ;
+    reg:status               <https://linked.data.gov.au/def/reg-statuses/accepted> ;
     skos:topConceptOf        <https://kos.geospecimens.org/def/aggregate-form> ;
     skos:notation            "reniform" ;
+    dcterms:modified         "2026-12-07"^^xsd:date ;
 .
 
 <https://kos.geospecimens.org/def/aggregate-form/stalactitic>
     a                        skos:Concept ;
     skos:prefLabel           "Stalactitic"@en ;
-    skos:definition          """Slender, icicle-shaped formations (e.g. goethite)."""@en ;
+    skos:definition          """An aggregate forming slender, icicle-shaped masses (e.g. goethite)."""@en ;
     dcterms:provenance       "Chesterman, C. W. (1978). National Audubon Society field guide to rocks and minerals: North America. Knopf."@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/aggregate-form> ;
-    reg:status               <https://linked.data.gov.au/def/reg-statuses/submitted> ;
+    reg:status               <https://linked.data.gov.au/def/reg-statuses/accepted> ;
     skos:topConceptOf        <https://kos.geospecimens.org/def/aggregate-form> ;
     skos:notation            "stalactitic" ;
+    dcterms:modified         "2026-12-07"^^xsd:date ;
 .
 
 <https://kos.geospecimens.org/def/aggregate-form/wheat-sheaf>
     a                        skos:Concept ;
     skos:prefLabel           "Wheat Sheaf"@en ;
-    skos:definition          """A bundle-like aggregate of fine crystals (e.g. stilbite)."""@en ;
+    skos:definition          """A bundle-like aggregate of fine crystals resembling a sheaf of wheat (e.g. stilbite)."""@en ;
     dcterms:provenance       "Chesterman, C. W. (1978). National Audubon Society field guide to rocks and minerals: North America. Knopf."@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/aggregate-form> ;
-    reg:status               <https://linked.data.gov.au/def/reg-statuses/submitted> ;
+    reg:status               <https://linked.data.gov.au/def/reg-statuses/accepted> ;
     skos:topConceptOf        <https://kos.geospecimens.org/def/aggregate-form> ;
     skos:notation            "wheatSheaf" ;
+    dcterms:modified         "2026-12-07"^^xsd:date ;
 .
 
 # ============================================================================
 # Agents (from Agents.xlsx)
 # ============================================================================
 
-<https://kos.geospecimens.org/org/ben-norton>
-    a schema:Person ;
-    schema:name "Ben Norton" ;
-    schema:identifier <https://orcid.org/0000-0002-5819-9134> ;
-    schema:email "ben.norton@yale.edu" ;
-    schema:url "https://mbnorton.com"^^xsd:anyURI ;
-    schema:parentOrganization <https://kos.geospecimens.org/org/yale-university> ;
-    schema:memberOf <https://kos.geospecimens.org/org/minext> ;
-    agrelon:hasEmployer <https://kos.geospecimens.org/org/yale-university> ;
-    agrelon:isMemberOf <https://kos.geospecimens.org/org/minext> ;
+<https://kos.geospecimens.org/org/geospecimens>
+    a schema:Organization ;
+    schema:name "geospecimens.org" ;
+    schema:url "https://kos.geospecimens.org/"^^xsd:anyURI ;
+    schema:homepage "https://kos.geospecimens.org/"^^xsd:anyURI ;
+    rdfs:comment "Publisher of the KOS Geospecimens Platform vocabularies; matches the foaf:Agent used by build_xkos_ap_no.py for the meteorite classification."@en ;
 .
 
 <https://kos.geospecimens.org/org/minext>
@@ -401,14 +424,6 @@
     cmns-av:acronym "MinExt" ;
     schema:memberOf <https://kos.geospecimens.org/org/tdwg> ;
     org:unitOf <https://kos.geospecimens.org/org/tdwg> ;
-.
-
-<https://kos.geospecimens.org/org/yale-university>
-    a schema:Organization ;
-    schema:name "Yale University" ;
-    schema:url "https://www.yale.edu"^^xsd:anyURI ;
-    schema:homepage "https://www.yale.edu"^^xsd:anyURI ;
-    rdfs:comment "Also identified by GBIF GRSciColl IRI: https://scientific-collections.gbif.org/institution/75f50140-830d-4630-a290-3d6e951a7c29"@en ;
 .
 
 <https://kos.geospecimens.org/org/tdwg>

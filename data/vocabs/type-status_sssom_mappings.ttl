@@ -1,6 +1,6 @@
 # Type Status — SSSOM Mappings
 # Source: TypeStatusTerms.xlsx (SSSOM sheet)
-# Generated: 2026-10-29
+# Generated: 2026-12-07
 #
 # SSSOM mapping set, RDF serialisation:
 #   https://mapping-commons.github.io/sssom/spec-formats-rdf/

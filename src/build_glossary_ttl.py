@@ -57,6 +57,7 @@ DEFAULT_STATUS  = "stable"
 
 # Prefix -> namespace IRI. Kept minimal; only what a glossary TTL uses.
 PREFIXES: list[tuple[str, str]] = [
+    ("bartoc",  "http://bartoc.org/"),
     ("dcat",    "http://www.w3.org/ns/dcat#"),
     ("dcterms", "http://purl.org/dc/terms/"),
     ("prov",    "http://www.w3.org/ns/prov#"),
@@ -205,6 +206,12 @@ def render_scheme(glossary: dict[str, Any], meta: dict[str, str],
         lines.append(_prop("dcterms:modified", d))
     if glossary.get("version"):
         lines.append(_prop("dcat:version", ttl_plain(glossary["version"])))
+
+    # KOS type from the glossary-meta.csv kos-type column (BARTOC KOS type IRIs).
+    kos_types = [k.strip() for k in re.split(r"[|,;\n]+", meta.get("kos-type") or meta.get("kos_type") or "")
+                 if k.strip()]
+    if kos_types:
+        lines.append(_multi("bartoc:kos-type", [iri(k) for k in kos_types]))
 
     prefix = _meta_prefix(meta)
     lines.append(_prop("vann:preferredNamespaceUri", iri(scheme_uri + "/")))

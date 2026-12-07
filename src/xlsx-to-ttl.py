@@ -42,6 +42,7 @@ from __future__ import annotations
 import argparse
 import datetime as _dt
 import re
+import sys
 from datetime import date, datetime
 from pathlib import Path
 
@@ -49,6 +50,7 @@ import openpyxl
 
 import build_agents_ttl as _agents
 from cleanup_ttl_prefixes import analyse as _analyse_prefixes, clean_text as _clean_prefixes
+from validation_report import FileResult, relpath, write_report
 
 ROOT        = Path(__file__).resolve().parents[1]
 XLSX_DIR    = ROOT / "sources" / "xlsx"
@@ -60,10 +62,12 @@ AGENTS_XLSX = XLSX_DIR / "Agents.xlsx"
 # ---------------------------------------------------------------------------
 
 STANDARD_PREFIXES: list[tuple[str, str]] = [
+    ("bartoc",     "http://bartoc.org/"),
     ("dcat",       "http://www.w3.org/ns/dcat#"),
     ("dcterms",    "http://purl.org/dc/terms/"),
     ("isoroles",   "http://def.isotc211.org/iso19115-1/2014/"
                    "CitationAndResponsiblePartyInformation/code/CI_RoleCode/"),
+    ("kosmeta",    "https://kos.geospecimens.org/def/kos-meta/"),
     ("owl",        "http://www.w3.org/2002/07/owl#"),
     ("prov",       "http://www.w3.org/ns/prov#"),
     ("rdf",        "http://www.w3.org/1999/02/22-rdf-syntax-ns#"),
@@ -103,6 +107,7 @@ CS_KEY_ALIASES: dict[str, str] = {
     "skos:scopeNote":            "scopeNote",
     "vann:usageNote":            "usageNote",
     "skos:historyNote":          "historyNote",
+    "skos:changeNote":           "changeNote",
     "skos:note":                 "note",
     "dcat:keyword":              "keywords",
     "schema:keywords":           "keywords",
@@ -113,9 +118,39 @@ CS_KEY_ALIASES: dict[str, str] = {
     "reg:status":                "status",
     "schema:license":            "license",
     "skos:hasTopConcept":        "hasTopConcept",
+    # KOS type: bartoc:kos-type is the only accepted key (2026-12-07). Values
+    # are NKOS KOS Types IRIs; emitted as bartoc:kos-type.
+    "bartoc:kos-type":           "kosType",
     # bare-name aliases used by some files
     "keyword":                   "keywords",
     "wasDerivedFrom":            "derivedFrom",
+}
+
+# Canonical Concept Scheme keys the renderer reads (the alias targets plus the
+# structural vocabularyIRI).  Any other key is a workbook error.
+KNOWN_CS_KEYS: set[str] = set(CS_KEY_ALIASES.values()) | {"vocabularyIRI"}
+
+# Keys that are informative only: kept in the sheet for authors, never read.
+INFORMATIVE_CS_KEYS: set[str] = {"scheme namespace", "concept namespace", "rdf:type", "rdfType"}
+
+# Scheme-level rows that the template dropped (dcterms:title / dcterms:description
+# replace them).  Their presence is a workbook error.
+RETIRED_CS_KEYS: dict[str, str] = {
+    "prefLabel":  "dcterms:title",
+    "definition": "dcterms:description",
+}
+
+# Legacy spellings that are still accepted but should be corrected in the workbook.
+LEGACY_CS_KEYS: dict[str, str] = {
+    "regstatus:derivationMode": "reg:derivationMode",
+    "keyword":                  "dcat:keyword",
+    "wasDerivedFrom":           "prov:wasDerivedFrom",
+}
+
+# Keys retired on 2026-12-07: the KOS type is recorded only as bartoc:kos-type.
+RETIRED_KOS_KEYS: dict[str, str] = {
+    "nkostype:":    "bartoc:kos-type",
+    "dcterms:type": "bartoc:kos-type",
 }
 
 # Maps prefixed or bare Concepts-sheet column headers to canonical keys.
@@ -136,6 +171,32 @@ CONCEPT_COL_ALIASES: dict[str, str] = {
     "reg:status":         "registryStatus",
     "skos:topConceptOf":  "isTopConceptOf",
     "skos:notation":      "notation",
+    # Columns added 2026-12: previously these fell through unrecognised and were
+    # silently dropped from the TTL (see docs/reports/vocabulary-metadata-review-2026-12-06.md).
+    "skos:scopeNote":              "scopeNote",
+    "skos:example":                "example",
+    "skos:hiddenLabel":            "hiddenLabel",
+    "skos:note":                   "note",
+    "skos:narrower":               "narrower",
+    "skos:related":                "related",
+    "dcterms:source":              "source",
+    "dcterms:isReplacedBy":        "isReplacedBy",
+    "dcterms:created":             "created",
+    "dcterms:modified":            "modified",
+    "rdfs:isDefinedBy":            "isDefinedBy",
+    "rdf:type":                    "rdfType",
+    "kosmeta:isMaterialAggregate": "isMaterialAggregate",
+}
+
+# Every canonical Concepts-sheet key the renderer understands. Any header that
+# normalises to something outside this set (and is not a language-tag variant
+# of a _LANG_TAG_PRED base) is reported in the output header as ignored.
+KNOWN_CONCEPT_KEYS: set[str] = {
+    "conceptIRI", "prefLabel", "altLabel", "hiddenLabel", "broader", "narrower",
+    "related", "definition", "scopeNote", "example", "provenance", "source",
+    "historyNote", "editorialNote", "changeNote", "note", "usageNote", "inScheme",
+    "registryStatus", "isTopConceptOf", "notation", "isReplacedBy", "isDefinedBy",
+    "created", "modified", "rdfType", "isMaterialAggregate",
 }
 
 # Column headers in the Mappings sheet → canonical match-type key.
@@ -166,6 +227,9 @@ _LANG_TAG_PRED: dict[str, str] = {
     "usageNote":     "vann:usageNote",
     "description":   "dcterms:description",
     "provenance":    "dcterms:provenance",
+    "example":       "skos:example",
+    "hiddenLabel":   "skos:hiddenLabel",
+    "note":          "skos:note",
 }
 
 # ---------------------------------------------------------------------------
@@ -259,8 +323,14 @@ BN_INDENT = "        "  # 8 spaces inside attribution blank nodes
 BN_PROP_W = 17          # property column width inside attribution blank nodes
 
 
+def _pad(p: str, width: int) -> str:
+    """Left-align a predicate to `width`, always leaving at least one space after it."""
+    s = f"{p:<{width}}"
+    return s if s.endswith(" ") else s + " "
+
+
 def _prop(p: str, v: str, indent: str = INDENT, width: int = PROP_W) -> str:
-    return f"{indent}{p:<{width}}{v} ;"
+    return f"{indent}{_pad(p, width)}{v} ;"
 
 
 def _multi(
@@ -271,7 +341,7 @@ def _multi(
 ) -> str:
     """Property with multiple values, one per line, comma-separated, semicolon at end."""
     pad = " " * (len(indent) + width)
-    lines = [f"{indent}{p:<{width}}{items[0]}"]
+    lines = [f"{indent}{_pad(p, width)}{items[0]}"]
     for item in items[1:]:
         lines.append(f"{pad}{item}")
     result = []
@@ -335,6 +405,15 @@ def load_cs_sheet(ws) -> dict[str, list[str]]:
         if vals:
             out.setdefault(key, []).extend(vals)
     return out
+
+
+def cs_sheet_raw_keys(ws) -> list[str]:
+    """Column-A keys of the Concept Scheme sheet as written (for key checks)."""
+    keys: list[str] = []
+    for row in ws.iter_rows(values_only=True):
+        if row and row[0] is not None and str(row[0]).strip():
+            keys.append(str(row[0]).strip())
+    return keys
 
 
 def _col_letter_to_idx(col: str) -> int:
@@ -417,6 +496,25 @@ def load_concepts_sheet(ws) -> list[dict]:
     return records
 
 
+def unrecognised_concept_columns(ws) -> list[str]:
+    """Return raw Concepts-sheet headers that the renderer will ignore."""
+    first_row = next(ws.iter_rows(min_row=1, max_row=1, values_only=True), ())
+    out: list[str] = []
+    for h in first_row:
+        if h is None or not str(h).strip():
+            continue
+        raw = str(h).strip()
+        key = _normalize_concept_col(raw)
+        m = re.fullmatch(r"([a-zA-Z]+)@([a-z]{2,3}(?:-[A-Za-z0-9]+)?)", key)
+        if m:
+            if m.group(1) in _LANG_TAG_PRED:
+                continue
+        elif key in KNOWN_CONCEPT_KEYS:
+            continue
+        out.append(raw)
+    return out
+
+
 def load_namespaces_sheet(ws) -> list[tuple[str, str]]:
     pairs: list[tuple[str, str]] = []
     for row in ws.iter_rows(values_only=True):
@@ -475,15 +573,45 @@ def load_mappings_sheet(ws) -> dict[str, dict[str, list[str]]]:
 # Issue detection
 # ---------------------------------------------------------------------------
 
+Issue = tuple[str, str]   # (severity, message); severity is ERROR, WARN or NOTE
+
+
+def _split_iris(raw: str) -> list[str]:
+    return [p.strip() for p in re.split(r"[,|;\n]+", str(raw or "")) if p.strip()]
+
+
 def detect_issues(
     cs_data: dict,
     concepts: list[dict],
     ns_sheet_name: str | None,
-) -> list[str]:
-    issues: list[str] = []
+    raw_cs_keys: list[str] | None = None,
+) -> list[Issue]:
+    """Workbook validation (stage 2 in docs/specifications/vocabulary-validation.md).
+
+    ERROR findings fail the run (exit 1) although the TTL is still written so
+    the result can be inspected; WARN and NOTE findings are reported only.
+    """
+    issues: list[Issue] = []
+    err  = lambda m: issues.append(("ERROR", m))   # noqa: E731
+    warn = lambda m: issues.append(("WARN", m))    # noqa: E731
 
     if ns_sheet_name and "namespeces" in ns_sheet_name.lower():
-        issues.append('The namespaces sheet is named "Namespeces" (typo for "Namespaces").')
+        warn('The namespaces sheet is named "Namespeces" (typo for "Namespaces").')
+
+    # ---- Concept Scheme sheet keys -----------------------------------------
+    for raw_key in raw_cs_keys or []:
+        key = CS_KEY_ALIASES.get(raw_key, raw_key)
+        if raw_key in RETIRED_KOS_KEYS:
+            err(f"Concept Scheme key {raw_key!r} was retired; record the KOS type only under "
+                f"{RETIRED_KOS_KEYS[raw_key]!r} and delete this row (its value is not emitted).")
+            continue
+        if raw_key in LEGACY_CS_KEYS:
+            warn(f"Concept Scheme key {raw_key!r} is a legacy spelling; use {LEGACY_CS_KEYS[raw_key]!r}.")
+        if key in RETIRED_CS_KEYS and cs_data.get(key):
+            err(f"Concept Scheme row {raw_key!r} is no longer used at scheme level; "
+                f"move its value to {RETIRED_CS_KEYS[key]!r} and delete the row.")
+        elif key not in KNOWN_CS_KEYS and raw_key not in INFORMATIVE_CS_KEYS:
+            err(f"Concept Scheme key {raw_key!r} is not recognised and its value is not emitted.")
 
     # Compare against what actually gets emitted: conceptIRI is normalised by
     # the loaders and the scheme subject by render_concept_scheme(), so the raw
@@ -494,14 +622,45 @@ def detect_issues(
     if scheme_iri.startswith("http://") and any(
         str(r.get("conceptIRI", "")).startswith("https://") for r in concepts
     ):
-        issues.append(
+        warn(
             "vocabularyIRI uses http:// scheme. Concept IRIs in this workbook typically "
             "use https://. Consider normalizing to https:// for the scheme IRI."
         )
 
-    concept_bases: set[str] = set()
+    # Project convention (2026-12-07): every date is ISO 8601 text, YYYY-MM-DD.
+    # Other forms are still converted, but the workbook must be fixed.
+    iso_re = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+    bad_dates: list[str] = []
+    for key in ("created", "modified", "version"):
+        for raw in cs_data.get(key) or []:
+            if raw and not iso_re.match(str(raw).strip()):
+                bad_dates.append(f"Concept Scheme {key} = {raw!r}")
     for r in concepts:
-        iri = str(r.get("conceptIRI", "")).strip()
+        for key in ("created", "modified"):
+            raw = r.get(key)
+            if raw and not iso_re.match(str(raw).strip()):
+                bad_dates.append(f"{str(r.get('conceptIRI', '')).rsplit('/', 1)[-1]} {key} = {raw!r}")
+    if bad_dates:
+        err(
+            "Dates not in the project convention (ISO 8601 text, YYYY-MM-DD); converted on output "
+            "but the workbook must be corrected: " + "; ".join(bad_dates[:10])
+            + (f"; and {len(bad_dates) - 10} more" if len(bad_dates) > 10 else "")
+        )
+
+    # ---- Concept rows --------------------------------------------------------
+    concept_iris_list = [str(r.get("conceptIRI", "")).strip() for r in concepts]
+    seen: dict[str, int] = {}
+    for iri in concept_iris_list:
+        seen[iri] = seen.get(iri, 0) + 1
+    dups = sorted(i for i, n in seen.items() if n > 1)
+    if dups:
+        err(
+            f"{len(dups)} concept IRI(s) appear on more than one Concepts row "
+            "(duplicate rows merge silently in RDF): " + ", ".join(dups[:10])
+        )
+
+    concept_bases: set[str] = set()
+    for iri in concept_iris_list:
         if "/" in iri:
             concept_bases.add(iri.rstrip("/").rsplit("/", 1)[0])
     if concept_bases and concept_bases != {scheme_iri}:
@@ -510,7 +669,7 @@ def detect_issues(
             f"       - <{b}> {'(matches scheme)' if b == scheme_iri else '(does NOT match scheme)'}"
             for b in sorted(concept_bases)
         )
-        issues.append(
+        warn(
             f"vocabularyIRI is <{scheme_iri}>, but concept IRIs live under {n} distinct "
             f"parent IRI(s):\n{desc}\n"
             "     Transcribed as-written; reconcile in source if this is unintended."
@@ -523,34 +682,72 @@ def detect_issues(
             bad_inschem.add(ins)
     if bad_inschem:
         desc = "\n".join(f"       - <{s}>" for s in sorted(bad_inschem))
-        issues.append(
+        err(
             f"Some concepts declare skos:inScheme pointing to an IRI other than the "
             f"vocabularyIRI <{scheme_iri}>:\n{desc}\n"
             "     Transcribed as-written; this will cause SKOS scheme membership checks to fail."
         )
 
-    top_raw = cs_data.get("hasTopConcept", [])
-    truncated = [v for v in top_raw if str(v).strip().endswith("/")]
+    # ---- Top concepts: the scheme cell must agree with the concept column ----
+    # skos:hasTopConcept is emitted from the concept-level skos:topConceptOf
+    # column; the scheme-level cell is authored by hand and goes stale.
+    concept_iris = set(concept_iris_list)
+    listed: set[str] = set()
+    truncated: list[str] = []
+    for raw in cs_data.get("hasTopConcept", []):
+        for iri in _split_iris(raw):
+            if iri.endswith("/") or not iri_slug(iri):
+                truncated.append(iri)
+            else:
+                listed.add(normalize_iri(iri).rstrip("/"))
+    top_of = {
+        str(r.get("conceptIRI", "")).strip().rstrip("/")
+        for r in concepts if str(r.get("isTopConceptOf", "")).strip()
+    }
     if truncated:
-        issues.append(
+        err(
             f"The scheme-level skos:hasTopConcept cell contains {len(truncated)} truncated "
-            "or empty-slug URI(s). skos:hasTopConcept triples were instead derived from "
-            "concept-level skos:topConceptOf values, which are complete."
+            "or empty-slug URI(s): " + ", ".join(truncated[:5])
         )
+    if listed or top_of:
+        missing_rows = sorted(i for i in listed if i not in concept_iris)
+        not_top      = sorted(i for i in listed - top_of if i in concept_iris)
+        unlisted     = sorted(top_of - listed)
+        if missing_rows:
+            err("skos:hasTopConcept lists concept(s) with no Concepts row: "
+                + ", ".join(iri_slug(i) for i in missing_rows))
+        if not_top:
+            err("skos:hasTopConcept lists concept(s) whose skos:topConceptOf cell is empty: "
+                + ", ".join(iri_slug(i) for i in not_top))
+        if unlisted:
+            err("Concept(s) have skos:topConceptOf but are missing from the scheme's "
+                "skos:hasTopConcept cell: " + ", ".join(iri_slug(i) for i in unlisted))
+        if missing_rows or not_top or unlisted:
+            issues.append(("NOTE", "skos:hasTopConcept triples were emitted from the concept-level "
+                                   "skos:topConceptOf column, which is authoritative."))
 
-    concept_iris = {str(r.get("conceptIRI", "")).strip() for r in concepts}
     dangling: list[str] = []
     for r in concepts:
-        broader = str(r.get("broader", "")).strip()
-        if broader and broader not in concept_iris:
-            pref = r.get("prefLabel", r.get("conceptIRI", "?"))
-            dangling.append(f"       - '{pref}' → <{broader}>")
+        for target in _split_iris(r.get("broader", "")):
+            if target not in concept_iris:
+                pref = r.get("prefLabel", r.get("conceptIRI", "?"))
+                dangling.append(f"'{pref}' -> <{target}>")
     if dangling:
-        desc = "\n".join(dangling)
-        issues.append(
-            f"The following skos:broader references point to concepts NOT present in this "
-            f"vocabulary:\n{desc}\n     Transcribed as-written."
+        err(
+            "skos:broader references point to concepts NOT present in this vocabulary "
+            "(transcribed as written): " + "; ".join(dangling[:10])
         )
+
+    # Superseded concepts need a replacement pointer; it must be a concept row.
+    for r in concepts:
+        status = str(r.get("registryStatus", "")).strip().rsplit("/", 1)[-1].lower()
+        slug = iri_slug(str(r.get("conceptIRI", "")))
+        replaced_by = _split_iris(r.get("isReplacedBy", ""))
+        if status == "superseded" and not replaced_by:
+            err(f"Concept '{slug}' is superseded but its dcterms:isReplacedBy cell is empty.")
+        for target in replaced_by:
+            if normalize_iri(target).rstrip("/") not in concept_iris:
+                err(f"Concept '{slug}' dcterms:isReplacedBy <{target}> is not a concept in this workbook.")
 
     return issues
 
@@ -735,6 +932,8 @@ def render_concept_scheme(
         lines.append(_prop("vann:usageNote", ttl_str(un)))
     if hn := first("historyNote"):
         lines.append(_prop("skos:historyNote", ttl_str(hn)))
+    if cn := first("changeNote"):
+        lines.append(_prop("skos:changeNote", ttl_str(cn)))
     if note := first("note"):
         lines.append(_prop("skos:note", ttl_str(note)))
 
@@ -769,6 +968,17 @@ def render_concept_scheme(
     if st := first("status"):
         lines.append(_prop("reg:status", f"<{clean_iri(st)}>"))
 
+    # bartoc:kos-type: every IRI value of the KOS-type row, deduplicated, except
+    # skos:ConceptScheme itself, which is already the rdf:type of the scheme.
+    kos_types: list[str] = []
+    for raw in cs_data.get("kosType") or []:
+        for v in split_vals(raw):
+            v = clean_iri(v)
+            if re.match(r"^https?://", v) and not v.endswith("skos/core#ConceptScheme") and v not in kos_types:
+                kos_types.append(v)
+    if kos_types:
+        lines.append(_multi("bartoc:kos-type", [f"<{v}>" for v in kos_types]))
+
     if top_concepts:
         lines.append(_multi("skos:hasTopConcept", [f"<{iri}>" for iri in top_concepts]))
 
@@ -784,6 +994,29 @@ def render_concept_scheme(
     return "\n".join(lines)
 
 
+def split_iris(raw) -> list[str]:
+    """Comma/newline-separated cell → list of cleaned IRIs."""
+    return [clean_iri(x) for x in split_vals(raw) if clean_iri(x)]
+
+
+def _add_iris(lines: list[str], pred: str, raw) -> None:
+    iris = split_iris(raw)
+    if len(iris) == 1:
+        lines.append(_prop(pred, f"<{iris[0]}>"))
+    elif iris:
+        lines.append(_multi(pred, [f"<{i}>" for i in iris]))
+
+
+def _add_texts(lines: list[str], pred: str, raw, sep: str = r"[|\n]+") -> None:
+    """Pipe/newline-separated cell → one or more @en literals (IRIs stay IRIs)."""
+    items = [i.strip() for i in re.split(sep, str(raw or "")) if i.strip()]
+    rendered = [f"<{clean_iri(i)}>" if re.match(r"^https?://\S+$", i) else ttl_str(i) for i in items]
+    if len(rendered) == 1:
+        lines.append(_prop(pred, rendered[0]))
+    elif rendered:
+        lines.append(_multi(pred, rendered))
+
+
 def render_concept(
     rec: dict,
     scheme_iri: str,
@@ -793,7 +1026,13 @@ def render_concept(
     concept_maps = (mappings or {}).get(iri, {})
 
     lines = [f"<{iri}>"]
-    lines.append(_prop("a", "skos:Concept"))
+    # Always skos:Concept; an rdf:type cell naming another class (e.g. rdf:Property)
+    # is added as a second type rather than replacing it.
+    types = ["skos:Concept"]
+    rt = str(rec.get("rdfType", "")).strip()
+    if rt and rt not in ("skos:Concept", "http://www.w3.org/2004/02/skos/core#Concept"):
+        types.append(f"<{clean_iri(rt)}>" if rt.startswith("http") else rt)
+    lines.append(_prop("a", " , ".join(types)))
 
     if pf := str(rec.get("prefLabel", "")).strip():
         lines.append(_prop("skos:prefLabel", ttl_str(pf)))
@@ -818,14 +1057,30 @@ def render_concept(
         elif alts:
             lines.append(_multi("skos:altLabel", [ttl_str(a) for a in alts]))
 
+    hid_raw = str(rec.get("hiddenLabel", "")).strip()
+    if hid_raw:
+        hids = split_vals(hid_raw)
+        if len(hids) == 1:
+            lines.append(_prop("skos:hiddenLabel", ttl_str(hids[0])))
+        elif hids:
+            lines.append(_multi("skos:hiddenLabel", [ttl_str(h) for h in hids]))
+
     if defn := str(rec.get("definition", "")).strip():
         lines.append(_prop("skos:definition", ttl_long(defn)))
+
+    if sn := str(rec.get("scopeNote", "")).strip():
+        lines.append(_prop("skos:scopeNote", ttl_str(sn)))
 
     if broader := str(rec.get("broader", "")).strip():
         lines.append(_prop("skos:broader", f"<{broader}>"))
 
+    _add_iris(lines, "skos:narrower", rec.get("narrower"))
+    _add_iris(lines, "skos:related",  rec.get("related"))
+
     if prov := str(rec.get("provenance", "")).strip():
         lines.append(_prop("dcterms:provenance", ttl_str(prov)))
+
+    _add_texts(lines, "dcterms:source", rec.get("source"))
 
     if hn := str(rec.get("historyNote", "")).strip():
         lines.append(_prop("skos:historyNote", ttl_str(hn)))
@@ -836,8 +1091,13 @@ def render_concept(
     if cn := str(rec.get("changeNote", "")).strip():
         lines.append(_prop("skos:changeNote", ttl_str(cn)))
 
+    if nt := str(rec.get("note", "")).strip():
+        lines.append(_prop("skos:note", ttl_str(nt)))
+
     if un := str(rec.get("usageNote", "")).strip():
         lines.append(_prop("vann:usageNote", ttl_str(un)))
+
+    _add_texts(lines, "skos:example", rec.get("example"))
 
     # skos:inScheme — default to scheme IRI when the column is absent or blank
     inschem = str(rec.get("inScheme", "")).strip() or scheme_iri
@@ -846,11 +1106,28 @@ def render_concept(
     if rs := str(rec.get("registryStatus", "")).strip():
         lines.append(_prop("reg:status", f"<{rs}>"))
 
+    _add_iris(lines, "dcterms:isReplacedBy", rec.get("isReplacedBy"))
+
     if itco := str(rec.get("isTopConceptOf", "")).strip():
         lines.append(_prop("skos:topConceptOf", f"<{itco}>"))
 
     if notation := str(rec.get("notation", "")).strip():
         lines.append(_prop("skos:notation", ttl_plain(notation)))
+
+    _add_iris(lines, "rdfs:isDefinedBy", rec.get("isDefinedBy"))
+
+    if created := parse_date(rec.get("created")):
+        lines.append(_prop("dcterms:created", f'"{created}"^^xsd:date'))
+    if modified := parse_date(rec.get("modified")):
+        lines.append(_prop("dcterms:modified", f'"{modified}"^^xsd:date'))
+
+    ima = rec.get("isMaterialAggregate")
+    if ima not in (None, ""):
+        flag = str(ima).strip().lower()
+        if flag in ("true", "1", "yes", "y"):
+            lines.append(_prop("kosmeta:is-material-aggregate", '"true"^^xsd:boolean'))
+        elif flag in ("false", "0", "no", "n"):
+            lines.append(_prop("kosmeta:is-material-aggregate", '"false"^^xsd:boolean'))
 
     # SKOS match properties from Mappings sheet
     for match_type in ("relatedMatch", "closeMatch", "exactMatch", "narrowMatch", "broadMatch"):
@@ -868,8 +1145,8 @@ def render_concept(
 # Main pipeline
 # ---------------------------------------------------------------------------
 
-def render_ttl(xlsx_path: Path, registry: dict | None = None) -> tuple[str, str, str]:
-    """Return (ttl_text, scheme_slug, scheme_iri) for a given workbook.
+def render_ttl(xlsx_path: Path, registry: dict | None = None) -> tuple[str, str, str, list[Issue]]:
+    """Return (ttl_text, scheme_slug, scheme_iri, issues) for a given workbook.
 
     `registry` is the loaded Agents.xlsx (load_agent_registry); agents mapped
     to this scheme there are appended to the output.
@@ -924,7 +1201,15 @@ def render_ttl(xlsx_path: Path, registry: dict | None = None) -> tuple[str, str,
     attributions   = [(f"<{a}>", roles) for a, roles in scheme_roles.items()]
 
     creator_ref, publisher_ref, contributor_ref = resolve_dc_refs(cs_data, scheme_roles)
-    issues     = detect_issues(cs_data, concepts, ns_name)
+    issues     = detect_issues(cs_data, concepts, ns_name,
+                               cs_sheet_raw_keys(cs_ws) if cs_ws else [])
+    if con_ws:
+        ignored = unrecognised_concept_columns(con_ws)
+        if ignored:
+            issues.append(("ERROR", "Concepts sheet columns not recognised and therefore not emitted: "
+                                    + ", ".join(ignored)))
+    if ag_ws:
+        issues.append(("NOTE", "Agents sheet ignored; agents come from Agents.xlsx."))
 
     sheets_used: list[str] = []
     if cs_ws:  sheets_used.append("Concept Scheme")
@@ -953,9 +1238,9 @@ def render_ttl(xlsx_path: Path, registry: dict | None = None) -> tuple[str, str,
     if issues:
         out.append("#")
         out.append("# Data issues / transformation notes:")
-        for i, issue in enumerate(issues, 1):
+        for i, (severity, issue) in enumerate(issues, 1):
             first_line, *rest = issue.splitlines()
-            out.append(f"#  {i}. {first_line}")
+            out.append(f"#  {i}. [{severity}] {first_line}")
             for ln in rest:
                 out.append(f"#  {ln}")
     out.append("")
@@ -991,7 +1276,7 @@ def render_ttl(xlsx_path: Path, registry: dict | None = None) -> tuple[str, str,
             out.append(block)
             out.append("")
 
-    return "\n".join(out).rstrip() + "\n", scheme_slug, scheme_iri
+    return "\n".join(out).rstrip() + "\n", scheme_slug, scheme_iri, issues
 
 
 def main() -> None:
@@ -1012,6 +1297,10 @@ def main() -> None:
         help="Workbook name to process, with or without the .xlsx extension "
              "(e.g. 'HazardTypes' or 'HazardTypes.xlsx'). "
              "Omit to process every workbook in sources/xlsx/.",
+    )
+    parser.add_argument(
+        "--no-report", action="store_true",
+        help="do not write the workbook validation summary to docs/validation_results/",
     )
     args = parser.parse_args()
 
@@ -1043,16 +1332,25 @@ def main() -> None:
 
     processed:    list[Path] = []
     seen_schemes: set[str]   = set()
+    results:      dict[str, FileResult] = {}
     for xlsx in xlsx_files:
+        result = results[xlsx.name] = FileResult(xlsx.name)
         try:
-            ttl, slug, scheme_iri = render_ttl(xlsx, registry)
+            ttl, slug, scheme_iri, issues = render_ttl(xlsx, registry)
         except Exception as exc:
             print(f"ERROR processing {xlsx.name}: {exc}")
+            result.errors.append(f"conversion failed: {exc}")
             continue
+        for severity, msg in issues:
+            {"ERROR": result.errors, "WARN": result.warnings}.get(severity, result.notes).append(msg)
         seen_schemes.add(scheme_iri)
         out_path = OUT_DIR / f"{slug}.ttl"
         out_path.write_text(ttl, encoding="utf-8")
         print(f"wrote {out_path.relative_to(ROOT)}  ({len(ttl):,} bytes)")
+        for e in result.errors:
+            print(f"  ERROR {e.splitlines()[0]}")
+        for w in result.warnings:
+            print(f"  WARN  {w.splitlines()[0]}")
         processed.append(out_path)
 
         _, unused = _analyse_prefixes(ttl)
@@ -1061,27 +1359,52 @@ def main() -> None:
             out_path.write_text(cleaned, encoding="utf-8")
             print(f"  removed unused prefixes: {', '.join(sorted(unused))}")
 
+    run_notes: list[str] = []
     if registry and not args.vocab:
         unmatched = sorted(set(registry["roles"]) - seen_schemes)
         if unmatched:
-            print("WARNING: Agents.xlsx 'map' sheet references scheme IRI(s) "
-                  "with no vocabulary workbook:\n  " + "\n  ".join(unmatched))
+            msg = ("Agents.xlsx 'map' sheet references scheme IRI(s) "
+                   "with no vocabulary workbook: " + ", ".join(unmatched))
+            print("WARNING: " + msg)
+            run_notes.append("WARN " + msg)
 
     try:
         import rdflib
         SKOS = rdflib.Namespace("http://www.w3.org/2004/02/skos/core#")
-        print("\nValidating generated files…")
+        print("\nSanity-checking generated files...")
         for ttl_path in sorted(processed):
             g = rdflib.Graph().parse(ttl_path, format="turtle")
             schemes  = list(g.subjects(rdflib.RDF.type, SKOS.ConceptScheme))
             concepts = list(g.subjects(rdflib.RDF.type, SKOS.Concept))
             ok = len(schemes) == 1 and concepts
             print(
-                f"  [{'OK' if ok else 'WARN'}] {ttl_path.name}: "
+                f"  [{'OK' if ok else 'FAIL'}] {ttl_path.name}: "
                 f"{len(schemes)} scheme(s), {len(concepts)} concept(s)"
             )
+            if not ok:
+                owner = next((r for r in results.values()
+                              if r.name.lower().startswith(ttl_path.stem.replace('-', '').lower()[:6])), None)
+                (owner.errors if owner else run_notes).append(
+                    f"{ttl_path.name}: expected exactly one ConceptScheme and at least one "
+                    f"Concept, found {len(schemes)} scheme(s) and {len(concepts)} concept(s)")
     except ImportError:
-        pass
+        run_notes.append("NOTE rdflib not installed; generated files were not parsed")
+
+    n_err = sum(len(r.errors) for r in results.values())
+    if not args.no_report:
+        report = write_report(
+            "xlsx-to-ttl", "Workbook validation (xlsx-to-ttl.py)",
+            list(results.values()),
+            scope=", ".join(r.name for r in results.values()),
+            extra=run_notes or None,
+        )
+        print(f"\nReport: {relpath(report)}")
+    if n_err:
+        print(f"Workbook validation: {n_err} error(s) in "
+              f"{sum(1 for r in results.values() if r.errors)} workbook(s); "
+              "TTL files were written but must not be published until fixed.")
+        sys.exit(1)
+    print("Workbook validation: all checks passed.")
 
 
 if __name__ == "__main__":

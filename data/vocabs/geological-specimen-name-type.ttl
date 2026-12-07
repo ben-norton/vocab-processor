@@ -1,11 +1,11 @@
 # Geological Specimen Name Type — SKOS ConceptScheme
 # Generated from GeologicalSpecimenNameTypes.xlsx
 # Source sheets used: Concept Scheme, Concepts, Namespaces, Mappings
-# Agents sheet ignored — agents come from Agents.xlsx
-# Agents: 2 mapped to this scheme in Agents.xlsx, 4 described below
-# Generated: 2026-10-29
+# Agents: 2 mapped to this scheme in Agents.xlsx, 3 described below
+# Generated: 2026-12-07
 
 # Standard prefixes
+@prefix bartoc:      <http://bartoc.org/> .
 @prefix dcat:        <http://www.w3.org/ns/dcat#> .
 @prefix dcterms:     <http://purl.org/dc/terms/> .
 @prefix isoroles:    <http://def.isotc211.org/iso19115-1/2014/CitationAndResponsiblePartyInformation/code/CI_RoleCode/> .
@@ -20,7 +20,6 @@
 # Workbook-specific prefixes (from the Namespaces sheet)
 
 # Agent prefixes (from Agents.xlsx)
-@prefix agrelon:  <https://d-nb.info/standards/elementset/agrelon#> .
 @prefix cmns-av:  <https://www.omg.org/spec/Commons/AnnotationVocabulary/> .
 @prefix org:      <http://www.w3.org/ns/org#> .
 
@@ -30,38 +29,42 @@
 
 <https://kos.geospecimens.org/def/geological-specimen-name-type>
     a                        skos:ConceptScheme ;
-    skos:prefLabel           "Geological Specimen Name Type"@en ;
     dcterms:title            "Geological Specimen Name Type"@en ;
-    skos:definition          """A vocabulary of terms describing the types of names that may be applied to geological materials, including minerals and rocks, and their specimen parts. The vocabulary distinguishes between names that carry formal standing — those assigned or approved by an authoritative nomenclatural body such as the International Mineralogical Association (IMA) — and names used outside formal systems, including alternate, historical, and deprecated designations. Formally sanctioned name types include IMA Approved Name, Classification, Group Name, Structural Group, and Series. Names reflecting historical usage, discontinued classifications, or pending approval are represented by the Historical, Synonym, Obsolete, and Unapproved types. The Alternate Name type captures commonly used names that are not sanctioned by any authoritative body, while Material Name provides a general designation for use with non-geological materials."""@en ;
-    dcterms:description      """A vocabulary of terms describing the types of names that may be applied to geological materials, including minerals and rocks, and their specimen parts. The vocabulary distinguishes between names that carry formal standing — those assigned or approved by an authoritative nomenclatural body such as the International Mineralogical Association (IMA) — and names used outside formal systems, including alternate, historical, and deprecated designations. Formally sanctioned name types include IMA Approved Name, Classification, Group Name, Structural Group, and Series. Names reflecting historical usage, discontinued classifications, or pending approval are represented by the Historical, Synonym, Obsolete, and Unapproved types. The Alternate Name type captures commonly used names that are not sanctioned by any authoritative body, while Material Name provides a general designation for use with non-geological materials."""@en ;
-    dcterms:publisher        <https://kos.geospecimens.org/org/ben-norton> ;
-    dcterms:creator          <https://kos.geospecimens.org/org/ben-norton> ;
-    dcterms:contributor      "TDWG Mineralogy Extension Task Group"@en ;
-    dcterms:provenance       "Compiled by the TDWG Mineralogy Extension Task Group for community use and to support the extension release by providing standardized categories for Specimen Part Names, especially those associated with Minerals"@en ;
+    dcterms:description      """A vocabulary of terms describing the types of names that may be applied to geological materials, including minerals and rocks, and to the specimen parts composed of them. Names are organized under three top concepts. Authoritative Name covers names assigned under a formal nomenclature by a recognized authority, with narrower types for names taken from a formal classification (Classification, with its narrower Group, Structural Group and Species), names officially registered by the authority for a domain (Official Name), and solid-solution series names (Series). Alternate Name covers names not currently sanctioned by an authoritative body, with narrower types for Historical, Obsolete, Synonym, Unapproved, Variety and Verbatim Name. Cataloged Name covers the name of the principal material under which a compound specimen is cataloged as a whole. Superseded and deprecated concepts are retained so that their IRIs continue to resolve; superseded concepts point to the concept that replaced them."""@en ;
+    dcterms:publisher        <https://kos.geospecimens.org/org/geospecimens> ;
+    dcterms:creator          <https://kos.geospecimens.org/org/minext> ;
+    dcterms:provenance       "Compiled by the TDWG Mineralogy Extension Task Group for community use and to support the extension release by providing standardized categories for Specimen Part Names, especially those associated with Minerals."@en ;
     dcterms:created          "2026-04-17"^^xsd:date ;
-    dcterms:modified         "2026-06-18"^^xsd:date ;
-    dcat:version             "2026-06-18" ;
-    skos:scopeNote           "Values are valid within the scope of a geological material and intended to categorize names of Simple Specimens or Specimen Parts"@en ;
-    vann:usageNote           "Intended to be used to categorize names assigned to Specimen Parts of Compound Specimens in order to atomize multiple individual names assigned to a single Specimen Part"@en ;
+    dcterms:modified         "2026-12-07"^^xsd:date ;
+    dcat:version             "2026-12-07" ;
+    skos:scopeNote           "Values are valid within the scope of a geological material and intended to categorize names of Simple Specimens or Specimen Parts."@en ;
+    vann:usageNote           "Intended to be used to categorize names assigned to Specimen Parts of Compound Specimens in order to atomize multiple individual names assigned to a single Specimen Part."@en ;
+    skos:changeNote          "Registry status of the concept scheme and of 15 concepts changed to accepted on 2026-12-07. Concepts with status deprecated, superseded or invalid are unchanged. Superseded concepts Formal Name, IMA Approved Name and Object Name, deleted from the workbook after publication, restored on 2026-12-07 with dcterms:isReplacedBy. Alternate labels that duplicated other concepts' preferred labels removed; stale references to superseded concepts in notes corrected. Geological Material Name, the original top concept, restored as a deprecated concept; description rewritten around the current three top concepts; publisher changed to geospecimens.org and contributor removed. On 2026-12-07 the KOS type was republished as bartoc:kos-type (previously dcterms:type), the Meta and Namespaces sheets were brought up to date, and minor text corrections were made. Notation of Unapproved changed from unapprovedName to unapproved to follow the lower-camel-case slug convention."@en ;
     dcat:keyword             "Compound Specimen"@en ,
                              "Specimen Part"@en ,
                              "Names"@en ,
                              "Mineral Name Types"@en ,
                              "Geological Specimens"@en ;
-    schema:citation          "Norton B, Walcott R, Burri T, Puschnig A, Dombrowski A, Greber N, Hints O, Mansur A, Ralph J, Richard S, Tacker C. Geological Material Name Type Vocabulary (pending)."@en ;
+    schema:citation          "Norton B, Walcott R, Burri T, Puschnig A, Dombrowski A, Greber N, Hints O, Mansur A, Ralph J, Richard S, Tacker C. Geological Specimen Name Type Vocabulary (pending)."@en ;
+    prov:wasDerivedFrom      <https://spec.edmcouncil.org/fibo/ontology/FND/Relations/Relations/hasCommonName> ,
+                             "Mills, S. J., Hatert, F., Nickel, E. H., & Ferraris, G. (2009). The standardisation of mineral group hierarchies: application to recent nomenclature proposals. European Journal of Mineralogy, 21(5), 1073-1080."@en ,
+                             "Neuendorf, K. K. (2005). Glossary of geology. Springer Science & Business Media."@en ;
     schema:license           <https://creativecommons.org/licenses/by/4.0/> ;
     reg:derivationMode       <https://linked.data.gov.au/def/vocdermods/subsetting-and-extension> ;
-    reg:status               <https://linked.data.gov.au/def/reg-statuses/experimental> ;
-    skos:hasTopConcept       <https://kos.geospecimens.org/def/geological-specimen-name-type/geological-material-name> ;
+    reg:status               <https://linked.data.gov.au/def/reg-statuses/accepted> ;
+    bartoc:kos-type          <http://w3id.org/nkos/nkostype#terminology> ;
+    skos:hasTopConcept       <https://kos.geospecimens.org/def/geological-specimen-name-type/alternate-name> ,
+                             <https://kos.geospecimens.org/def/geological-specimen-name-type/authoritative-name> ,
+                             <https://kos.geospecimens.org/def/geological-specimen-name-type/cataloged-name> ;
     prov:qualifiedAttribution [
         a                prov:Attribution ;
-        prov:agent       <https://kos.geospecimens.org/org/ben-norton> ;
-        dcat:hadRole     isoroles:publisher , isoroles:author ;
+        prov:agent       <https://kos.geospecimens.org/org/geospecimens> ;
+        dcat:hadRole     isoroles:publisher ;
     ] ;
     prov:qualifiedAttribution [
         a                prov:Attribution ;
         prov:agent       <https://kos.geospecimens.org/org/minext> ;
-        dcat:hadRole     isoroles:editor , isoroles:custodian ;
+        dcat:hadRole     isoroles:author , isoroles:editor , isoroles:custodian ;
     ] ;
 .
 
@@ -69,93 +72,77 @@
 # Concepts
 # ============================================================================
 
-<https://kos.geospecimens.org/def/geological-specimen-name-type/geological-material-name>
+<https://kos.geospecimens.org/def/geological-specimen-name-type/alternate-name>
     a                        skos:Concept ;
-    skos:prefLabel           "Geological Material Name"@en ;
-    skos:definition          """A name used to identify or refer to a geological material or specimen."""@en ;
-    vann:usageNote           "Use only when no narrower name type applies or when the origin and status of the name are unknown; prefer the most specific applicable type."@en ;
+    skos:prefLabel           "Alternate Name"@en ;
+    skos:definition          """A name for a geological material that is not currently sanctioned by an authoritative body."""@en ;
+    skos:scopeNote           "Includes common, trade, vernacular, varietal, historical, obsolete, and unapproved names. Excludes names assigned by an authority under a formal nomenclature (Authoritative Name) and curatorial names given to a collection object (Cataloged Name)."@en ;
+    dcterms:provenance       "Adopted from https://spec.edmcouncil.org/fibo/ontology/FND/Relations/Relations/hasCommonName."@en ;
+    vann:usageNote           "Use directly for common, trade, local, or colloquial names that fit no narrower alternate-name type. Record alongside, not instead of, an authoritative name where one is known."@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/geological-specimen-name-type> ;
-    reg:status               <https://linked.data.gov.au/def/reg-statuses/submitted> ;
+    reg:status               <https://linked.data.gov.au/def/reg-statuses/accepted> ;
     skos:topConceptOf        <https://kos.geospecimens.org/def/geological-specimen-name-type> ;
-    skos:notation            "geologicalMaterialName" ;
+    skos:notation            "alternateName" ;
+    dcterms:modified         "2026-12-07"^^xsd:date ;
+    skos:closeMatch          <http://rs.tdwg.org/dwc/terms/vernacularName> ;
 .
 
 <https://kos.geospecimens.org/def/geological-specimen-name-type/authoritative-name>
     a                        skos:Concept ;
     skos:prefLabel           "Authoritative Name"@en ;
-    skos:altLabel            "Official Name"@en ,
-                             "Formal Name"@en ;
+    skos:altLabel            "Preferred Name"@en ;
     skos:definition          """A name assigned under a formal nomenclature by a recognized authority according to defined criteria."""@en ;
-    skos:broader             <https://kos.geospecimens.org/def/geological-specimen-name-type/geological-material-name> ;
-    skos:historyNote         "Replaced previous term, formal name, on 2026-06-18"@en ;
-    skos:changeNote          "Changed from formal name to authoritative name to covers approval by an organization (IMA) and membership in a classification system (Nickel-Strunz)"@en ;
+    skos:scopeNote           "Encompasses names from formal classifications at any rank, officially registered names of individual entities (such as meteorite names), and solid-solution series names. Excludes informal, trade, varietal, historical, and curatorial names, which fall under Alternate Name or Cataloged Name."@en ;
+    skos:changeNote          "Changed from Formal Name to Authoritative Name on 2026-06-18 to cover both approval by an organization (IMA) and membership in a classification system (Nickel-Strunz)."@en ;
     vann:usageNote           "Apply to names traceable to a specific authority and nomenclature (e.g., IMA-CNMNC for minerals, the Meteoritical Society for meteorites, the IUGS Subcommission on the Systematics of Igneous Rocks for igneous rocks). Record the authority and, where possible, the version or date of the source consulted."@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/geological-specimen-name-type> ;
-    reg:status               <https://linked.data.gov.au/def/reg-statuses/submitted> ;
+    reg:status               <https://linked.data.gov.au/def/reg-statuses/accepted> ;
+    skos:topConceptOf        <https://kos.geospecimens.org/def/geological-specimen-name-type> ;
     skos:notation            "authoritativeName" ;
-    skos:broadMatch          <https://kos.geospecimens.org/def/geological-specimen-name-type/geological-material-name> ;
+    dcterms:modified         "2026-12-07"^^xsd:date ;
+.
+
+<https://kos.geospecimens.org/def/geological-specimen-name-type/cataloged-name>
+    a                        skos:Concept ;
+    skos:prefLabel           "Cataloged Name"@en ;
+    skos:definition          """A name given to a collection object as a whole for curatorial, cataloging, or display purposes."""@en ;
+    skos:scopeNote           "Restricted to compound specimens; applies to the name of the parent or principal material under which the whole specimen is cataloged. Not used for single-material specimens or for names of specimen parts."@en ;
+    skos:historyNote         "Superseded by Object Name on 2026-06-18, then reinstated on 2026-09-30 with the definition and scope of Object Name, which is now superseded and points here."@en ;
+    vann:usageNote           "Use when the catalog record names the object by its principal material (e.g., a specimen cataloged as 'Fluorite' that also carries quartz). Record the other constituent materials with their own name types."@en ;
+    skos:inScheme            <https://kos.geospecimens.org/def/geological-specimen-name-type> ;
+    reg:status               <https://linked.data.gov.au/def/reg-statuses/accepted> ;
+    skos:topConceptOf        <https://kos.geospecimens.org/def/geological-specimen-name-type> ;
+    skos:notation            "catalogedName" ;
+    dcterms:modified         "2026-12-07"^^xsd:date ;
 .
 
 <https://kos.geospecimens.org/def/geological-specimen-name-type/classification>
     a                        skos:Concept ;
     skos:prefLabel           "Classification"@en ;
-    skos:altLabel            "Species"@en ;
     skos:definition          """An authoritative name that places a material in a category at a defined rank within a formal classification system."""@en ;
+    skos:scopeNote           "Covers names at any rank of formal mineral, rock, and meteorite classifications. Does not cover names of individual meteorites, which identify a single fall or find rather than a category (see Official Name)."@en ;
     skos:broader             <https://kos.geospecimens.org/def/geological-specimen-name-type/authoritative-name> ;
     vann:usageNote           "Where the rank is known, prefer the narrower Group or Species type. Record the classification system (and edition) from which the name is taken."@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/geological-specimen-name-type> ;
-    reg:status               <https://linked.data.gov.au/def/reg-statuses/submitted> ;
+    reg:status               <https://linked.data.gov.au/def/reg-statuses/accepted> ;
     skos:notation            "classification" ;
+    dcterms:modified         "2026-12-07"^^xsd:date ;
     skos:broadMatch          <https://kos.geospecimens.org/def/geological-specimen-name-type/authoritative-name> ;
-.
-
-<https://kos.geospecimens.org/def/geological-specimen-name-type/structural-group>
-    a                        skos:Concept ;
-    skos:prefLabel           "Structural Group"@en ;
-    skos:definition          """A group name for minerals that share the same or essentially the same crystal structure and are composed of chemically similar elements."""@en ;
-    skos:broader             <https://kos.geospecimens.org/def/geological-specimen-name-type/group> ;
-    vann:usageNote           "Take group names from the current IMA-CNMNC list of mineral groups or from the latest edition of Fleischer's Glossary of Mineral Species, and record the source and edition used. Apply only where membership rests on shared structure and chemistry."@en ;
-    skos:inScheme            <https://kos.geospecimens.org/def/geological-specimen-name-type> ;
-    reg:status               <https://linked.data.gov.au/def/reg-statuses/submitted> ;
-    skos:notation            "structuralGroup" ;
-    skos:broadMatch          <https://kos.geospecimens.org/def/geological-specimen-name-type/group> ;
-.
-
-<https://kos.geospecimens.org/def/geological-specimen-name-type/series>
-    a                        skos:Concept ;
-    skos:prefLabel           "Series"@en ;
-    skos:altLabel            "Solid Solution Series"@en ;
-    skos:definition          """A name for a solid-solution series between two or more end-member mineral species."""@en ;
-    skos:broader             <https://kos.geospecimens.org/def/geological-specimen-name-type/authoritative-name> ;
-    vann:usageNote           "Use when a specimen's composition is known to fall within a series but has not been resolved to a species. Where the species has been determined, record the species name (type Species) instead of, or in addition to, the series name."@en ;
-    skos:inScheme            <https://kos.geospecimens.org/def/geological-specimen-name-type> ;
-    reg:status               <https://linked.data.gov.au/def/reg-statuses/submitted> ;
-    skos:notation            "series" ;
-    skos:broadMatch          <https://kos.geospecimens.org/def/geological-specimen-name-type/authoritative-name> ;
-.
-
-<https://kos.geospecimens.org/def/geological-specimen-name-type/ima-approved-name>
-    a                        skos:Concept ;
-    skos:prefLabel           "IMA Approved Name"@en ;
-    skos:definition          """A mineral name recognized as valid by the IMA Commission on New Minerals, Nomenclature and Classification (CNMNC)."""@en ;
-    skos:broader             <https://kos.geospecimens.org/def/geological-specimen-name-type/authoritative-name> ;
-    vann:usageNote           "Verify against the current IMA List of Minerals and record the list version or date consulted. If the CNMNC later discredits the name, re-type it as Obsolete."@en ;
-    skos:inScheme            <https://kos.geospecimens.org/def/geological-specimen-name-type> ;
-    reg:status               <https://linked.data.gov.au/def/reg-statuses/superseded> ;
-    skos:notation            "imaApprovedName" ;
 .
 
 <https://kos.geospecimens.org/def/geological-specimen-name-type/group>
     a                        skos:Concept ;
     skos:prefLabel           "Group"@en ;
     skos:definition          """A name for a category above species rank in an authoritative classification that brings together related members."""@en ;
+    skos:scopeNote           "Covers group-rank names in mineral, rock, and meteorite classifications, including supergroups and subgroups. Excludes species names (Species) and solid-solution series names (Series)."@en ;
     skos:broader             <https://kos.geospecimens.org/def/geological-specimen-name-type/classification> ;
     dcterms:provenance       "Mills, S. J., Hatert, F., Nickel, E. H., & Ferraris, G. (2009). The standardisation of mineral group hierarchies: application to recent nomenclature proposals. European Journal of Mineralogy, 21(5), 1073-1080."@en ;
-    skos:historyNote         "Term was moved was initially organized under authoritative name but later moved to classification"@en ;
+    skos:historyNote         "Initially organized under Authoritative Name; moved under Classification."@en ;
     vann:usageNote           "Where the group is defined by shared crystal structure and chemistry (as in IMA-CNMNC mineral nomenclature), prefer the narrower Structural Group. Record the classification system from which the group name is taken."@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/geological-specimen-name-type> ;
-    reg:status               <https://linked.data.gov.au/def/reg-statuses/submitted> ;
+    reg:status               <https://linked.data.gov.au/def/reg-statuses/accepted> ;
     skos:notation            "group" ;
+    dcterms:modified         "2026-12-07"^^xsd:date ;
     skos:broadMatch          <https://kos.geospecimens.org/def/geological-specimen-name-type/classification> ;
 .
 
@@ -163,23 +150,13 @@
     a                        skos:Concept ;
     skos:prefLabel           "Historical"@en ;
     skos:definition          """An alternate name for a geological material attested in historical sources or past usage."""@en ;
+    skos:scopeNote           "Includes archaic, pre-standard, and vernacular names found in historical documents, for any geological material (not only minerals)."@en ;
     skos:broader             <https://kos.geospecimens.org/def/geological-specimen-name-type/alternate-name> ;
     vann:usageNote           "Use to preserve names found on original labels, ledgers, or in historical literature; record the source and, where known, the date or period. If the principal reason for recording the name is that an authority has discredited or withdrawn it, use Obsolete instead."@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/geological-specimen-name-type> ;
-    reg:status               <https://linked.data.gov.au/def/reg-statuses/submitted> ;
+    reg:status               <https://linked.data.gov.au/def/reg-statuses/accepted> ;
     skos:notation            "historical" ;
-    skos:broadMatch          <https://kos.geospecimens.org/def/geological-specimen-name-type/alternate-name> ;
-.
-
-<https://kos.geospecimens.org/def/geological-specimen-name-type/synonym>
-    a                        skos:Concept ;
-    skos:prefLabel           "Synonym"@en ;
-    skos:definition          """An alternate name no longer recognized as authoritative that refers to the same material as a currently accepted name."""@en ;
-    skos:broader             <https://kos.geospecimens.org/def/geological-specimen-name-type/alternate-name> ;
-    vann:usageNote           "Record synonyms only as supplementary information alongside the accepted name (e.g., the IMA-approved name); do not use a synonym as the primary identification. Where possible, link the synonym to the accepted name it corresponds to."@en ;
-    skos:inScheme            <https://kos.geospecimens.org/def/geological-specimen-name-type> ;
-    reg:status               <https://linked.data.gov.au/def/reg-statuses/submitted> ;
-    skos:notation            "synonym" ;
+    dcterms:modified         "2026-12-07"^^xsd:date ;
     skos:broadMatch          <https://kos.geospecimens.org/def/geological-specimen-name-type/alternate-name> ;
 .
 
@@ -187,11 +164,99 @@
     a                        skos:Concept ;
     skos:prefLabel           "Obsolete"@en ;
     skos:definition          """A name that has been discredited or withdrawn from the authoritative nomenclature in which it was once recognized."""@en ;
+    skos:scopeNote           "Includes IMA-discredited mineral names and names withdrawn from rock and meteorite classifications. Excludes names that were never formally recognized (use Historical or Alternate Name)."@en ;
     skos:broader             <https://kos.geospecimens.org/def/geological-specimen-name-type/alternate-name> ;
     vann:usageNote           "Record the authority and, where known, the decision reference and date of discreditation or withdrawal. If the obsolete name corresponds to a currently valid material, also record that material's accepted name."@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/geological-specimen-name-type> ;
-    reg:status               <https://linked.data.gov.au/def/reg-statuses/submitted> ;
+    reg:status               <https://linked.data.gov.au/def/reg-statuses/accepted> ;
     skos:notation            "obsolete" ;
+    dcterms:modified         "2026-12-07"^^xsd:date ;
+    skos:broadMatch          <https://kos.geospecimens.org/def/geological-specimen-name-type/alternate-name> ;
+.
+
+<https://kos.geospecimens.org/def/geological-specimen-name-type/official-name>
+    a                        skos:Concept ;
+    skos:prefLabel           "Official Name"@en ;
+    skos:definition          """A name formally approved and registered by the authority with jurisdiction over nomenclature in its domain."""@en ;
+    skos:scopeNote           "Includes officially approved mineral names and officially approved names of individual meteorites. Excludes names that follow a formal scheme but are not individually registered (use Authoritative Name) and names awaiting approval (Unapproved)."@en ;
+    skos:broader             <https://kos.geospecimens.org/def/geological-specimen-name-type/authoritative-name> ;
+    skos:historyNote         "Replaced IMA Approved Name on 2026-06-18."@en ;
+    vann:usageNote           "Record the authority and the register consulted, with the date consulted, since official status may change. Examples: the IMA List of Minerals for mineral names; the Meteoritical Bulletin Database for meteorite names."@en ;
+    skos:inScheme            <https://kos.geospecimens.org/def/geological-specimen-name-type> ;
+    reg:status               <https://linked.data.gov.au/def/reg-statuses/accepted> ;
+    skos:notation            "officialName" ;
+    dcterms:modified         "2026-12-07"^^xsd:date ;
+    skos:broadMatch          <https://kos.geospecimens.org/def/geological-specimen-name-type/authoritative-name> ;
+.
+
+<https://kos.geospecimens.org/def/geological-specimen-name-type/series>
+    a                        skos:Concept ;
+    skos:prefLabel           "Series"@en ;
+    skos:altLabel            "Solid Solution Series"@en ;
+    skos:definition          """A name for a solid-solution series between two or more end-member mineral species."""@en ;
+    skos:scopeNote           "Covers solid-solution series between end-member species. Series names generally do not denote mineral species in current IMA-CNMNC nomenclature. Do not use 'series' as a synonym for 'group'."@en ;
+    skos:broader             <https://kos.geospecimens.org/def/geological-specimen-name-type/authoritative-name> ;
+    vann:usageNote           "Use when a specimen's composition is known to fall within a series but has not been resolved to a species. Where the species has been determined, record the species name (type Species) instead of, or in addition to, the series name."@en ;
+    skos:inScheme            <https://kos.geospecimens.org/def/geological-specimen-name-type> ;
+    reg:status               <https://linked.data.gov.au/def/reg-statuses/accepted> ;
+    skos:notation            "series" ;
+    dcterms:modified         "2026-12-07"^^xsd:date ;
+    skos:broadMatch          <https://kos.geospecimens.org/def/geological-specimen-name-type/authoritative-name> ;
+.
+
+<https://kos.geospecimens.org/def/geological-specimen-name-type/species>
+    a                        skos:Concept ;
+    skos:prefLabel           "Species"@en ;
+    skos:definition          """An authoritative name for a category at species rank in a formal classification."""@en ;
+    skos:scopeNote           "Restricted to species rank. Excludes group, series, and variety names."@en ;
+    skos:broader             <https://kos.geospecimens.org/def/geological-specimen-name-type/classification> ;
+    vann:usageNote           "Use for the name of the species to which a specimen has been identified. For minerals, check the name against the IMA List of Minerals."@en ;
+    skos:inScheme            <https://kos.geospecimens.org/def/geological-specimen-name-type> ;
+    reg:status               <https://linked.data.gov.au/def/reg-statuses/accepted> ;
+    skos:notation            "species" ;
+    dcterms:modified         "2026-12-07"^^xsd:date ;
+    skos:broadMatch          <https://kos.geospecimens.org/def/geological-specimen-name-type/classification> ;
+.
+
+<https://kos.geospecimens.org/def/geological-specimen-name-type/structural-group>
+    a                        skos:Concept ;
+    skos:prefLabel           "Structural Group"@en ;
+    skos:definition          """A group name for minerals that share the same or essentially the same crystal structure and are composed of chemically similar elements."""@en ;
+    skos:scopeNote           "Includes IMA-recognized mineral groups, subgroups, and supergroups defined on structural and chemical grounds. Excludes groupings based solely on chemistry (e.g., chemical classes such as carbonates), physical properties, or commercial use."@en ;
+    skos:broader             <https://kos.geospecimens.org/def/geological-specimen-name-type/group> ;
+    vann:usageNote           "Take group names from the current IMA-CNMNC list of mineral groups or from the latest edition of Fleischer's Glossary of Mineral Species, and record the source and edition used. Apply only where membership rests on shared structure and chemistry."@en ;
+    skos:inScheme            <https://kos.geospecimens.org/def/geological-specimen-name-type> ;
+    reg:status               <https://linked.data.gov.au/def/reg-statuses/accepted> ;
+    skos:notation            "structuralGroup" ;
+    dcterms:modified         "2026-12-07"^^xsd:date ;
+    skos:broadMatch          <https://kos.geospecimens.org/def/geological-specimen-name-type/group> ;
+.
+
+<https://kos.geospecimens.org/def/geological-specimen-name-type/synonym>
+    a                        skos:Concept ;
+    skos:prefLabel           "Synonym"@en ;
+    skos:definition          """An alternate name no longer recognized as authoritative that refers to the same material as a currently accepted name."""@en ;
+    skos:scopeNote           "Includes redundant names and spelling or transliteration variants that map to a single accepted material. Excludes names for a subset of a species distinguished by color or habit (Variety) and names discredited without a single accepted equivalent (Obsolete)."@en ;
+    skos:broader             <https://kos.geospecimens.org/def/geological-specimen-name-type/alternate-name> ;
+    vann:usageNote           "Record synonyms only as supplementary information alongside the accepted name (e.g., the IMA-approved name); do not use a synonym as the primary identification. Where possible, link the synonym to the accepted name it corresponds to."@en ;
+    skos:inScheme            <https://kos.geospecimens.org/def/geological-specimen-name-type> ;
+    reg:status               <https://linked.data.gov.au/def/reg-statuses/accepted> ;
+    skos:notation            "synonym" ;
+    dcterms:modified         "2026-12-07"^^xsd:date ;
+    skos:broadMatch          <https://kos.geospecimens.org/def/geological-specimen-name-type/alternate-name> ;
+.
+
+<https://kos.geospecimens.org/def/geological-specimen-name-type/unapproved>
+    a                        skos:Concept ;
+    skos:prefLabel           "Unapproved"@en ;
+    skos:definition          """A mineral name that has not received International Mineralogical Association (IMA-CNMNC) approval, including names proposed and awaiting a decision."""@en ;
+    skos:scopeNote           "Includes names under review, names published without CNMNC approval, and informal names for unnamed or insufficiently characterized minerals. Excludes names discredited after approval (Obsolete)."@en ;
+    skos:broader             <https://kos.geospecimens.org/def/geological-specimen-name-type/alternate-name> ;
+    vann:usageNote           "Where a proposal is pending, record the IMA proposal number (of the form IMA YYYY-NNN) if known, and re-type the name as Official Name once approval is published."@en ;
+    skos:inScheme            <https://kos.geospecimens.org/def/geological-specimen-name-type> ;
+    reg:status               <https://linked.data.gov.au/def/reg-statuses/accepted> ;
+    skos:notation            "unapproved" ;
+    dcterms:modified         "2026-12-07"^^xsd:date ;
     skos:broadMatch          <https://kos.geospecimens.org/def/geological-specimen-name-type/alternate-name> ;
 .
 
@@ -199,134 +264,101 @@
     a                        skos:Concept ;
     skos:prefLabel           "Variety"@en ;
     skos:definition          """A name for a subset of a mineral species distinguished by color, habit, optical phenomenon, or trace-element content."""@en ;
+    skos:scopeNote           "Includes gemological and mineralogical varieties of a single species. Excludes names of intermediate compositions within a solid-solution series (Series) and trade names spanning more than one species (Alternate Name)."@en ;
     skos:broader             <https://kos.geospecimens.org/def/geological-specimen-name-type/alternate-name> ;
     dcterms:provenance       "Neuendorf, K. K. (2005). Glossary of geology. Springer Science & Business Media."@en ;
     vann:usageNote           "Record the variety name together with the species to which it belongs (e.g., amethyst with quartz). Do not use a variety name in place of the species name for identification."@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/geological-specimen-name-type> ;
-    reg:status               <https://linked.data.gov.au/def/reg-statuses/submitted> ;
+    reg:status               <https://linked.data.gov.au/def/reg-statuses/accepted> ;
     skos:notation            "variety" ;
+    dcterms:modified         "2026-12-07"^^xsd:date ;
     skos:broadMatch          <https://kos.geospecimens.org/def/geological-specimen-name-type/alternate-name> ;
 .
 
-<https://kos.geospecimens.org/def/geological-specimen-name-type/alternate-name>
+<https://kos.geospecimens.org/def/geological-specimen-name-type/verbatim-name>
     a                        skos:Concept ;
-    skos:prefLabel           "Alternate Name"@en ;
-    skos:definition          """A name for a geological material that is not currently sanctioned by an authoritative body."""@en ;
-    skos:broader             <https://kos.geospecimens.org/def/geological-specimen-name-type/geological-material-name> ;
-    dcterms:provenance       "Adopted from https://spec.edmcouncil.org/fibo/ontology/FND/Relations/Relations/hasCommonName"@en ;
-    vann:usageNote           "Use directly for common, trade, local, or colloquial names that fit no narrower alternate-name type. Record alongside, not instead of, an authoritative name where one is known."@en ;
-    skos:inScheme            <https://kos.geospecimens.org/def/geological-specimen-name-type> ;
-    reg:status               <https://linked.data.gov.au/def/reg-statuses/submitted> ;
-    skos:notation            "alternateName" ;
-    skos:broadMatch          <https://kos.geospecimens.org/def/geological-specimen-name-type/geological-material-name> ;
-.
-
-<https://kos.geospecimens.org/def/geological-specimen-name-type/unapproved>
-    a                        skos:Concept ;
-    skos:prefLabel           "Unapproved"@en ;
-    skos:definition          """A mineral name that has not received International Mineralogical Association (IMA-CNMNC) approval, including names proposed and awaiting a decision."""@en ;
+    skos:prefLabel           "Verbatim Name"@en ;
+    skos:definition          """The name of a geological material as originally recorded, without interpretation or standardization."""@en ;
+    skos:scopeNote           "Includes transcribed label names, legacy catalog entries, and field names. Excludes names that have been normalized or interpreted against a controlled nomenclature."@en ;
     skos:broader             <https://kos.geospecimens.org/def/geological-specimen-name-type/alternate-name> ;
-    vann:usageNote           "Where a proposal is pending, record the IMA proposal number (of the form IMA YYYY-NNN) if known, and re-type the name as IMA Approved Name once approval is published."@en ;
+    vann:usageNote           "Transcribe the text exactly as found, including spelling errors, abbreviations, and punctuation, and pair it with an interpreted name of the appropriate type. For compound specimens, apply at the whole-specimen level and use Alternate Name (or a relevant narrower type) for names of specimen parts."@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/geological-specimen-name-type> ;
-    reg:status               <https://linked.data.gov.au/def/reg-statuses/submitted> ;
-    skos:notation            "unapprovedName" ;
+    reg:status               <https://linked.data.gov.au/def/reg-statuses/accepted> ;
+    skos:notation            "verbatimName" ;
+    dcterms:modified         "2026-12-07"^^xsd:date ;
     skos:broadMatch          <https://kos.geospecimens.org/def/geological-specimen-name-type/alternate-name> ;
-.
-
-<https://kos.geospecimens.org/def/geological-specimen-name-type/object-name>
-    a                        skos:Concept ;
-    skos:prefLabel           "Object Name"@en ;
-    skos:altLabel            "Cataloged Name"@en ,
-                             "Cataloged As"@en ,
-                             "Specimen Name"@en ;
-    skos:definition          """A name given to a collection object as a whole for curatorial, cataloging, or display purposes."""@en ;
-    skos:broader             <https://kos.geospecimens.org/def/geological-specimen-name-type/geological-material-name> ;
-    skos:historyNote         "Replaced previous term, cataloged name on 2026-06-18"@en ;
-    skos:changeNote          "Replaced the previous term, cataloged name, as better suited to represent the use case."@en ;
-    vann:usageNote           "Apply at the level of the whole object, particularly for compound specimens cataloged as a single object rather than by specimen parts. Record the names of individual constituent materials separately, using the appropriate name types."@en ;
-    skos:inScheme            <https://kos.geospecimens.org/def/geological-specimen-name-type> ;
-    reg:status               <https://linked.data.gov.au/def/reg-statuses/superseded> ;
-    skos:notation            "objectName" ;
 .
 
 <https://kos.geospecimens.org/def/geological-specimen-name-type/formal-name>
     a                        skos:Concept ;
     skos:prefLabel           "Formal Name"@en ;
     skos:definition          """A name constructed according to the rules of a formal nomenclature."""@en ;
-    skos:broader             <https://kos.geospecimens.org/def/geological-specimen-name-type/geological-material-name> ;
-    skos:historyNote         "Superseded on 2026-06-18"@en ;
-    skos:changeNote          "Replaced by authoritative name"@en ;
+    skos:scopeNote           "Includes rule-derived names built within a formal scheme, such as IUGS igneous rock names with mineral qualifiers. Excludes informal, trade, and curatorial names."@en ;
+    skos:historyNote         "Superseded on 2026-06-18 by Authoritative Name. Removed from the workbook in error and restored as a superseded concept on 2026-12-07."@en ;
+    skos:changeNote          "Replaced by Authoritative Name."@en ;
     vann:usageNote           "Use for rule-derived compound or qualified names that follow a formal scheme but are not themselves entries in an authority's register. For names individually assigned by an authority, use Authoritative Name or its narrower types."@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/geological-specimen-name-type> ;
     reg:status               <https://linked.data.gov.au/def/reg-statuses/superseded> ;
+    dcterms:isReplacedBy     <https://kos.geospecimens.org/def/geological-specimen-name-type/authoritative-name> ;
     skos:notation            "formalName" ;
+    dcterms:modified         "2026-12-07"^^xsd:date ;
 .
 
-<https://kos.geospecimens.org/def/geological-specimen-name-type/cataloged-name>
+<https://kos.geospecimens.org/def/geological-specimen-name-type/ima-approved-name>
     a                        skos:Concept ;
-    skos:prefLabel           "Cataloged Name"@en ;
-    skos:definition          """The name under which a compound specimen is recorded in a collection catalog."""@en ;
-    skos:broader             <https://kos.geospecimens.org/def/geological-specimen-name-type/geological-material-name> ;
-    skos:historyNote         "Superseded on 2026-06-18, then added back on 2026-09-30"@en ;
-    vann:usageNote           "Use when the catalog record names the object by its principal material (e.g., a specimen cataloged as 'Fluorite' that also carries quartz). Record the other constituent materials with their own name types."@en ;
+    skos:prefLabel           "IMA Approved Name"@en ;
+    skos:definition          """A mineral name recognized as valid by the IMA Commission on New Minerals, Nomenclature and Classification (CNMNC)."""@en ;
+    skos:scopeNote           "Includes formally approved and grandfathered species names. Excludes names pending or lacking approval (Unapproved), discredited names (Obsolete), variety names (Variety), and group and series names, which are typed separately."@en ;
+    skos:historyNote         "Superseded on 2026-06-18 by Official Name. Removed from the workbook in error and restored as a superseded concept on 2026-12-07."@en ;
+    skos:changeNote          "Replaced by Official Name, which covers officially registered names under any authority, not only the IMA."@en ;
+    vann:usageNote           "Verify against the current IMA List of Minerals and record the list version or date consulted. If the CNMNC later discredits the name, re-type it as Obsolete."@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/geological-specimen-name-type> ;
-    reg:status               <https://linked.data.gov.au/def/reg-statuses/submitted> ;
-    skos:notation            "catalogedName" ;
+    reg:status               <https://linked.data.gov.au/def/reg-statuses/superseded> ;
+    dcterms:isReplacedBy     <https://kos.geospecimens.org/def/geological-specimen-name-type/official-name> ;
+    skos:notation            "imaApprovedName" ;
+    dcterms:modified         "2026-12-07"^^xsd:date ;
 .
 
-<https://kos.geospecimens.org/def/geological-specimen-name-type/verbatim-name>
+<https://kos.geospecimens.org/def/geological-specimen-name-type/object-name>
     a                        skos:Concept ;
-    skos:prefLabel           "Verbatim Name"@en ;
-    skos:altLabel            "Vernacular Name"@en ;
-    skos:definition          """The name of a geological material as originally recorded, without interpretation or standardization."""@en ;
-    skos:broader             <https://kos.geospecimens.org/def/geological-specimen-name-type/geological-material-name> ;
-    vann:usageNote           "Transcribe the text exactly as found, including spelling errors, abbreviations, and punctuation, and pair it with an interpreted name of the appropriate type. For compound specimens, apply at the whole-specimen level and use Alternate Name (or a relevant narrower type) for names of specimen parts."@en ;
+    skos:prefLabel           "Object Name"@en ;
+    skos:altLabel            "Cataloged As"@en ,
+                             "Specimen Name"@en ;
+    skos:definition          """A name given to a collection object as a whole for curatorial, cataloging, or display purposes."""@en ;
+    skos:scopeNote           "Includes catalog names, display names, and specimen names for whole objects (e.g., 'Fluorite on Quartz'). Excludes names of individual constituent materials."@en ;
+    skos:historyNote         "Replaced Cataloged Name on 2026-06-18; superseded on 2026-09-30 when Cataloged Name was reinstated with this concept's definition. Removed from the workbook in error and restored as a superseded concept on 2026-12-07."@en ;
+    skos:changeNote          "Replaced by Cataloged Name, which carries the definition and scope formerly held by Object Name."@en ;
+    vann:usageNote           "Apply at the level of the whole object, particularly for compound specimens cataloged as a single object rather than by specimen parts. Record the names of individual constituent materials separately, using the appropriate name types."@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/geological-specimen-name-type> ;
-    reg:status               <https://linked.data.gov.au/def/reg-statuses/submitted> ;
-    skos:notation            "verbatimName" ;
-    skos:closeMatch          <http://rs.tdwg.org/dwc/terms/vernacularName> ;
-    skos:broadMatch          <https://kos.geospecimens.org/def/geological-specimen-name-type/geological-material-name> ;
+    reg:status               <https://linked.data.gov.au/def/reg-statuses/superseded> ;
+    dcterms:isReplacedBy     <https://kos.geospecimens.org/def/geological-specimen-name-type/cataloged-name> ;
+    skos:notation            "objectName" ;
+    dcterms:modified         "2026-12-07"^^xsd:date ;
 .
 
-<https://kos.geospecimens.org/def/geological-specimen-name-type/species>
+<https://kos.geospecimens.org/def/geological-specimen-name-type/geological-material-name>
     a                        skos:Concept ;
-    skos:prefLabel           "Species"@en ;
-    skos:definition          """An authoritative name for a category at species rank in a formal classification."""@en ;
-    skos:broader             <https://kos.geospecimens.org/def/geological-specimen-name-type/classification> ;
-    vann:usageNote           "Use for the name of the species to which a specimen has been identified. For minerals, check the name against the IMA List of Minerals."@en ;
+    skos:prefLabel           "Geological Material Name"@en ;
+    skos:definition          """A name used to identify or refer to a geological material or specimen."""@en ;
+    skos:historyNote         "The original single top concept of the scheme, under which every other name type was organized. Deprecated when the scheme was restructured into three top concepts (Alternate Name, Authoritative Name, Cataloged Name). Removed from the workbook after publication and restored on 2026-12-07 so that the published IRI continues to resolve."@en ;
+    skos:changeNote          "Deprecated; there is no single replacement. Use the most specific applicable name type."@en ;
+    vann:usageNote           "Use only when no narrower name type applies or when the origin and status of the name are unknown; prefer the most specific applicable type."@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/geological-specimen-name-type> ;
-    reg:status               <https://linked.data.gov.au/def/reg-statuses/submitted> ;
-    skos:notation            "species" ;
-    skos:broadMatch          <https://kos.geospecimens.org/def/geological-specimen-name-type/classification> ;
-.
-
-<https://kos.geospecimens.org/def/geological-specimen-name-type/official-name>
-    a                        skos:Concept ;
-    skos:prefLabel           "Official Name"@en ;
-    skos:definition          """A name formally approved and registered by the authority with jurisdiction over nomenclature in its domain."""@en ;
-    skos:broader             <https://kos.geospecimens.org/def/geological-specimen-name-type/authoritative-name> ;
-    skos:historyNote         "Replaced the official name instance, IMA Approved Name"@en ;
-    vann:usageNote           "Record the authority and the register consulted, with the date consulted, since official status may change. Examples: the IMA List of Minerals for mineral names; the Meteoritical Bulletin Database for meteorite names."@en ;
-    skos:inScheme            <https://kos.geospecimens.org/def/geological-specimen-name-type> ;
-    reg:status               <https://linked.data.gov.au/def/reg-statuses/submitted> ;
-    skos:notation            "officialName" ;
-    skos:broadMatch          <https://kos.geospecimens.org/def/geological-specimen-name-type/authoritative-name> ;
+    reg:status               <https://linked.data.gov.au/def/reg-statuses/deprecated> ;
+    skos:notation            "geologicalMaterialName" ;
+    dcterms:modified         "2026-12-07"^^xsd:date ;
 .
 
 # ============================================================================
 # Agents (from Agents.xlsx)
 # ============================================================================
 
-<https://kos.geospecimens.org/org/ben-norton>
-    a schema:Person ;
-    schema:name "Ben Norton" ;
-    schema:identifier <https://orcid.org/0000-0002-5819-9134> ;
-    schema:email "ben.norton@yale.edu" ;
-    schema:url "https://mbnorton.com"^^xsd:anyURI ;
-    schema:parentOrganization <https://kos.geospecimens.org/org/yale-university> ;
-    schema:memberOf <https://kos.geospecimens.org/org/minext> ;
-    agrelon:hasEmployer <https://kos.geospecimens.org/org/yale-university> ;
-    agrelon:isMemberOf <https://kos.geospecimens.org/org/minext> ;
+<https://kos.geospecimens.org/org/geospecimens>
+    a schema:Organization ;
+    schema:name "geospecimens.org" ;
+    schema:url "https://kos.geospecimens.org/"^^xsd:anyURI ;
+    schema:homepage "https://kos.geospecimens.org/"^^xsd:anyURI ;
+    rdfs:comment "Publisher of the KOS Geospecimens Platform vocabularies; matches the foaf:Agent used by build_xkos_ap_no.py for the meteorite classification."@en ;
 .
 
 <https://kos.geospecimens.org/org/minext>
@@ -337,14 +369,6 @@
     cmns-av:acronym "MinExt" ;
     schema:memberOf <https://kos.geospecimens.org/org/tdwg> ;
     org:unitOf <https://kos.geospecimens.org/org/tdwg> ;
-.
-
-<https://kos.geospecimens.org/org/yale-university>
-    a schema:Organization ;
-    schema:name "Yale University" ;
-    schema:url "https://www.yale.edu"^^xsd:anyURI ;
-    schema:homepage "https://www.yale.edu"^^xsd:anyURI ;
-    rdfs:comment "Also identified by GBIF GRSciColl IRI: https://scientific-collections.gbif.org/institution/75f50140-830d-4630-a290-3d6e951a7c29"@en ;
 .
 
 <https://kos.geospecimens.org/org/tdwg>

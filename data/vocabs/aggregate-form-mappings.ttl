@@ -1,6 +1,6 @@
 # Aggregate Form — SKOS Mappings
 # Source: AggregateForm.xlsx
-# Generated: 2026-10-29
+# Generated: 2026-12-07
 #
 # This file contains only SKOS match triples.
 # The main vocabulary file carries full concept metadata.
@@ -13,17 +13,17 @@
 
 <https://kos.geospecimens.org/def/aggregate-form/acicular-parallel>
     a                   skos:Concept ;
-    skos:prefLabel      "Acicular Parallel"@en ;
+    skos:prefLabel      "Acicular, Parallel"@en ;
     skos:broadMatch     <https://kos.geospecimens.org/def/aggregate-form/acicular> .
 
 <https://kos.geospecimens.org/def/aggregate-form/acicular-radial>
     a                   skos:Concept ;
-    skos:prefLabel      "Acicular Radial"@en ;
+    skos:prefLabel      "Acicular, Radial"@en ;
     skos:broadMatch     <https://kos.geospecimens.org/def/aggregate-form/acicular> .
 
 <https://kos.geospecimens.org/def/aggregate-form/acicular-random>
     a                   skos:Concept ;
-    skos:prefLabel      "Acicular Random"@en ;
+    skos:prefLabel      "Acicular, Random"@en ;
     skos:broadMatch     <https://kos.geospecimens.org/def/aggregate-form/acicular> .
 
 <https://kos.geospecimens.org/def/aggregate-form/fibrous-parallel>
@@ -34,9 +34,4 @@
 <https://kos.geospecimens.org/def/aggregate-form/fibrous-random>
     a                   skos:Concept ;
     skos:prefLabel      "Fibrous, Random"@en ;
-    skos:broadMatch     <https://kos.geospecimens.org/def/aggregate-form/fibrous> .
-
-<https://kos.geospecimens.org/def/aggregate-form/foliated-lamellar>
-    a                   skos:Concept ;
-    skos:prefLabel      "Foliated, Lamellar"@en ;
     skos:broadMatch     <https://kos.geospecimens.org/def/aggregate-form/fibrous> .

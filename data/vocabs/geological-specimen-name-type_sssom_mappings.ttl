@@ -1,12 +1,13 @@
 # Geological Specimen Name Type — SSSOM Mappings
 # Source: GeologicalSpecimenNameTypes.xlsx (SSSOM sheet)
-# Generated: 2026-10-07
+# Generated: 2026-12-07
 #
 # SSSOM mapping set, RDF serialisation:
 #   https://mapping-commons.github.io/sssom/spec-formats-rdf/
 # Plain SKOS match triples are in geological-specimen-name-type-mappings.ttl.
 # NOTE: ignored non-SSSOM column(s): object_definition
 
+@prefix gsnts:   <https://kos.geospecimens.org/def/geological-specimen-name-type/> .
 @prefix orcid:   <https://orcid.org/> .
 @prefix owl:     <http://www.w3.org/2002/07/owl#> .
 @prefix semapv:  <https://w3id.org/semapv/vocab/> .
@@ -22,142 +23,145 @@
     sssom:subject_source      <https://kos.geospecimens.org/def/geological-specimen-name-type> ;
     sssom:mappings            [
         a                                 owl:Axiom ;
-        owl:annotatedSource               <https://kos.geospecimens.org/def/geological-specimen-name-type/authoritative-name> ;
-        owl:annotatedProperty             skos:broadMatch ;
-        owl:annotatedTarget               <https://kos.geospecimens.org/def/geological-specimen-name-type/geological-material-name> ;
-        sssom:subject_label               "Authoritative Name" ;
-        sssom:object_label                "Geological Material Name" ;
-        sssom:object_source               <https://kos.geospecimens.org/def/geological-specimen-name-type> ;
+        owl:annotatedSource               gsnts:alternate-name ;
+        owl:annotatedProperty             skos:closeMatch ;
+        owl:annotatedTarget               <http://rs.tdwg.org/dwc/terms/vernacularName> ;
+        sssom:subject_label               "Alternate Name" ;
+        sssom:object_label                "Vernacular Name" ;
+        sssom:object_source               <http://rs.tdwg.org/dwc/terms/> ;
         sssom:mapping_justification       semapv:ManualMappingCuration ;
-        sssom:author_id                   orcid:0000-0002-5819-9134
+        sssom:author_id                   orcid:0000-0002-5819-9134 ;
+        sssom:comment                     "skos:closeMatch rather than skos:exactMatch: Alternate Name covers common, trade, local and colloquial names of geological materials, whereas dwc:vernacularName is scoped to names of organisms (dwc:Taxon)."
     ] , [
         a                                 owl:Axiom ;
-        owl:annotatedSource               <https://kos.geospecimens.org/def/geological-specimen-name-type/classification> ;
+        owl:annotatedSource               gsnts:classification ;
         owl:annotatedProperty             skos:broadMatch ;
-        owl:annotatedTarget               <https://kos.geospecimens.org/def/geological-specimen-name-type/authoritative-name> ;
+        owl:annotatedTarget               gsnts:authoritative-name ;
         sssom:subject_label               "Classification" ;
         sssom:object_label                "Authoritative Name" ;
         sssom:object_source               <https://kos.geospecimens.org/def/geological-specimen-name-type> ;
         sssom:mapping_justification       semapv:ManualMappingCuration ;
-        sssom:author_id                   orcid:0000-0002-5819-9134
+        sssom:author_id                   orcid:0000-0002-5819-9134 ;
+        sssom:comment                     "Mirrors skos:broader on the Concepts sheet."
     ] , [
         a                                 owl:Axiom ;
-        owl:annotatedSource               <https://kos.geospecimens.org/def/geological-specimen-name-type/structural-group> ;
+        owl:annotatedSource               gsnts:group ;
         owl:annotatedProperty             skos:broadMatch ;
-        owl:annotatedTarget               <https://kos.geospecimens.org/def/geological-specimen-name-type/group> ;
-        sssom:subject_label               "Structural Group" ;
-        sssom:object_label                "Group" ;
-        sssom:object_source               <https://kos.geospecimens.org/def/geological-specimen-name-type> ;
-        sssom:mapping_justification       semapv:ManualMappingCuration ;
-        sssom:author_id                   orcid:0000-0002-5819-9134
-    ] , [
-        a                                 owl:Axiom ;
-        owl:annotatedSource               <https://kos.geospecimens.org/def/geological-specimen-name-type/series> ;
-        owl:annotatedProperty             skos:broadMatch ;
-        owl:annotatedTarget               <https://kos.geospecimens.org/def/geological-specimen-name-type/authoritative-name> ;
-        sssom:subject_label               "Series" ;
-        sssom:object_label                "Authoritative Name" ;
-        sssom:object_source               <https://kos.geospecimens.org/def/geological-specimen-name-type> ;
-        sssom:mapping_justification       semapv:ManualMappingCuration ;
-        sssom:author_id                   orcid:0000-0002-5819-9134
-    ] , [
-        a                                 owl:Axiom ;
-        owl:annotatedSource               <https://kos.geospecimens.org/def/geological-specimen-name-type/official-name> ;
-        owl:annotatedProperty             skos:broadMatch ;
-        owl:annotatedTarget               <https://kos.geospecimens.org/def/geological-specimen-name-type/authoritative-name> ;
-        sssom:subject_label               "Official Name" ;
-        sssom:object_label                "Authoritative Name" ;
-        sssom:object_source               <https://kos.geospecimens.org/def/geological-specimen-name-type> ;
-        sssom:mapping_justification       semapv:ManualMappingCuration ;
-        sssom:author_id                   orcid:0000-0002-5819-9134
-    ] , [
-        a                                 owl:Axiom ;
-        owl:annotatedSource               <https://kos.geospecimens.org/def/geological-specimen-name-type/group> ;
-        owl:annotatedProperty             skos:broadMatch ;
-        owl:annotatedTarget               <https://kos.geospecimens.org/def/geological-specimen-name-type/classification> ;
+        owl:annotatedTarget               gsnts:classification ;
         sssom:subject_label               "Group" ;
         sssom:object_label                "Classification" ;
         sssom:object_source               <https://kos.geospecimens.org/def/geological-specimen-name-type> ;
         sssom:mapping_justification       semapv:ManualMappingCuration ;
-        sssom:author_id                   orcid:0000-0002-5819-9134
+        sssom:author_id                   orcid:0000-0002-5819-9134 ;
+        sssom:comment                     "Mirrors skos:broader on the Concepts sheet."
     ] , [
         a                                 owl:Axiom ;
-        owl:annotatedSource               <https://kos.geospecimens.org/def/geological-specimen-name-type/historical> ;
+        owl:annotatedSource               gsnts:historical ;
         owl:annotatedProperty             skos:broadMatch ;
-        owl:annotatedTarget               <https://kos.geospecimens.org/def/geological-specimen-name-type/alternate-name> ;
+        owl:annotatedTarget               gsnts:alternate-name ;
         sssom:subject_label               "Historical" ;
         sssom:object_label                "Alternate Name" ;
         sssom:object_source               <https://kos.geospecimens.org/def/geological-specimen-name-type> ;
         sssom:mapping_justification       semapv:ManualMappingCuration ;
-        sssom:author_id                   orcid:0000-0002-5819-9134
+        sssom:author_id                   orcid:0000-0002-5819-9134 ;
+        sssom:comment                     "Mirrors skos:broader on the Concepts sheet."
     ] , [
         a                                 owl:Axiom ;
-        owl:annotatedSource               <https://kos.geospecimens.org/def/geological-specimen-name-type/synonym> ;
+        owl:annotatedSource               gsnts:obsolete ;
         owl:annotatedProperty             skos:broadMatch ;
-        owl:annotatedTarget               <https://kos.geospecimens.org/def/geological-specimen-name-type/alternate-name> ;
-        sssom:subject_label               "Synonym" ;
-        sssom:object_label                "Alternate Name" ;
-        sssom:object_source               <https://kos.geospecimens.org/def/geological-specimen-name-type> ;
-        sssom:mapping_justification       semapv:ManualMappingCuration ;
-        sssom:author_id                   orcid:0000-0002-5819-9134
-    ] , [
-        a                                 owl:Axiom ;
-        owl:annotatedSource               <https://kos.geospecimens.org/def/geological-specimen-name-type/obsolete> ;
-        owl:annotatedProperty             skos:broadMatch ;
-        owl:annotatedTarget               <https://kos.geospecimens.org/def/geological-specimen-name-type/alternate-name> ;
+        owl:annotatedTarget               gsnts:alternate-name ;
         sssom:subject_label               "Obsolete" ;
         sssom:object_label                "Alternate Name" ;
         sssom:object_source               <https://kos.geospecimens.org/def/geological-specimen-name-type> ;
         sssom:mapping_justification       semapv:ManualMappingCuration ;
-        sssom:author_id                   orcid:0000-0002-5819-9134
+        sssom:author_id                   orcid:0000-0002-5819-9134 ;
+        sssom:comment                     "Mirrors skos:broader on the Concepts sheet."
     ] , [
         a                                 owl:Axiom ;
-        owl:annotatedSource               <https://kos.geospecimens.org/def/geological-specimen-name-type/variety> ;
+        owl:annotatedSource               gsnts:official-name ;
         owl:annotatedProperty             skos:broadMatch ;
-        owl:annotatedTarget               <https://kos.geospecimens.org/def/geological-specimen-name-type/alternate-name> ;
-        sssom:subject_label               "Variety" ;
-        sssom:object_label                "Alternate Name" ;
+        owl:annotatedTarget               gsnts:authoritative-name ;
+        sssom:subject_label               "Official Name" ;
+        sssom:object_label                "Authoritative Name" ;
         sssom:object_source               <https://kos.geospecimens.org/def/geological-specimen-name-type> ;
         sssom:mapping_justification       semapv:ManualMappingCuration ;
-        sssom:author_id                   orcid:0000-0002-5819-9134
+        sssom:author_id                   orcid:0000-0002-5819-9134 ;
+        sssom:comment                     "Mirrors skos:broader on the Concepts sheet."
     ] , [
         a                                 owl:Axiom ;
-        owl:annotatedSource               <https://kos.geospecimens.org/def/geological-specimen-name-type/alternate-name> ;
+        owl:annotatedSource               gsnts:series ;
         owl:annotatedProperty             skos:broadMatch ;
-        owl:annotatedTarget               <https://kos.geospecimens.org/def/geological-specimen-name-type/geological-material-name> ;
-        sssom:subject_label               "Alternate Name" ;
-        sssom:object_label                "Geological Material Name" ;
+        owl:annotatedTarget               gsnts:authoritative-name ;
+        sssom:subject_label               "Series" ;
+        sssom:object_label                "Authoritative Name" ;
         sssom:object_source               <https://kos.geospecimens.org/def/geological-specimen-name-type> ;
         sssom:mapping_justification       semapv:ManualMappingCuration ;
-        sssom:author_id                   orcid:0000-0002-5819-9134
+        sssom:author_id                   orcid:0000-0002-5819-9134 ;
+        sssom:comment                     "Mirrors skos:broader on the Concepts sheet."
     ] , [
         a                                 owl:Axiom ;
-        owl:annotatedSource               <https://kos.geospecimens.org/def/geological-specimen-name-type/unapproved> ;
+        owl:annotatedSource               gsnts:species ;
         owl:annotatedProperty             skos:broadMatch ;
-        owl:annotatedTarget               <https://kos.geospecimens.org/def/geological-specimen-name-type/alternate-name> ;
-        sssom:subject_label               "Unapproved" ;
-        sssom:object_label                "Alternate Name" ;
-        sssom:object_source               <https://kos.geospecimens.org/def/geological-specimen-name-type> ;
-        sssom:mapping_justification       semapv:ManualMappingCuration ;
-        sssom:author_id                   orcid:0000-0002-5819-9134
-    ] , [
-        a                                 owl:Axiom ;
-        owl:annotatedSource               <https://kos.geospecimens.org/def/geological-specimen-name-type/verbatim-name> ;
-        owl:annotatedProperty             skos:broadMatch ;
-        owl:annotatedTarget               <https://kos.geospecimens.org/def/geological-specimen-name-type/geological-material-name> ;
-        sssom:subject_label               "Verbatim Name" ;
-        sssom:object_label                "Geological Material Name" ;
-        sssom:object_source               <https://kos.geospecimens.org/def/geological-specimen-name-type> ;
-        sssom:mapping_justification       semapv:ManualMappingCuration ;
-        sssom:author_id                   orcid:0000-0002-5819-9134
-    ] , [
-        a                                 owl:Axiom ;
-        owl:annotatedSource               <https://kos.geospecimens.org/def/geological-specimen-name-type/species> ;
-        owl:annotatedProperty             skos:broadMatch ;
-        owl:annotatedTarget               <https://kos.geospecimens.org/def/geological-specimen-name-type/classification> ;
+        owl:annotatedTarget               gsnts:classification ;
         sssom:subject_label               "Species" ;
         sssom:object_label                "Classification" ;
         sssom:object_source               <https://kos.geospecimens.org/def/geological-specimen-name-type> ;
         sssom:mapping_justification       semapv:ManualMappingCuration ;
-        sssom:author_id                   orcid:0000-0002-5819-9134
+        sssom:author_id                   orcid:0000-0002-5819-9134 ;
+        sssom:comment                     "Mirrors skos:broader on the Concepts sheet."
+    ] , [
+        a                                 owl:Axiom ;
+        owl:annotatedSource               gsnts:structural-group ;
+        owl:annotatedProperty             skos:broadMatch ;
+        owl:annotatedTarget               gsnts:group ;
+        sssom:subject_label               "Structural Group" ;
+        sssom:object_label                "Group" ;
+        sssom:object_source               <https://kos.geospecimens.org/def/geological-specimen-name-type> ;
+        sssom:mapping_justification       semapv:ManualMappingCuration ;
+        sssom:author_id                   orcid:0000-0002-5819-9134 ;
+        sssom:comment                     "Mirrors skos:broader on the Concepts sheet."
+    ] , [
+        a                                 owl:Axiom ;
+        owl:annotatedSource               gsnts:synonym ;
+        owl:annotatedProperty             skos:broadMatch ;
+        owl:annotatedTarget               gsnts:alternate-name ;
+        sssom:subject_label               "Synonym" ;
+        sssom:object_label                "Alternate Name" ;
+        sssom:object_source               <https://kos.geospecimens.org/def/geological-specimen-name-type> ;
+        sssom:mapping_justification       semapv:ManualMappingCuration ;
+        sssom:author_id                   orcid:0000-0002-5819-9134 ;
+        sssom:comment                     "Mirrors skos:broader on the Concepts sheet."
+    ] , [
+        a                                 owl:Axiom ;
+        owl:annotatedSource               gsnts:unapproved ;
+        owl:annotatedProperty             skos:broadMatch ;
+        owl:annotatedTarget               gsnts:alternate-name ;
+        sssom:subject_label               "Unapproved" ;
+        sssom:object_label                "Alternate Name" ;
+        sssom:object_source               <https://kos.geospecimens.org/def/geological-specimen-name-type> ;
+        sssom:mapping_justification       semapv:ManualMappingCuration ;
+        sssom:author_id                   orcid:0000-0002-5819-9134 ;
+        sssom:comment                     "Mirrors skos:broader on the Concepts sheet."
+    ] , [
+        a                                 owl:Axiom ;
+        owl:annotatedSource               gsnts:variety ;
+        owl:annotatedProperty             skos:broadMatch ;
+        owl:annotatedTarget               gsnts:alternate-name ;
+        sssom:subject_label               "Variety" ;
+        sssom:object_label                "Alternate Name" ;
+        sssom:object_source               <https://kos.geospecimens.org/def/geological-specimen-name-type> ;
+        sssom:mapping_justification       semapv:ManualMappingCuration ;
+        sssom:author_id                   orcid:0000-0002-5819-9134 ;
+        sssom:comment                     "Mirrors skos:broader on the Concepts sheet."
+    ] , [
+        a                                 owl:Axiom ;
+        owl:annotatedSource               gsnts:verbatim-name ;
+        owl:annotatedProperty             skos:broadMatch ;
+        owl:annotatedTarget               gsnts:alternate-name ;
+        sssom:subject_label               "Verbatim Name" ;
+        sssom:object_label                "Alternate Name" ;
+        sssom:object_source               <https://kos.geospecimens.org/def/geological-specimen-name-type> ;
+        sssom:mapping_justification       semapv:ManualMappingCuration ;
+        sssom:author_id                   orcid:0000-0002-5819-9134 ;
+        sssom:comment                     "Mirrors skos:broader on the Concepts sheet."
     ] .

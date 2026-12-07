@@ -27,6 +27,9 @@ Sheets consumed per workbook:
 Columns that are not SSSOM slots are ignored and reported (in the console and
 the output header). Multivalued slots (author_id, creator_id, ...) split on "|".
 Workbooks whose SSSOM sheet is missing or has headers only are skipped.
+A row that cannot be emitted (missing subject/predicate/object, unknown CURIE
+prefix) is an error: the file is still written without it, but the run exits 1.
+A summary report is written to docs/validation_results/build_sssom_ttl-<timestamp>.md.
 
 Run from anywhere (venv active):
     python src/build_sssom_ttl.py [Workbook ...]
@@ -45,6 +48,7 @@ from pathlib import Path
 import openpyxl
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from validation_report import FileResult, relpath, write_report  # noqa: E402
 from build_mappings_ttl import (  # noqa: E402
     OUT_DIR,
     ROOT,
@@ -378,6 +382,8 @@ def _parse_check(path: Path) -> str:
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("vocab", nargs="*", help="workbook name(s), e.g. HazardTypes; default all")
+    ap.add_argument("--no-report", action="store_true",
+                    help="do not write a summary report to docs/validation_results/")
     args = ap.parse_args()
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -391,17 +397,20 @@ def main() -> None:
         print(f"No matching .xlsx files in {XLSX_DIR}")
         sys.exit(1)
 
-    failed = False
+    results: list[FileResult] = []
     for xlsx in xlsx_files:
+        fr = FileResult(xlsx.name)
+        results.append(fr)
         try:
             result = process_workbook(xlsx)
         except Exception as exc:
             print(f"ERROR processing {xlsx.name}: {exc}")
-            failed = True
+            fr.errors.append(str(exc))
             continue
 
         if result is None:
             print(f"SKIP {xlsx.name}: no SSSOM sheet, or it has column headers only")
+            fr.notes.append("skipped: no SSSOM sheet, or it has column headers only")
             continue
 
         ttl, slug, count, notes = result
@@ -411,12 +420,24 @@ def main() -> None:
             check = _parse_check(out_path)
         except Exception as exc:
             check = f", PARSE FAILED: {exc}"
-            failed = True
+            fr.errors.append(f"generated Turtle does not parse: {exc}")
         print(f"wrote {out_path.relative_to(ROOT)}  ({count} mappings, {len(ttl):,} bytes{check})")
+        fr.notes.append(f"{count} mapping(s) written to {out_path.name}")
         for n in notes:
-            print(f"  note: {n}")
+            # A skipped row is lost data (the stray row found in the 2026-12-06
+            # review); it fails the run so the sheet gets fixed.
+            if "skipped" in n:
+                print(f"  ERROR: {n}")
+                fr.errors.append(n)
+            else:
+                print(f"  note: {n}")
+                fr.notes.append(n)
 
-    sys.exit(1 if failed else 0)
+    if not args.no_report:
+        report = write_report("build_sssom_ttl", "SSSOM mapping checks (build_sssom_ttl.py)",
+                              results, scope=", ".join(x.name for x in xlsx_files))
+        print(f"Report: {relpath(report)}")
+    sys.exit(1 if any(r.errors for r in results) else 0)
 
 
 if __name__ == "__main__":

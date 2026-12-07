@@ -1,12 +1,13 @@
 # Specimen Part Proportion — SSSOM Mappings
 # Source: SpecimenPartProportions.xlsx (SSSOM sheet)
-# Generated: 2026-10-07
+# Generated: 2026-12-07
 #
 # SSSOM mapping set, RDF serialisation:
 #   https://mapping-commons.github.io/sssom/spec-formats-rdf/
 # Plain SKOS match triples are in specimen-part-proportion-mappings.ttl.
 # NOTE: ignored non-SSSOM column(s): object_definition
 
+@prefix cpps:    <https://kos.geospecimens.org/def/specimen-part-proportion/> .
 @prefix orcid:   <https://orcid.org/> .
 @prefix owl:     <http://www.w3.org/2002/07/owl#> .
 @prefix semapv:  <https://w3id.org/semapv/vocab/> .
@@ -22,7 +23,7 @@
     sssom:subject_source      <https://kos.geospecimens.org/def/specimen-part-proportion> ;
     sssom:mappings            [
         a                                 owl:Axiom ;
-        owl:annotatedSource               <https://kos.geospecimens.org/def/specimen-part-proportion/all> ;
+        owl:annotatedSource               cpps:all ;
         owl:annotatedProperty             skos:closeMatch ;
         owl:annotatedTarget               <http://resource.geosciml.org/classifier/cgi/proportionterm/all> ;
         sssom:subject_label               "All" ;
@@ -32,7 +33,7 @@
         sssom:author_id                   orcid:0000-0002-5819-9134
     ] , [
         a                                 owl:Axiom ;
-        owl:annotatedSource               <https://kos.geospecimens.org/def/specimen-part-proportion/major> ;
+        owl:annotatedSource               cpps:major ;
         owl:annotatedProperty             skos:closeMatch ;
         owl:annotatedTarget               <http://resource.geosciml.org/classifier/cgi/proportionterm/dominant> ;
         sssom:subject_label               "Major" ;
@@ -42,7 +43,7 @@
         sssom:author_id                   orcid:0000-0002-5819-9134
     ] , [
         a                                 owl:Axiom ;
-        owl:annotatedSource               <https://kos.geospecimens.org/def/specimen-part-proportion/minor> ;
+        owl:annotatedSource               cpps:minor ;
         owl:annotatedProperty             skos:closeMatch ;
         owl:annotatedTarget               <http://resource.geosciml.org/classifier/cgi/proportionterm/subordinate> ;
         sssom:subject_label               "Minor" ;
@@ -52,7 +53,7 @@
         sssom:author_id                   orcid:0000-0002-5819-9134
     ] , [
         a                                 owl:Axiom ;
-        owl:annotatedSource               <https://kos.geospecimens.org/def/specimen-part-proportion/rare> ;
+        owl:annotatedSource               cpps:rare ;
         owl:annotatedProperty             skos:closeMatch ;
         owl:annotatedTarget               <http://resource.geosciml.org/classifier/cgi/proportionterm/rare> ;
         sssom:subject_label               "Rare" ;
@@ -62,7 +63,7 @@
         sssom:author_id                   orcid:0000-0002-5819-9134
     ] , [
         a                                 owl:Axiom ;
-        owl:annotatedSource               <https://kos.geospecimens.org/def/specimen-part-proportion/trace> ;
+        owl:annotatedSource               cpps:trace ;
         owl:annotatedProperty             skos:closeMatch ;
         owl:annotatedTarget               <http://resource.geosciml.org/classifier/cgi/proportionterm/trace> ;
         sssom:subject_label               "Trace" ;
@@ -72,7 +73,7 @@
         sssom:author_id                   orcid:0000-0002-5819-9134
     ] , [
         a                                 owl:Axiom ;
-        owl:annotatedSource               <https://kos.geospecimens.org/def/specimen-part-proportion/present> ;
+        owl:annotatedSource               cpps:present ;
         owl:annotatedProperty             skos:closeMatch ;
         owl:annotatedTarget               <http://resource.geosciml.org/classifier/cgi/proportionterm/present> ;
         sssom:subject_label               "Present" ;
@@ -82,7 +83,7 @@
         sssom:author_id                   orcid:0000-0002-5819-9134
     ] , [
         a                                 owl:Axiom ;
-        owl:annotatedSource               <https://kos.geospecimens.org/def/specimen-part-proportion/variable> ;
+        owl:annotatedSource               cpps:variable ;
         owl:annotatedProperty             skos:closeMatch ;
         owl:annotatedTarget               <http://resource.geosciml.org/classifier/cgi/proportionterm/variable> ;
         sssom:subject_label               "Variable" ;
@@ -92,7 +93,7 @@
         sssom:author_id                   orcid:0000-0002-5819-9134
     ] , [
         a                                 owl:Axiom ;
-        owl:annotatedSource               <https://kos.geospecimens.org/def/specimen-part-proportion/major> ;
+        owl:annotatedSource               cpps:major ;
         owl:annotatedProperty             skos:narrowMatch ;
         owl:annotatedTarget               <http://resource.geosciml.org/classifier/cgi/proportionterm/dominant> ;
         sssom:subject_label               "Major" ;
@@ -102,7 +103,7 @@
         sssom:author_id                   orcid:0000-0002-5819-9134
     ] , [
         a                                 owl:Axiom ;
-        owl:annotatedSource               <https://kos.geospecimens.org/def/specimen-part-proportion/minor> ;
+        owl:annotatedSource               cpps:minor ;
         owl:annotatedProperty             skos:narrowMatch ;
         owl:annotatedTarget               <http://resource.geosciml.org/classifier/cgi/proportionterm/minor> ;
         sssom:subject_label               "Minor" ;

@@ -1,6 +1,6 @@
 # Geological Specimen Name Type — SKOS Mappings
 # Source: GeologicalSpecimenNameTypes.xlsx
-# Generated: 2026-10-29
+# Generated: 2026-12-07
 #
 # This file contains only SKOS match triples.
 # The main vocabulary file carries full concept metadata.
@@ -14,12 +14,7 @@
 <https://kos.geospecimens.org/def/geological-specimen-name-type/alternate-name>
     a                   skos:Concept ;
     skos:prefLabel      "Alternate Name"@en ;
-    skos:broadMatch     <https://kos.geospecimens.org/def/geological-specimen-name-type/geological-material-name> .
-
-<https://kos.geospecimens.org/def/geological-specimen-name-type/authoritative-name>
-    a                   skos:Concept ;
-    skos:prefLabel      "Authoritative Name"@en ;
-    skos:broadMatch     <https://kos.geospecimens.org/def/geological-specimen-name-type/geological-material-name> .
+    skos:closeMatch     <http://rs.tdwg.org/dwc/terms/vernacularName> .
 
 <https://kos.geospecimens.org/def/geological-specimen-name-type/classification>
     a                   skos:Concept ;
@@ -79,5 +74,4 @@
 <https://kos.geospecimens.org/def/geological-specimen-name-type/verbatim-name>
     a                   skos:Concept ;
     skos:prefLabel      "Verbatim Name"@en ;
-    skos:closeMatch     <http://rs.tdwg.org/dwc/terms/vernacularName> ;
-    skos:broadMatch     <https://kos.geospecimens.org/def/geological-specimen-name-type/geological-material-name> .
+    skos:broadMatch     <https://kos.geospecimens.org/def/geological-specimen-name-type/alternate-name> .

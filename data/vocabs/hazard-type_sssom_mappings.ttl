@@ -1,12 +1,13 @@
 # Hazard Types — SSSOM Mappings
 # Source: HazardTypes.xlsx (SSSOM sheet)
-# Generated: 2026-10-07
+# Generated: 2026-12-07
 #
 # SSSOM mapping set, RDF serialisation:
 #   https://mapping-commons.github.io/sssom/spec-formats-rdf/
 # Plain SKOS match triples are in hazard-type-mappings.ttl.
 # NOTE: ignored non-SSSOM column(s): object_definition
 
+@prefix hztyps:  <https://kos.geospecimens.org/def/hazard-type/> .
 @prefix orcid:   <https://orcid.org/> .
 @prefix owl:     <http://www.w3.org/2002/07/owl#> .
 @prefix semapv:  <https://w3id.org/semapv/vocab/> .
@@ -22,17 +23,18 @@
     sssom:subject_source      <https://kos.geospecimens.org/def/hazard-type> ;
     sssom:mappings            [
         a                                 owl:Axiom ;
-        owl:annotatedSource               <https://kos.geospecimens.org/def/hazard-type/radioactive> ;
-        owl:annotatedProperty             skos:exactMatch ;
-        owl:annotatedTarget               <http://purl.obolibrary.org/obo/NCIT_C347> ;
+        owl:annotatedSource               hztyps:radioactive ;
+        owl:annotatedProperty             skos:closeMatch ;
+        owl:annotatedTarget               <http://purl.obolibrary.org/obo/NCIT_C17054> ;
         sssom:subject_label               "radioactive" ;
-        sssom:object_label                "radioactive" ;
+        sssom:object_label                "Radioactivity" ;
         sssom:object_source               <http://purl.obolibrary.org/obo/ncit.owl> ;
         sssom:mapping_justification       semapv:ManualMappingCuration ;
-        sssom:author_id                   orcid:0000-0002-5819-9134
+        sssom:author_id                   orcid:0000-0002-5819-9134 ;
+        sssom:comment                     "The hazard type is a property of a material; NCIt models radioactivity as a quality, so the match is close rather than exact."
     ] , [
         a                                 owl:Axiom ;
-        owl:annotatedSource               <https://kos.geospecimens.org/def/hazard-type/toxic> ;
+        owl:annotatedSource               hztyps:toxic ;
         owl:annotatedProperty             skos:exactMatch ;
         owl:annotatedTarget               <http://purl.obolibrary.org/obo/XCO_0000239> ;
         sssom:subject_label               "toxic" ;
@@ -42,7 +44,7 @@
         sssom:author_id                   orcid:0000-0002-5819-9134
     ] , [
         a                                 owl:Axiom ;
-        owl:annotatedSource               <https://kos.geospecimens.org/def/hazard-type/carcinogen> ;
+        owl:annotatedSource               hztyps:carcinogen ;
         owl:annotatedProperty             skos:exactMatch ;
         owl:annotatedTarget               <http://purl.obolibrary.org/obo/CHEBI_50903> ;
         sssom:subject_label               "carcinogen" ;
@@ -52,22 +54,22 @@
         sssom:author_id                   orcid:0000-0002-5819-9134
     ] , [
         a                                 owl:Axiom ;
-        owl:annotatedSource               <https://kos.geospecimens.org/def/hazard-type/asbestos-bearing> ;
-        owl:annotatedProperty             skos:exactMatch ;
-        owl:annotatedTarget               <https://linked.data.gov.au/def/sample-condition/asbestos-bearing> ;
-        sssom:subject_label               "asbestos-bearing" ;
-        sssom:object_label                "asbestos-bearing" ;
-        sssom:object_source               <https://linked.data.gov.au/def/sample-condition> ;
-        sssom:mapping_justification       semapv:ManualMappingCuration ;
-        sssom:author_id                   orcid:0000-0002-5819-9134
-    ] , [
-        a                                 owl:Axiom ;
-        owl:annotatedSource               <https://kos.geospecimens.org/def/hazard-type/flammable> ;
+        owl:annotatedSource               hztyps:flammable ;
         owl:annotatedProperty             skos:exactMatch ;
         owl:annotatedTarget               <https://linked.data.gov.au/def/sample-condition/flammable> ;
         sssom:subject_label               "flammable" ;
         sssom:object_label                "flammable" ;
         sssom:object_source               <https://linked.data.gov.au/def/sample-condition> ;
+        sssom:mapping_justification       semapv:ManualMappingCuration ;
+        sssom:author_id                   orcid:0000-0002-5819-9134
+    ] , [
+        a                                 owl:Axiom ;
+        owl:annotatedSource               hztyps:explosive ;
+        owl:annotatedProperty             skos:exactMatch ;
+        owl:annotatedTarget               <http://purl.obolibrary.org/obo/CHEBI_63490> ;
+        sssom:subject_label               "explosive" ;
+        sssom:object_label                "explosive" ;
+        sssom:object_source               <http://purl.obolibrary.org/obo/chebi.owl> ;
         sssom:mapping_justification       semapv:ManualMappingCuration ;
         sssom:author_id                   orcid:0000-0002-5819-9134
     ] .

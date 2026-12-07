@@ -13,6 +13,8 @@
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix reg: <http://purl.org/linked-data/registry#> .
 @prefix vann: <http://purl.org/vocab/vann/> .
+@prefix kosmeta: <https://kos.geospecimens.org/def/kos-meta/> .
+@prefix bartoc: <http://bartoc.org/> .
 
 # =============================================================================
 # GeoSpecimens Vocabularies Catalog Configuration
@@ -112,6 +114,9 @@ prez:OGCSchemesObjectProfile a prof:Profile, sh:NodeShape, prez:ObjectProfile ;
     sh:property [ sh:path schema:citation ; sh:name "Citation" ; sh:order 20 ; prez:simpleView true ] ;
     sh:property [ sh:path schema:license ; sh:name "License" ; sh:order 21 ; prez:simpleView true ] ;
     sh:property [ sh:path skos:hasTopConcept ; sh:name "Has Top Concept" ; sh:order 22 ] ;
+    sh:property [ sh:path bartoc:kos-type ; sh:name "KOS Type" ; sh:order 23 ; prez:simpleView true ] ;
+    sh:property [ sh:path prov:wasDerivedFrom ; sh:name "Was Derived From" ; sh:order 24 ; prez:simpleView true ] ;
+    sh:property [ sh:path skos:changeNote ; sh:name "Change Note" ; sh:order 25 ; prez:simpleView true ] ;
 
     # Link templates
     prez:linkTemplate "/catalogs/{catalogId}/collections/{schemeId}" ;
@@ -178,6 +183,10 @@ prez:OGCItemProfile a prof:Profile, sh:NodeShape, prez:ObjectProfile ;
     sh:property [ sh:path reg:status ; sh:name "Status" ; sh:order 18 ; prez:simpleView true ] ;
     sh:property [ sh:path dcterms:identifier ; sh:name "Identifier" ; sh:order 19 ] ;
     sh:property [ sh:path dcterms:isReplacedBy ; sh:name "Is Replaced By" ; sh:order 20 ] ;
+    sh:property [ sh:path skos:hiddenLabel ; sh:name "Hidden Label" ; sh:order 21 ] ;
+    sh:property [ sh:path rdfs:isDefinedBy ; sh:name "Is Defined By" ; sh:order 22 ] ;
+    sh:property [ sh:path dcterms:modified ; sh:name "Modified" ; sh:order 23 ] ;
+    sh:property [ sh:path kosmeta:is-material-aggregate ; sh:name "Is Material Aggregate" ; sh:order 24 ] ;
 
     # Link template
     prez:linkTemplate "/catalogs/{catalogId}/collections/{schemeId}/items/{conceptId}" .

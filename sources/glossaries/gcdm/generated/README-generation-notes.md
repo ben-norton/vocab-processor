@@ -53,7 +53,7 @@ Also collapsed: `http://www.w3.org/ns/prov#Agent` and `…#Activity` are cited a
   - `prov:Entity` — default for everything else: physical objects, values, names, units, ages, intervals, features, and places.
 - **`examples`** — populated only where the manuscript gives explicit examples (9 terms). Left empty elsewhere rather than invented.
 - **`resource_id`** — kebab-case slug of the label; unique across all 105 terms.
-- **`last_modified`** — `20260730` (YYYYMMDD, per the template example).
+- **`last_modified`** — `2026-07-30` (YYYY-MM-DD, the project date convention).
 
 ### Borderline `prov_class` calls worth a look
 

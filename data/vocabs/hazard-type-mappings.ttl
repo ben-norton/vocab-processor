@@ -1,6 +1,6 @@
 # Hazard Types — SKOS Mappings
 # Source: HazardTypes.xlsx
-# Generated: 2026-10-29
+# Generated: 2026-12-07
 #
 # This file contains only SKOS match triples.
 # The main vocabulary file carries full concept metadata.
@@ -11,14 +11,15 @@
 # Mappings
 # ============================================================================
 
-<https://kos.geospecimens.org/def/hazard-type/asbestos-bearing>
-    a                   skos:Concept ;
-    skos:exactMatch     <https://linked.data.gov.au/def/sample-condition/asbestos-bearing> .
-
 <https://kos.geospecimens.org/def/hazard-type/carcinogen>
     a                   skos:Concept ;
     skos:prefLabel      "Carcinogen"@en ;
     skos:exactMatch     <http://purl.obolibrary.org/obo/CHEBI_50903> .
+
+<https://kos.geospecimens.org/def/hazard-type/explosive>
+    a                   skos:Concept ;
+    skos:prefLabel      "Explosive"@en ;
+    skos:exactMatch     <http://purl.obolibrary.org/obo/CHEBI_63490> .
 
 <https://kos.geospecimens.org/def/hazard-type/flammable>
     a                   skos:Concept ;
@@ -28,7 +29,8 @@
 <https://kos.geospecimens.org/def/hazard-type/radioactive>
     a                   skos:Concept ;
     skos:prefLabel      "Radioactive"@en ;
-    skos:exactMatch     <http://purl.obolibrary.org/obo/NCIT_C347> .
+    skos:exactMatch     <http://purl.obolibrary.org/obo/NCIT_C347> ;
+    skos:closeMatch     <http://purl.obolibrary.org/obo/NCIT_C17054> .
 
 <https://kos.geospecimens.org/def/hazard-type/toxic>
     a                   skos:Concept ;

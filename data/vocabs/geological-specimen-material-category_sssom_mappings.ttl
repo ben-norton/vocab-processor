@@ -1,12 +1,13 @@
 # Geological Specimen Material Category — SSSOM Mappings
 # Source: GeologicalSpecimenMaterialCategories.xlsx (SSSOM sheet)
-# Generated: 2026-10-07
+# Generated: 2026-12-07
 #
 # SSSOM mapping set, RDF serialisation:
 #   https://mapping-commons.github.io/sssom/spec-formats-rdf/
 # Plain SKOS match triples are in geological-specimen-material-category-mappings.ttl.
 # NOTE: ignored non-SSSOM column(s): object_definition
 
+@prefix gsmts:   <https://kos.geospecimens.org/def/geological-specimen-material-category/> .
 @prefix orcid:   <https://orcid.org/> .
 @prefix owl:     <http://www.w3.org/2002/07/owl#> .
 @prefix semapv:  <https://w3id.org/semapv/vocab/> .
@@ -22,7 +23,7 @@
     sssom:subject_source      <https://kos.geospecimens.org/def/geological-specimen-material-category> ;
     sssom:mappings            [
         a                                 owl:Axiom ;
-        owl:annotatedSource               <https://kos.geospecimens.org/def/geological-specimen-material-category/rock> ;
+        owl:annotatedSource               gsmts:rock ;
         owl:annotatedProperty             skos:closeMatch ;
         owl:annotatedTarget               <http://vocabulary.odm2.org/medium/rock/> ;
         sssom:subject_label               "Rock" ;
@@ -33,7 +34,7 @@
         sssom:comment                     "skos:closeMatch was selected over skos:exactMatch due to definitional differences. The definition in this vocabulary is more comprehensive and formal than the mapped term's, and using skos:exactMatch would require adopting the definition of the related term per TDWG standard practice."
     ] , [
         a                                 owl:Axiom ;
-        owl:annotatedSource               <https://kos.geospecimens.org/def/geological-specimen-material-category/gemstone> ;
+        owl:annotatedSource               gsmts:gemstone ;
         owl:annotatedProperty             skos:exactMatch ;
         owl:annotatedTarget               <https://vocabulary.gswa.kurrawong.ai/v/vocab/defn:geological-sample-type/glgcl-smpl-typ:gemstone> ;
         sssom:subject_label               "Gemstone" ;
@@ -44,7 +45,7 @@
         sssom:comment                     "Term borrowed from object source"
     ] , [
         a                                 owl:Axiom ;
-        owl:annotatedSource               <https://kos.geospecimens.org/def/geological-specimen-material-category/rock> ;
+        owl:annotatedSource               gsmts:rock ;
         owl:annotatedProperty             skos:closeMatch ;
         owl:annotatedTarget               <https://pid.geoscience.gov.au/def/voc/ga/materialtype/rock> ;
         sssom:subject_label               "Rock" ;
@@ -55,7 +56,7 @@
         sssom:comment                     "skos:closeMatch was selected over skos:exactMatch due to definitional differences. The definition in this vocabulary is more comprehensive and formal than the mapped term's, and using skos:exactMatch would require adopting the definition of the related term per TDWG standard practice."
     ] , [
         a                                 owl:Axiom ;
-        owl:annotatedSource               <https://kos.geospecimens.org/def/geological-specimen-material-category/meteorite> ;
+        owl:annotatedSource               gsmts:meteorite ;
         owl:annotatedProperty             skos:closeMatch ;
         owl:annotatedTarget               <https://pid.geoscience.gov.au/def/voc/ga/materialtype/meteorite> ;
         sssom:subject_label               "Meteorite" ;
@@ -66,7 +67,7 @@
         sssom:comment                     "skos:closeMatch was selected over skos:exactMatch due to definitional differences. The definition in this vocabulary is more comprehensive and formal than the mapped term's, and using skos:exactMatch would require adopting the definition of the related term per TDWG standard practice."
     ] , [
         a                                 owl:Axiom ;
-        owl:annotatedSource               <https://kos.geospecimens.org/def/geological-specimen-material-category/mineral> ;
+        owl:annotatedSource               gsmts:mineral ;
         owl:annotatedProperty             skos:closeMatch ;
         owl:annotatedTarget               <https://pid.geoscience.gov.au/def/voc/ga/materialtype/mineral> ;
         sssom:subject_label               "Mineral" ;
@@ -77,7 +78,7 @@
         sssom:comment                     "skos:closeMatch was selected over skos:exactMatch due to definitional differences. The definition in this vocabulary is more comprehensive and formal than the mapped term's, and using skos:exactMatch would require adopting the definition of the related term per TDWG standard practice."
     ] , [
         a                                 owl:Axiom ;
-        owl:annotatedSource               <https://kos.geospecimens.org/def/geological-specimen-material-category/fossil> ;
+        owl:annotatedSource               gsmts:fossil ;
         owl:annotatedProperty             skos:closeMatch ;
         owl:annotatedTarget               <https://pid.geoscience.gov.au/def/voc/ga/GeologySampleType/fossil> ;
         sssom:subject_label               "Fossil" ;
@@ -88,7 +89,7 @@
         sssom:comment                     "skos:closeMatch was selected over skos:exactMatch due to definitional differences. The definition in this vocabulary is more comprehensive and formal than the mapped term's, and using skos:exactMatch would require adopting the definition of the related term per TDWG standard practice."
     ] , [
         a                                 owl:Axiom ;
-        owl:annotatedSource               <https://kos.geospecimens.org/def/geological-specimen-material-category/synthetic-mineral> ;
+        owl:annotatedSource               gsmts:synthetic-mineral ;
         owl:annotatedProperty             skos:broadMatch ;
         owl:annotatedTarget               <https://w3id.org/gso/1.0/rockmaterial/Anthropogenic_Material> ;
         sssom:subject_label               "Synthetic Mineral" ;

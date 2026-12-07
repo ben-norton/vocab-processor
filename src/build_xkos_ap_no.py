@@ -165,6 +165,10 @@ g.add((scheme, DCTERMS.created, created))
 g.add((scheme, DCTERMS.modified, today))
 g.add((scheme, REG.status, STATUS))
 g.add((scheme, DCTERMS.source, MCREF[META["source_reference"]]))
+if META.get("kos_type"):  # KOS type as bartoc:kos-type (NKOS KOS Types IRI); required by validate-ttl.py
+    BARTOC = Namespace("http://bartoc.org/")
+    g.bind("bartoc", BARTOC)
+    g.add((scheme, BARTOC["kos-type"], URIRef(META["kos_type"])))
 g.add((scheme, XKOS.numberOfLevels, Literal(str(len(RANKS)), datatype=XSD.positiveInteger)))
 
 # ---------------------------------------------------------------- rank scheme

@@ -51,6 +51,14 @@
     rdfs:comment "Also identified by GBIF GRSciColl IRI: https://scientific-collections.gbif.org/institution/75f50140-830d-4630-a290-3d6e951a7c29"@en ;
 .
 
+<https://kos.geospecimens.org/org/geospecimens>
+    a schema:Organization ;
+    schema:name "geospecimens.org" ;
+    schema:url "https://kos.geospecimens.org/"^^xsd:anyURI ;
+    schema:homepage "https://kos.geospecimens.org/"^^xsd:anyURI ;
+    rdfs:comment "Publisher of the KOS Geospecimens Platform vocabularies; matches the foaf:Agent used by build_xkos_ap_no.py for the meteorite classification."@en ;
+.
+
 # ============================================================================
 # Vocabulary Agent Mappings
 # ============================================================================
@@ -59,13 +67,13 @@
     a skos:ConceptScheme ;
     prov:qualifiedAssociation [
         a prov:Association ;
-        prov:agent <https://kos.geospecimens.org/org/ben-norton> ;
-        prov:hadRole isoroles:publisher , isoroles:author ;
+        prov:agent <https://kos.geospecimens.org/org/geospecimens> ;
+        prov:hadRole isoroles:publisher ;
     ] ;
     prov:qualifiedAssociation [
         a prov:Association ;
         prov:agent <https://kos.geospecimens.org/org/minext> ;
-        prov:hadRole isoroles:editor , isoroles:custodian ;
+        prov:hadRole isoroles:author , isoroles:editor , isoroles:custodian ;
     ] ;
 .
 
@@ -73,13 +81,13 @@
     a skos:ConceptScheme ;
     prov:qualifiedAssociation [
         a prov:Association ;
-        prov:agent <https://kos.geospecimens.org/org/ben-norton> ;
-        prov:hadRole isoroles:publisher , isoroles:author ;
+        prov:agent <https://kos.geospecimens.org/org/geospecimens> ;
+        prov:hadRole isoroles:publisher ;
     ] ;
     prov:qualifiedAssociation [
         a prov:Association ;
         prov:agent <https://kos.geospecimens.org/org/minext> ;
-        prov:hadRole isoroles:editor , isoroles:custodian ;
+        prov:hadRole isoroles:author , isoroles:editor , isoroles:custodian ;
     ] ;
 .
 
@@ -87,13 +95,13 @@
     a skos:ConceptScheme ;
     prov:qualifiedAssociation [
         a prov:Association ;
-        prov:agent <https://kos.geospecimens.org/org/ben-norton> ;
-        prov:hadRole isoroles:publisher , isoroles:author ;
+        prov:agent <https://kos.geospecimens.org/org/geospecimens> ;
+        prov:hadRole isoroles:publisher ;
     ] ;
     prov:qualifiedAssociation [
         a prov:Association ;
         prov:agent <https://kos.geospecimens.org/org/minext> ;
-        prov:hadRole isoroles:editor , isoroles:custodian ;
+        prov:hadRole isoroles:author , isoroles:editor , isoroles:custodian ;
     ] ;
 .
 
@@ -101,13 +109,13 @@
     a skos:ConceptScheme ;
     prov:qualifiedAssociation [
         a prov:Association ;
-        prov:agent <https://kos.geospecimens.org/org/ben-norton> ;
-        prov:hadRole isoroles:publisher , isoroles:author ;
+        prov:agent <https://kos.geospecimens.org/org/geospecimens> ;
+        prov:hadRole isoroles:publisher ;
     ] ;
     prov:qualifiedAssociation [
         a prov:Association ;
         prov:agent <https://kos.geospecimens.org/org/minext> ;
-        prov:hadRole isoroles:editor , isoroles:custodian ;
+        prov:hadRole isoroles:author , isoroles:editor , isoroles:custodian ;
     ] ;
 .
 
@@ -115,13 +123,13 @@
     a skos:ConceptScheme ;
     prov:qualifiedAssociation [
         a prov:Association ;
-        prov:agent <https://kos.geospecimens.org/org/ben-norton> ;
-        prov:hadRole isoroles:publisher , isoroles:author ;
+        prov:agent <https://kos.geospecimens.org/org/geospecimens> ;
+        prov:hadRole isoroles:publisher ;
     ] ;
     prov:qualifiedAssociation [
         a prov:Association ;
         prov:agent <https://kos.geospecimens.org/org/minext> ;
-        prov:hadRole isoroles:editor , isoroles:custodian ;
+        prov:hadRole isoroles:author , isoroles:editor , isoroles:custodian ;
     ] ;
 .
 
@@ -129,8 +137,13 @@
     a skos:ConceptScheme ;
     prov:qualifiedAssociation [
         a prov:Association ;
+        prov:agent <https://kos.geospecimens.org/org/geospecimens> ;
+        prov:hadRole isoroles:publisher ;
+    ] ;
+    prov:qualifiedAssociation [
+        a prov:Association ;
         prov:agent <https://kos.geospecimens.org/org/ben-norton> ;
-        prov:hadRole isoroles:publisher , isoroles:author , isoroles:custodian ;
+        prov:hadRole isoroles:author , isoroles:custodian ;
     ] ;
 .
 
@@ -138,13 +151,13 @@
     a skos:ConceptScheme ;
     prov:qualifiedAssociation [
         a prov:Association ;
-        prov:agent <https://kos.geospecimens.org/org/ben-norton> ;
-        prov:hadRole isoroles:publisher , isoroles:author ;
+        prov:agent <https://kos.geospecimens.org/org/geospecimens> ;
+        prov:hadRole isoroles:publisher ;
     ] ;
     prov:qualifiedAssociation [
         a prov:Association ;
         prov:agent <https://kos.geospecimens.org/org/minext> ;
-        prov:hadRole isoroles:editor , isoroles:custodian ;
+        prov:hadRole isoroles:author , isoroles:editor , isoroles:custodian ;
     ] ;
 .
 
@@ -152,13 +165,13 @@
     a skos:ConceptScheme ;
     prov:qualifiedAssociation [
         a prov:Association ;
-        prov:agent <https://kos.geospecimens.org/org/ben-norton> ;
-        prov:hadRole isoroles:publisher , isoroles:author ;
+        prov:agent <https://kos.geospecimens.org/org/geospecimens> ;
+        prov:hadRole isoroles:publisher ;
     ] ;
     prov:qualifiedAssociation [
         a prov:Association ;
         prov:agent <https://kos.geospecimens.org/org/minext> ;
-        prov:hadRole isoroles:editor , isoroles:custodian ;
+        prov:hadRole isoroles:author , isoroles:editor , isoroles:custodian ;
     ] ;
 .
 
@@ -166,7 +179,12 @@
     a skos:ConceptScheme ;
     prov:qualifiedAssociation [
         a prov:Association ;
+        prov:agent <https://kos.geospecimens.org/org/geospecimens> ;
+        prov:hadRole isoroles:publisher ;
+    ] ;
+    prov:qualifiedAssociation [
+        a prov:Association ;
         prov:agent <https://kos.geospecimens.org/org/ben-norton> ;
-        prov:hadRole isoroles:publisher , isoroles:author , isoroles:custodian , isoroles:pointOfContact ;
+        prov:hadRole isoroles:author , isoroles:custodian , isoroles:pointOfContact ;
     ] ;
 .

@@ -1,10 +1,11 @@
 # Type Status — SKOS ConceptScheme
 # Generated from TypeStatusTerms.xlsx
 # Source sheets used: Concept Scheme, Concepts, Namespaces, Mappings
-# Agents: 1 mapped to this scheme in Agents.xlsx, 4 described below
-# Generated: 2026-10-29
+# Agents: 2 mapped to this scheme in Agents.xlsx, 5 described below
+# Generated: 2026-12-07
 
 # Standard prefixes
+@prefix bartoc:      <http://bartoc.org/> .
 @prefix dcat:        <http://www.w3.org/ns/dcat#> .
 @prefix dcterms:     <http://purl.org/dc/terms/> .
 @prefix isoroles:    <http://def.isotc211.org/iso19115-1/2014/CitationAndResponsiblePartyInformation/code/CI_RoleCode/> .
@@ -31,15 +32,16 @@
     a                        skos:ConceptScheme ;
     dcterms:title            "Type Status"@en ;
     dcterms:description      """A controlled vocabulary of nomenclatural type status values for specimens and other name-bearing elements held in natural history collections. Each term is assessed against the International Code of Zoological Nomenclature (ICZN, 4th edition, 1999) and the International Code of Nomenclature for algae, fungi, and plants (ICN, Madrid Code, 2025). Code-defined terms are valid. Legacy, curatorial and non-standard terms found in collection and aggregator data, including the GBIF type status vocabulary, are included and flagged so that values can be normalized to a valid term."""@en ;
-    dcterms:publisher        <https://kos.geospecimens.org/org/ben-norton> ;
+    dcterms:publisher        <https://kos.geospecimens.org/org/geospecimens> ;
     dcterms:creator          <https://kos.geospecimens.org/org/ben-norton> ;
     dcterms:provenance       "Compiled from the GBIF Nomenclatural Type Status vocabulary and API enumeration, the ICZN and ICN codes, the Catalog of Fishes glossary, Petersen's Guide to Botanical Nomenclature, and type status values observed in GBIF-mediated Darwin Core data (2020). Generated from type-status-vocabulary v1.1."@en ;
     dcterms:created          "2026-10-28"^^xsd:date ;
-    dcterms:modified         "2026-10-28"^^xsd:date ;
-    dcat:version             "2026-10-28" ;
+    dcterms:modified         "2026-12-07"^^xsd:date ;
+    dcat:version             "2026-12-07" ;
     skos:scopeNote           "Covers type status terms for species-group and infraspecific names under the ICZN and ICN, the types of genus-group and family-group names (Type species, Type genus), ICN ex-type culture terms, and legacy or non-standard terms encountered in collection data. Prokaryote (ICNP) type strains and virus (ICTV) nomenclature are out of scope."@en ;
-    vann:usageNote           "Use concepts with registry status experimental as type status values (e.g. dwc:typeStatus). Superseded concepts carry dcterms:isReplacedBy pointing to the valid term to use instead. Deprecated and invalid concepts have no valid equivalent and should not be recorded as a type status. Each concept's editorial note states its nomenclatural validity."@en ;
+    vann:usageNote           "Use concepts with registry status accepted as type status values (e.g. dwc:typeStatus). Superseded concepts carry dcterms:isReplacedBy pointing to the valid term to use instead. Deprecated and invalid concepts have no valid equivalent and should not be recorded as a type status. Each concept's editorial note states its nomenclatural validity."@en ;
     skos:historyNote         "Derived from type-status-vocabs.xlsx, a 2020-2021 compilation of GBIF, ICZN and botanical sources, and revised against the current codes in October 2026."@en ;
+    skos:changeNote          "Registry status of the concept scheme and of 24 concepts changed to accepted on 2026-12-07. Concepts with status deprecated, superseded or invalid are unchanged. On 2026-12-07 the empty isMaterialAggregate column was removed and the publisher changed to geospecimens.org. On 2026-12-07 the KOS type was republished as bartoc:kos-type (previously dcterms:type), the Meta and Namespaces sheets were brought up to date, and minor text corrections were made. Superseded, deprecated and invalid concepts removed from the top concepts (44 concepts), following the convention adopted for Luster. Plesiotype changed from superseded to deprecated because its replacement, Hypotype, is itself deprecated. Usage notes of Type genus and Type species made specific."@en ;
     dcat:keyword             "Type Status"@en ,
                              "Nomenclatural Type"@en ,
                              "Type Specimen"@en ,
@@ -57,7 +59,8 @@
                              "Distinct dwc:typeStatus values in GBIF-mediated Darwin Core occurrence data, snapshot of 2020-04-09, with record counts. Unpublished compilation; sheet 'DWC Distinct 20200409' of type-status-vocabs.xlsx."@en ;
     schema:license           <https://creativecommons.org/licenses/by/4.0/> ;
     reg:derivationMode       <https://linked.data.gov.au/def/vocdermods/subsetting-and-extension> ;
-    reg:status               <https://linked.data.gov.au/def/reg-statuses/experimental> ;
+    reg:status               <https://linked.data.gov.au/def/reg-statuses/accepted> ;
+    bartoc:kos-type          <http://w3id.org/nkos/nkostype#terminology> ;
     skos:hasTopConcept       <https://kos.geospecimens.org/def/type-status/hapantotype> ,
                              <https://kos.geospecimens.org/def/type-status/holotype> ,
                              <https://kos.geospecimens.org/def/type-status/lectotype> ,
@@ -75,55 +78,16 @@
                              <https://kos.geospecimens.org/def/type-status/type> ,
                              <https://kos.geospecimens.org/def/type-status/type-genus> ,
                              <https://kos.geospecimens.org/def/type-status/type-species> ,
-                             <https://kos.geospecimens.org/def/type-status/ex-type> ,
-                             <https://kos.geospecimens.org/def/type-status/allotype> ,
-                             <https://kos.geospecimens.org/def/type-status/topotype> ,
-                             <https://kos.geospecimens.org/def/type-status/cotype> ,
-                             <https://kos.geospecimens.org/def/type-status/genotype> ,
-                             <https://kos.geospecimens.org/def/type-status/allolectotype> ,
-                             <https://kos.geospecimens.org/def/type-status/alloneotype> ,
-                             <https://kos.geospecimens.org/def/type-status/arithmotype> ,
-                             <https://kos.geospecimens.org/def/type-status/auxiliary-type> ,
-                             <https://kos.geospecimens.org/def/type-status/clastotype> ,
-                             <https://kos.geospecimens.org/def/type-status/descriptotype> ,
-                             <https://kos.geospecimens.org/def/type-status/homeotype> ,
-                             <https://kos.geospecimens.org/def/type-status/hypotype> ,
-                             <https://kos.geospecimens.org/def/type-status/iconotype> ,
-                             <https://kos.geospecimens.org/def/type-status/interpretotype> ,
-                             <https://kos.geospecimens.org/def/type-status/isoparatype> ,
-                             <https://kos.geospecimens.org/def/type-status/kleptotype> ,
-                             <https://kos.geospecimens.org/def/type-status/lectoparatype> ,
-                             <https://kos.geospecimens.org/def/type-status/locotype> ,
-                             <https://kos.geospecimens.org/def/type-status/merotype> ,
-                             <https://kos.geospecimens.org/def/type-status/neoparatype> ,
-                             <https://kos.geospecimens.org/def/type-status/notatype> ,
-                             <https://kos.geospecimens.org/def/type-status/paraneotype> ,
-                             <https://kos.geospecimens.org/def/type-status/phototype> ,
-                             <https://kos.geospecimens.org/def/type-status/plastotype> ,
-                             <https://kos.geospecimens.org/def/type-status/plesiotype> ,
-                             <https://kos.geospecimens.org/def/type-status/pseudotype> ,
-                             <https://kos.geospecimens.org/def/type-status/representative-specimen> ,
-                             <https://kos.geospecimens.org/def/type-status/schizotype> ,
-                             <https://kos.geospecimens.org/def/type-status/secondary-type> ,
-                             <https://kos.geospecimens.org/def/type-status/standard-specimen> ,
-                             <https://kos.geospecimens.org/def/type-status/supplementary-type> ,
-                             <https://kos.geospecimens.org/def/type-status/sustaining-specimen> ,
-                             <https://kos.geospecimens.org/def/type-status/synonymotype> ,
-                             <https://kos.geospecimens.org/def/type-status/typotype> ,
-                             <https://kos.geospecimens.org/def/type-status/agrotype> ,
-                             <https://kos.geospecimens.org/def/type-status/biotype> ,
-                             <https://kos.geospecimens.org/def/type-status/chemotype> ,
-                             <https://kos.geospecimens.org/def/type-status/cytotype> ,
-                             <https://kos.geospecimens.org/def/type-status/ecotype> ,
-                             <https://kos.geospecimens.org/def/type-status/monotype> ,
-                             <https://kos.geospecimens.org/def/type-status/morphotype> ,
-                             <https://kos.geospecimens.org/def/type-status/pathotype> ,
-                             <https://kos.geospecimens.org/def/type-status/physiotype> ,
-                             <https://kos.geospecimens.org/def/type-status/sortotype> ;
+                             <https://kos.geospecimens.org/def/type-status/ex-type> ;
+    prov:qualifiedAttribution [
+        a                prov:Attribution ;
+        prov:agent       <https://kos.geospecimens.org/org/geospecimens> ;
+        dcat:hadRole     isoroles:publisher ;
+    ] ;
     prov:qualifiedAttribution [
         a                prov:Attribution ;
         prov:agent       <https://kos.geospecimens.org/org/ben-norton> ;
-        dcat:hadRole     isoroles:publisher , isoroles:author , isoroles:custodian , isoroles:pointOfContact ;
+        dcat:hadRole     isoroles:author , isoroles:custodian , isoroles:pointOfContact ;
     ] ;
 .
 
@@ -134,469 +98,502 @@
 <https://kos.geospecimens.org/def/type-status/hapantotype>
     a                        skos:Concept ;
     skos:prefLabel           "Hapantotype"@en ;
-    skos:scopeNote           "Treated as a holotype; it cannot be restricted by lectotype selection, but components belonging to another species may be excluded (Art. 73.3.2). Protists only."@en ;
     skos:definition          """One or more preparations of directly related individuals representing distinct life-cycle stages that together form the holotype of a nominal species-group taxon of extant protists."""@en ;
+    skos:scopeNote           "Treated as a holotype; it cannot be restricted by lectotype selection, but components belonging to another species may be excluded (Art. 73.3.2). Protists only."@en ;
     dcterms:provenance       "Defined in ICZN Art. 72.5.4, 73.3. Sources: ICZN 1999; GBIF 2015; GBIF 2024."@en ;
     skos:editorialNote       "Nomenclatural validity: Valid (Valid - name-bearing type). Assessed against ICZN 4th ed. (1999) and ICN Madrid Code (2025)."@en ;
     vann:usageNote           "Valid type status value."@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/type-status> ;
-    reg:status               <https://linked.data.gov.au/def/reg-statuses/experimental> ;
+    reg:status               <https://linked.data.gov.au/def/reg-statuses/accepted> ;
     skos:topConceptOf        <https://kos.geospecimens.org/def/type-status> ;
     skos:notation            "hapantotype" ;
+    rdfs:isDefinedBy         <https://code.iczn.org> ;
     skos:exactMatch          <http://rs.gbif.org/vocabulary/gbif/type_status/hapantotype> ;
 .
 
 <https://kos.geospecimens.org/def/type-status/holotype>
     a                        skos:Concept ;
     skos:prefLabel           "Holotype"@en ;
-    skos:scopeNote           "Under ICN an illustration can serve as type only in limited cases (see Art. 40). A hapantotype is the protistan form of holotype under ICZN."@en ;
     skos:altLabel            "Holotypus"@en ,
                              "Holotipo"@en ,
                              "Holotyp"@en ;
     skos:definition          """The single specimen (or, under ICN, illustration) designated by the author, or the sole element used by the author, as the name-bearing type of a species-group (ICZN) or species/infraspecific (ICN) name when the name was established."""@en ;
+    skos:scopeNote           "Under ICN an illustration can serve as type only in limited cases (see Art. 40). A hapantotype is the protistan form of holotype under ICZN."@en ;
     dcterms:provenance       "Defined in ICZN Art. 73.1; ICN Art. 9.1. Sources: ICZN 1999; Turland et al. 2025; GBIF 2015; GBIF 2024; Petersen n.d.; van der Laan & Fricke n.d.; IAPT n.d.; GBIF-mediated data 2020 (unpublished)."@en ;
     skos:editorialNote       "Nomenclatural validity: Valid (Valid - name-bearing type). Assessed against ICZN 4th ed. (1999) and ICN Madrid Code (2025)."@en ;
     vann:usageNote           "Valid type status value."@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/type-status> ;
-    reg:status               <https://linked.data.gov.au/def/reg-statuses/experimental> ;
+    reg:status               <https://linked.data.gov.au/def/reg-statuses/accepted> ;
     skos:topConceptOf        <https://kos.geospecimens.org/def/type-status> ;
     skos:notation            "holotype" ;
+    rdfs:isDefinedBy         <https://code.iczn.org> ,
+                             <https://www.iaptglobal.org/madrid-code-online> ;
     skos:exactMatch          <http://rs.gbif.org/vocabulary/gbif/type_status/holotype> ;
 .
 
 <https://kos.geospecimens.org/def/type-status/lectotype>
     a                        skos:Concept ;
     skos:prefLabel           "Lectotype"@en ;
-    skos:scopeNote           "ICN sets an order of precedence for lectotype choice (Art. 9.12) and, from 1 Jan 2001, requires the term lectotypus or an equivalent in the designation (Art. 9.23)."@en ;
     skos:altLabel            "Lectotypus"@en ,
                              "Lectotype(s)"@en ;
     skos:definition          """A specimen designated after the name was established to serve as the single name-bearing type: under ICZN chosen from the syntypes; under ICN chosen from the original material when there is no holotype, the holotype is missing, or the type belongs to more than one taxon."""@en ;
+    skos:scopeNote           "ICN sets an order of precedence for lectotype choice (Art. 9.12) and, from 1 Jan 2001, requires the term lectotypus or an equivalent in the designation (Art. 9.23)."@en ;
     dcterms:provenance       "Defined in ICZN Art. 74; ICN Art. 9.3, 9.11-9.12. Sources: ICZN 1999; Turland et al. 2025; GBIF 2015; GBIF 2024; Petersen n.d.; van der Laan & Fricke n.d.; IAPT n.d.; GBIF-mediated data 2020 (unpublished)."@en ;
     skos:editorialNote       "Nomenclatural validity: Valid (Valid - name-bearing type). Assessed against ICZN 4th ed. (1999) and ICN Madrid Code (2025)."@en ;
     vann:usageNote           "Valid type status value."@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/type-status> ;
-    reg:status               <https://linked.data.gov.au/def/reg-statuses/experimental> ;
+    reg:status               <https://linked.data.gov.au/def/reg-statuses/accepted> ;
     skos:topConceptOf        <https://kos.geospecimens.org/def/type-status> ;
     skos:notation            "lectotype" ;
+    rdfs:isDefinedBy         <https://code.iczn.org> ,
+                             <https://www.iaptglobal.org/madrid-code-online> ;
     skos:exactMatch          <http://rs.gbif.org/vocabulary/gbif/type_status/lectotype> ;
 .
 
 <https://kos.geospecimens.org/def/type-status/neotype>
     a                        skos:Concept ;
     skos:prefLabel           "Neotype"@en ;
-    skos:scopeNote           "ICZN: a single specimen; surviving paratypes or paralectotypes do not by themselves prevent neotype designation. The ICZN Commission may also set aside an existing type and designate a neotype under its plenary power."@en ;
     skos:altLabel            "Neotypus"@en ;
     skos:definition          """A specimen designated as the name-bearing type when no name-bearing type (holotype, lectotype, syntypes or prior neotype) is believed to be extant (ICZN), or when no original material exists or while it is missing (ICN)."""@en ;
+    skos:scopeNote           "ICZN: a single specimen; surviving paratypes or paralectotypes do not by themselves prevent neotype designation. The ICZN Commission may also set aside an existing type and designate a neotype under its plenary power."@en ;
     dcterms:provenance       "Defined in ICZN Art. 75; ICN Art. 9.8, 9.13, 9.16. Sources: ICZN 1999; Turland et al. 2025; GBIF 2015; GBIF 2024; Petersen n.d.; van der Laan & Fricke n.d.; IAPT n.d.; GBIF-mediated data 2020 (unpublished)."@en ;
     skos:editorialNote       "Nomenclatural validity: Valid (Valid - name-bearing type). Assessed against ICZN 4th ed. (1999) and ICN Madrid Code (2025)."@en ;
     vann:usageNote           "Valid type status value."@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/type-status> ;
-    reg:status               <https://linked.data.gov.au/def/reg-statuses/experimental> ;
+    reg:status               <https://linked.data.gov.au/def/reg-statuses/accepted> ;
     skos:topConceptOf        <https://kos.geospecimens.org/def/type-status> ;
     skos:notation            "neotype" ;
+    rdfs:isDefinedBy         <https://code.iczn.org> ,
+                             <https://www.iaptglobal.org/madrid-code-online> ;
     skos:exactMatch          <http://rs.gbif.org/vocabulary/gbif/type_status/neotype> ;
 .
 
 <https://kos.geospecimens.org/def/type-status/syntype>
     a                        skos:Concept ;
     skos:prefLabel           "Syntype"@en ;
-    skos:scopeNote           "ICZN: for names established after 1999, syntypes must be expressly designated (Art. 72.3). All syntypes have equal nomenclatural status."@en ;
     skos:altLabel            "Syntypus"@en ,
                              "Sintypus"@en ,
                              "Sintipo"@en ,
                              "Syntype(s)"@en ;
     skos:definition          """Each specimen of a type series when no holotype or lectotype has been fixed; together the syntypes constitute the name-bearing type (ICZN). Under ICN, any specimen cited in the protologue when there is no holotype, or any of two or more specimens simultaneously designated as types."""@en ;
+    skos:scopeNote           "ICZN: for names established after 1999, syntypes must be expressly designated (Art. 72.3). All syntypes have equal nomenclatural status."@en ;
     dcterms:provenance       "Defined in ICZN Art. 73.2; ICN Art. 9.6. Sources: ICZN 1999; Turland et al. 2025; GBIF 2015; GBIF 2024; van der Laan & Fricke n.d.; IAPT n.d.; GBIF-mediated data 2020 (unpublished)."@en ;
     skos:editorialNote       "Nomenclatural validity: Valid (Valid - name-bearing type). Assessed against ICZN 4th ed. (1999) and ICN Madrid Code (2025)."@en ;
     vann:usageNote           "Valid type status value."@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/type-status> ;
-    reg:status               <https://linked.data.gov.au/def/reg-statuses/experimental> ;
+    reg:status               <https://linked.data.gov.au/def/reg-statuses/accepted> ;
     skos:topConceptOf        <https://kos.geospecimens.org/def/type-status> ;
     skos:notation            "syntype" ;
+    rdfs:isDefinedBy         <https://code.iczn.org> ,
+                             <https://www.iaptglobal.org/madrid-code-online> ;
     skos:exactMatch          <http://rs.gbif.org/vocabulary/gbif/type_status/syntype> ;
 .
 
 <https://kos.geospecimens.org/def/type-status/epitype>
     a                        skos:Concept ;
     skos:prefLabel           "Epitype"@en ;
-    skos:scopeNote           "Supplements, rather than replaces, the type it supports, which must be explicitly cited. Not used in zoology."@en ;
     skos:altLabel            "Epitypus"@en ;
     skos:definition          """A specimen or illustration selected to serve as an interpretative type when the holotype, lectotype, neotype or all original material is demonstrably ambiguous and cannot be critically identified for precise application of the name."""@en ;
-    dcterms:provenance       "Defined in ICN Art. 9.9, 9.20-9.21. Sources: Turland et al. 2025; GBIF 2015; GBIF 2024; Petersen n.d.; IAPT n.d.."@en ;
+    skos:scopeNote           "Supplements, rather than replaces, the type it supports, which must be explicitly cited. Not used in zoology."@en ;
+    dcterms:provenance       "Defined in ICN Art. 9.9, 9.20-9.21. Sources: Turland et al. 2025; GBIF 2015; GBIF 2024; Petersen n.d.; IAPT n.d."@en ;
     skos:editorialNote       "Nomenclatural validity: Valid (Valid - interpretative type). Assessed against ICZN 4th ed. (1999) and ICN Madrid Code (2025)."@en ;
     vann:usageNote           "Valid type status value."@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/type-status> ;
-    reg:status               <https://linked.data.gov.au/def/reg-statuses/experimental> ;
+    reg:status               <https://linked.data.gov.au/def/reg-statuses/accepted> ;
     skos:topConceptOf        <https://kos.geospecimens.org/def/type-status> ;
     skos:notation            "epitype" ;
+    rdfs:isDefinedBy         <https://www.iaptglobal.org/madrid-code-online> ;
     skos:exactMatch          <http://rs.gbif.org/vocabulary/gbif/type_status/epitype> ;
 .
 
 <https://kos.geospecimens.org/def/type-status/isoepitype>
     a                        skos:Concept ;
     skos:prefLabel           "Isoepitype"@en ;
-    skos:scopeNote           "Code-defined but absent from the GBIF type status vocabulary. Not used in zoology."@en ;
     skos:altLabel            "Isoepitypus"@en ;
     skos:definition          """A duplicate of an epitype."""@en ;
-    dcterms:provenance       "Defined in ICN Art. 9.4 footnote. Sources: Turland et al. 2025; IAPT n.d.."@en ;
+    skos:scopeNote           "Code-defined but absent from the GBIF type status vocabulary. Not used in zoology."@en ;
+    dcterms:provenance       "Defined in ICN Art. 9.4 footnote. Sources: Turland et al. 2025; IAPT n.d."@en ;
     skos:editorialNote       "Nomenclatural validity: Valid (Valid - type material, not name-bearing). Assessed against ICZN 4th ed. (1999) and ICN Madrid Code (2025)."@en ;
     vann:usageNote           "Valid type status value."@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/type-status> ;
-    reg:status               <https://linked.data.gov.au/def/reg-statuses/experimental> ;
+    reg:status               <https://linked.data.gov.au/def/reg-statuses/accepted> ;
     skos:topConceptOf        <https://kos.geospecimens.org/def/type-status> ;
     skos:notation            "isoepitype" ;
+    rdfs:isDefinedBy         <https://www.iaptglobal.org/madrid-code-online> ;
 .
 
 <https://kos.geospecimens.org/def/type-status/isolectotype>
     a                        skos:Concept ;
     skos:prefLabel           "Isolectotype"@en ;
-    skos:scopeNote           "Not used in zoology."@en ;
     skos:altLabel            "Isolectotypus"@en ,
                              "Isolectotyp"@en ;
     skos:definition          """A duplicate of a lectotype."""@en ;
-    dcterms:provenance       "Defined in ICN Art. 9.4 footnote. Sources: Turland et al. 2025; GBIF 2015; GBIF 2024; IAPT n.d.."@en ;
+    skos:scopeNote           "Not used in zoology."@en ;
+    dcterms:provenance       "Defined in ICN Art. 9.4 footnote. Sources: Turland et al. 2025; GBIF 2015; GBIF 2024; IAPT n.d."@en ;
     skos:editorialNote       "Nomenclatural validity: Valid (Valid - type material, not name-bearing). Assessed against ICZN 4th ed. (1999) and ICN Madrid Code (2025)."@en ;
     vann:usageNote           "Valid type status value."@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/type-status> ;
-    reg:status               <https://linked.data.gov.au/def/reg-statuses/experimental> ;
+    reg:status               <https://linked.data.gov.au/def/reg-statuses/accepted> ;
     skos:topConceptOf        <https://kos.geospecimens.org/def/type-status> ;
     skos:notation            "isolectotype" ;
+    rdfs:isDefinedBy         <https://www.iaptglobal.org/madrid-code-online> ;
     skos:exactMatch          <http://rs.gbif.org/vocabulary/gbif/type_status/isolectotype> ;
 .
 
 <https://kos.geospecimens.org/def/type-status/isoneotype>
     a                        skos:Concept ;
     skos:prefLabel           "Isoneotype"@en ;
-    skos:scopeNote           "Not used in zoology."@en ;
     skos:altLabel            "Isoneotypus"@en ,
                              "Isoneotyp"@en ;
     skos:definition          """A duplicate of a neotype."""@en ;
-    dcterms:provenance       "Defined in ICN Art. 9.4 footnote. Sources: Turland et al. 2025; GBIF 2015; GBIF 2024; IAPT n.d.."@en ;
+    skos:scopeNote           "Not used in zoology."@en ;
+    dcterms:provenance       "Defined in ICN Art. 9.4 footnote. Sources: Turland et al. 2025; GBIF 2015; GBIF 2024; IAPT n.d."@en ;
     skos:editorialNote       "Nomenclatural validity: Valid (Valid - type material, not name-bearing). Assessed against ICZN 4th ed. (1999) and ICN Madrid Code (2025)."@en ;
     vann:usageNote           "Valid type status value."@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/type-status> ;
-    reg:status               <https://linked.data.gov.au/def/reg-statuses/experimental> ;
+    reg:status               <https://linked.data.gov.au/def/reg-statuses/accepted> ;
     skos:topConceptOf        <https://kos.geospecimens.org/def/type-status> ;
     skos:notation            "isoneotype" ;
+    rdfs:isDefinedBy         <https://www.iaptglobal.org/madrid-code-online> ;
     skos:exactMatch          <http://rs.gbif.org/vocabulary/gbif/type_status/isoneotype> ;
 .
 
 <https://kos.geospecimens.org/def/type-status/isosyntype>
     a                        skos:Concept ;
     skos:prefLabel           "Isosyntype"@en ;
-    skos:scopeNote           "Not used in zoology."@en ;
     skos:altLabel            "Isosyntypus"@en ;
     skos:definition          """A duplicate of a syntype."""@en ;
-    dcterms:provenance       "Defined in ICN Art. 9.4 footnote. Sources: Turland et al. 2025; GBIF 2015; GBIF 2024; IAPT n.d.."@en ;
+    skos:scopeNote           "Not used in zoology."@en ;
+    dcterms:provenance       "Defined in ICN Art. 9.4 footnote. Sources: Turland et al. 2025; GBIF 2015; GBIF 2024; IAPT n.d."@en ;
     skos:editorialNote       "Nomenclatural validity: Valid (Valid - type material, not name-bearing). Assessed against ICZN 4th ed. (1999) and ICN Madrid Code (2025)."@en ;
     vann:usageNote           "Valid type status value."@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/type-status> ;
-    reg:status               <https://linked.data.gov.au/def/reg-statuses/experimental> ;
+    reg:status               <https://linked.data.gov.au/def/reg-statuses/accepted> ;
     skos:topConceptOf        <https://kos.geospecimens.org/def/type-status> ;
     skos:notation            "isosyntype" ;
+    rdfs:isDefinedBy         <https://www.iaptglobal.org/madrid-code-online> ;
     skos:exactMatch          <http://rs.gbif.org/vocabulary/gbif/type_status/isosyntype> ;
 .
 
 <https://kos.geospecimens.org/def/type-status/isotype>
     a                        skos:Concept ;
     skos:prefLabel           "Isotype"@en ;
-    skos:scopeNote           "Also applies to a duplicate of a conserved type (Art. 9.5 Note 4). First in the order of precedence for lectotype choice (Art. 9.12). Not used in zoology."@en ;
     skos:altLabel            "Isotypus"@en ,
                              "Isotyp"@en ;
     skos:definition          """Any duplicate of the holotype, i.e. a specimen from the same gathering as the holotype; always a specimen, never an illustration."""@en ;
+    skos:scopeNote           "Also applies to a duplicate of a conserved type (Art. 9.5 Note 4). First in the order of precedence for lectotype choice (Art. 9.12). Not used in zoology."@en ;
     dcterms:provenance       "Defined in ICN Art. 9.5. Sources: Turland et al. 2025; GBIF 2015; GBIF 2024; Petersen n.d.; IAPT n.d.; GBIF-mediated data 2020 (unpublished)."@en ;
     skos:editorialNote       "Nomenclatural validity: Valid (Valid - type material, not name-bearing). Assessed against ICZN 4th ed. (1999) and ICN Madrid Code (2025)."@en ;
     vann:usageNote           "Valid type status value."@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/type-status> ;
-    reg:status               <https://linked.data.gov.au/def/reg-statuses/experimental> ;
+    reg:status               <https://linked.data.gov.au/def/reg-statuses/accepted> ;
     skos:topConceptOf        <https://kos.geospecimens.org/def/type-status> ;
     skos:notation            "isotype" ;
+    rdfs:isDefinedBy         <https://www.iaptglobal.org/madrid-code-online> ;
     skos:exactMatch          <http://rs.gbif.org/vocabulary/gbif/type_status/isotype> ;
 .
 
 <https://kos.geospecimens.org/def/type-status/paralectotype>
     a                        skos:Concept ;
     skos:prefLabel           "Paralectotype"@en ;
-    skos:scopeNote           "Not name-bearing. Not defined in ICN; in botany the remaining syntypes keep no separately defined status, and duplicates of the lectotype are isolectotypes."@en ;
     skos:definition          """Each specimen of a former syntype series remaining after a lectotype has been designated."""@en ;
-    dcterms:provenance       "Defined in ICZN Art. 72.1.3, Rec. 74F, Glossary. Sources: ICZN 1999; GBIF 2015; GBIF 2024; van der Laan & Fricke n.d.."@en ;
+    skos:scopeNote           "Not name-bearing. Not defined in ICN; in botany the remaining syntypes keep no separately defined status, and duplicates of the lectotype are isolectotypes."@en ;
+    dcterms:provenance       "Defined in ICZN Art. 72.1.3, Rec. 74F, Glossary. Sources: ICZN 1999; GBIF 2015; GBIF 2024; van der Laan & Fricke n.d."@en ;
     skos:editorialNote       "Nomenclatural validity: Valid (Valid - type material, not name-bearing). Assessed against ICZN 4th ed. (1999) and ICN Madrid Code (2025)."@en ;
     vann:usageNote           "Valid type status value."@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/type-status> ;
-    reg:status               <https://linked.data.gov.au/def/reg-statuses/experimental> ;
+    reg:status               <https://linked.data.gov.au/def/reg-statuses/accepted> ;
     skos:topConceptOf        <https://kos.geospecimens.org/def/type-status> ;
     skos:notation            "paralectotype" ;
+    rdfs:isDefinedBy         <https://code.iczn.org> ;
     skos:exactMatch          <http://rs.gbif.org/vocabulary/gbif/type_status/paralectotype> ;
 .
 
 <https://kos.geospecimens.org/def/type-status/paratype>
     a                        skos:Concept ;
     skos:prefLabel           "Paratype"@en ;
-    skos:scopeNote           "Not name-bearing. The two codes define it differently: under ICN, when no holotype was designated, cited specimens are normally syntypes, not paratypes (Art. 9.7 Note 5)."@en ;
     skos:altLabel            "Paratypus"@en ,
                              "Paratipo"@en ,
                              "Paratype(s)"@en ;
     skos:definition          """ICZN: each specimen of a type series other than the holotype. ICN: a specimen cited in the protologue that is neither the holotype nor an isotype, nor one of the syntypes when two or more specimens were simultaneously designated as types."""@en ;
+    skos:scopeNote           "Not name-bearing. The two codes define it differently: under ICN, when no holotype was designated, cited specimens are normally syntypes, not paratypes (Art. 9.7 Note 5)."@en ;
     dcterms:provenance       "Defined in ICZN Art. 72.4.5, Rec. 73D, Glossary; ICN Art. 9.7. Sources: ICZN 1999; Turland et al. 2025; GBIF 2015; GBIF 2024; Petersen n.d.; van der Laan & Fricke n.d.; IAPT n.d.; GBIF-mediated data 2020 (unpublished)."@en ;
     skos:editorialNote       "Nomenclatural validity: Valid (Valid - type material, not name-bearing). Assessed against ICZN 4th ed. (1999) and ICN Madrid Code (2025)."@en ;
     vann:usageNote           "Valid type status value."@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/type-status> ;
-    reg:status               <https://linked.data.gov.au/def/reg-statuses/experimental> ;
+    reg:status               <https://linked.data.gov.au/def/reg-statuses/accepted> ;
     skos:topConceptOf        <https://kos.geospecimens.org/def/type-status> ;
     skos:notation            "paratype" ;
+    rdfs:isDefinedBy         <https://code.iczn.org> ,
+                             <https://www.iaptglobal.org/madrid-code-online> ;
     skos:exactMatch          <http://rs.gbif.org/vocabulary/gbif/type_status/paratype> ;
 .
 
 <https://kos.geospecimens.org/def/type-status/original-material>
     a                        skos:Concept ;
     skos:prefLabel           "Original material"@en ;
-    skos:scopeNote           "A category of eligibility for lectotypification rather than a designated type. Use when material is original but has no more specific status. Not used in zoology."@en ;
     skos:altLabel            "Originalmaterial"@en ;
     skos:definition          """The elements on which a name may be typified: material the author is shown to have associated with the taxon and had available, illustrations published as part of the protologue, the holotype and its duplicates, and specimens cited as syntypes or paratypes and their duplicates."""@en ;
+    skos:scopeNote           "A category of eligibility for lectotypification rather than a designated type. Use when material is original but has no more specific status. Not used in zoology."@en ;
     dcterms:provenance       "Defined in ICN Art. 9.4. Sources: Turland et al. 2025; GBIF 2015; GBIF 2024."@en ;
     skos:editorialNote       "Nomenclatural validity: Valid (Valid - code-defined category). Assessed against ICZN 4th ed. (1999) and ICN Madrid Code (2025)."@en ;
     vann:usageNote           "Valid type status value."@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/type-status> ;
-    reg:status               <https://linked.data.gov.au/def/reg-statuses/experimental> ;
+    reg:status               <https://linked.data.gov.au/def/reg-statuses/accepted> ;
     skos:topConceptOf        <https://kos.geospecimens.org/def/type-status> ;
     skos:notation            "originalMaterial" ;
+    rdfs:isDefinedBy         <https://www.iaptglobal.org/madrid-code-online> ;
     skos:closeMatch          <http://rs.gbif.org/vocabulary/gbif/type_status/originalmaterial> ;
 .
 
 <https://kos.geospecimens.org/def/type-status/type>
     a                        skos:Concept ;
     skos:prefLabel           "Type"@en ;
-    skos:scopeNote           "Acceptable only when the specific category is unknown; map to a more specific term wherever possible."@en ;
     skos:altLabel            "Typus"@en ,
                              "TYPES"@en ;
     skos:definition          """Generic term for a specimen of any type category, used alone or as part of a compound term (holotype, syntype, etc.)."""@en ;
+    skos:scopeNote           "Acceptable only when the specific category is unknown; map to a more specific term wherever possible."@en ;
     dcterms:provenance       "Defined in ICZN Glossary; ICN Art. 7. Sources: ICZN 1999; GBIF 2015; van der Laan & Fricke n.d.; GBIF-mediated data 2020 (unpublished)."@en ;
     skos:editorialNote       "Nomenclatural validity: Valid (Valid - generic). Assessed against ICZN 4th ed. (1999) and ICN Madrid Code (2025)."@en ;
     vann:usageNote           "Valid but generic; use only when the specific type category cannot be determined."@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/type-status> ;
-    reg:status               <https://linked.data.gov.au/def/reg-statuses/experimental> ;
+    reg:status               <https://linked.data.gov.au/def/reg-statuses/accepted> ;
     skos:topConceptOf        <https://kos.geospecimens.org/def/type-status> ;
     skos:notation            "type" ;
+    rdfs:isDefinedBy         <https://code.iczn.org> ,
+                             <https://www.iaptglobal.org/madrid-code-online> ;
     skos:exactMatch          <http://rs.gbif.org/vocabulary/gbif/type_status/type> ;
 .
 
 <https://kos.geospecimens.org/def/type-status/type-genus>
     a                        skos:Concept ;
     skos:prefLabel           "Type genus"@en ;
-    skos:scopeNote           "A status of a taxon name, not of a specimen; record on the family-group name. The GBIF definition (type information tied to a Family) is consistent."@en ;
     skos:altLabel            "typeGenus"@en ;
     skos:definition          """The nominal genus that is the name-bearing type of a nominal family-group taxon."""@en ;
+    skos:scopeNote           "A status of a taxon name, not of a specimen; record on the family-group name. The GBIF definition (type information tied to a Family) is consistent."@en ;
     dcterms:provenance       "Defined in ICZN Art. 63-65. Sources: ICZN 1999; GBIF 2015."@en ;
     skos:editorialNote       "Nomenclatural validity: Valid (Valid - type of a higher-ranked name). Assessed against ICZN 4th ed. (1999) and ICN Madrid Code (2025)."@en ;
-    vann:usageNote           "Valid; applies to a genus-group or family-group name rather than to a specimen."@en ;
+    vann:usageNote           "Valid; applies to a family-group name rather than to a specimen."@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/type-status> ;
-    reg:status               <https://linked.data.gov.au/def/reg-statuses/experimental> ;
+    reg:status               <https://linked.data.gov.au/def/reg-statuses/accepted> ;
     skos:topConceptOf        <https://kos.geospecimens.org/def/type-status> ;
     skos:notation            "typeGenus" ;
+    rdfs:isDefinedBy         <https://code.iczn.org> ;
     skos:exactMatch          <http://rs.gbif.org/vocabulary/gbif/type_status/typeGenus> ;
 .
 
 <https://kos.geospecimens.org/def/type-status/type-species>
     a                        skos:Concept ;
     skos:prefLabel           "Type species"@en ;
-    skos:scopeNote           "A status of a taxon name, not of a specimen; record on the genus-level name. Replaces the deprecated term Genotype. ICN has no named equivalent: the type of a generic name is the type of a species name (ICN Art. 10.1)."@en ;
     skos:altLabel            "typeSpecies"@en ;
     skos:definition          """The nominal species that is the name-bearing type of a nominal genus or subgenus."""@en ;
-    dcterms:provenance       "Defined in ICZN Art. 42.3, 67-69. Sources: ICZN 1999; GBIF 2015; van der Laan & Fricke n.d.."@en ;
+    skos:scopeNote           "A status of a taxon name, not of a specimen; record on the genus-level name. Replaces the deprecated term Genotype. ICN has no named equivalent: the type of a generic name is the type of a species name (ICN Art. 10.1)."@en ;
+    dcterms:provenance       "Defined in ICZN Art. 42.3, 67-69. Sources: ICZN 1999; GBIF 2015; van der Laan & Fricke n.d."@en ;
     skos:editorialNote       "Nomenclatural validity: Valid (Valid - type of a higher-ranked name). Assessed against ICZN 4th ed. (1999) and ICN Madrid Code (2025)."@en ;
-    vann:usageNote           "Valid; applies to a genus-group or family-group name rather than to a specimen."@en ;
+    vann:usageNote           "Valid; applies to a genus-group name rather than to a specimen."@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/type-status> ;
-    reg:status               <https://linked.data.gov.au/def/reg-statuses/experimental> ;
+    reg:status               <https://linked.data.gov.au/def/reg-statuses/accepted> ;
     skos:topConceptOf        <https://kos.geospecimens.org/def/type-status> ;
     skos:notation            "typeSpecies" ;
+    rdfs:isDefinedBy         <https://code.iczn.org> ;
     skos:exactMatch          <http://rs.gbif.org/vocabulary/gbif/type_status/typeSpecies> ;
 .
 
 <https://kos.geospecimens.org/def/type-status/ex-epitype>
     a                        skos:Concept ;
     skos:prefLabel           "Ex-epitype"@en ;
-    skos:scopeNote           "A living isolate derived from a type culture or type material; it is not itself a nomenclatural type. Applies to algae and fungi; ICZN has no equivalent term. Covered by the 'etc.' in Rec. 8B.2 rather than named explicitly."@en ;
     skos:altLabel            "Exepitype"@en ;
     skos:definition          """A living culture or isolate obtained from epitype material."""@en ;
+    skos:scopeNote           "A living isolate derived from a type culture or type material; it is not itself a nomenclatural type. Applies to algae and fungi; ICZN has no equivalent term. Covered by the 'etc.' in Rec. 8B.2 rather than named explicitly."@en ;
     skos:broader             <https://kos.geospecimens.org/def/type-status/ex-type> ;
     dcterms:provenance       "Defined in ICN Rec. 8B.2. Sources: Turland et al. 2025; GBIF 2015; GBIF 2024."@en ;
     skos:editorialNote       "Nomenclatural validity: Valid (Valid - recommended term for material derived from a type). Assessed against ICZN 4th ed. (1999) and ICN Madrid Code (2025)."@en ;
     vann:usageNote           "Valid term for a living culture derived from type material; the culture is not itself a nomenclatural type."@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/type-status> ;
-    reg:status               <https://linked.data.gov.au/def/reg-statuses/experimental> ;
+    reg:status               <https://linked.data.gov.au/def/reg-statuses/accepted> ;
     skos:notation            "exEpitype" ;
+    rdfs:isDefinedBy         <https://www.iaptglobal.org/madrid-code-online> ;
     skos:exactMatch          <http://rs.gbif.org/vocabulary/gbif/type_status/exepitype> ;
 .
 
 <https://kos.geospecimens.org/def/type-status/ex-holotype>
     a                        skos:Concept ;
     skos:prefLabel           "Ex-holotype"@en ;
-    skos:scopeNote           "A living isolate derived from a type culture or type material; it is not itself a nomenclatural type. Applies to algae and fungi; ICZN has no equivalent term."@en ;
     skos:altLabel            "Exholotype"@en ,
                              "ex holotypo"@en ;
     skos:definition          """A living culture or isolate obtained from holotype material (ex holotypo)."""@en ;
+    skos:scopeNote           "A living isolate derived from a type culture or type material; it is not itself a nomenclatural type. Applies to algae and fungi; ICZN has no equivalent term."@en ;
     skos:broader             <https://kos.geospecimens.org/def/type-status/ex-type> ;
     dcterms:provenance       "Defined in ICN Rec. 8B.2. Sources: Turland et al. 2025; GBIF 2015; GBIF 2024."@en ;
     skos:editorialNote       "Nomenclatural validity: Valid (Valid - recommended term for material derived from a type). Assessed against ICZN 4th ed. (1999) and ICN Madrid Code (2025)."@en ;
     vann:usageNote           "Valid term for a living culture derived from type material; the culture is not itself a nomenclatural type."@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/type-status> ;
-    reg:status               <https://linked.data.gov.au/def/reg-statuses/experimental> ;
+    reg:status               <https://linked.data.gov.au/def/reg-statuses/accepted> ;
     skos:notation            "exHolotype" ;
+    rdfs:isDefinedBy         <https://www.iaptglobal.org/madrid-code-online> ;
     skos:exactMatch          <http://rs.gbif.org/vocabulary/gbif/type_status/exholotype> ;
 .
 
 <https://kos.geospecimens.org/def/type-status/ex-isotype>
     a                        skos:Concept ;
     skos:prefLabel           "Ex-isotype"@en ;
-    skos:scopeNote           "A living isolate derived from a type culture or type material; it is not itself a nomenclatural type. Applies to algae and fungi; ICZN has no equivalent term."@en ;
     skos:altLabel            "Exisotype"@en ,
                              "ex isotypo"@en ;
     skos:definition          """A living culture or isolate obtained from isotype material (ex isotypo)."""@en ;
+    skos:scopeNote           "A living isolate derived from a type culture or type material; it is not itself a nomenclatural type. Applies to algae and fungi; ICZN has no equivalent term."@en ;
     skos:broader             <https://kos.geospecimens.org/def/type-status/ex-type> ;
     dcterms:provenance       "Defined in ICN Rec. 8B.2. Sources: Turland et al. 2025; GBIF 2015; GBIF 2024."@en ;
     skos:editorialNote       "Nomenclatural validity: Valid (Valid - recommended term for material derived from a type). Assessed against ICZN 4th ed. (1999) and ICN Madrid Code (2025)."@en ;
     vann:usageNote           "Valid term for a living culture derived from type material; the culture is not itself a nomenclatural type."@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/type-status> ;
-    reg:status               <https://linked.data.gov.au/def/reg-statuses/experimental> ;
+    reg:status               <https://linked.data.gov.au/def/reg-statuses/accepted> ;
     skos:notation            "exIsotype" ;
+    rdfs:isDefinedBy         <https://www.iaptglobal.org/madrid-code-online> ;
     skos:exactMatch          <http://rs.gbif.org/vocabulary/gbif/type_status/exisotype> ;
 .
 
 <https://kos.geospecimens.org/def/type-status/ex-lectotype>
     a                        skos:Concept ;
     skos:prefLabel           "Ex-lectotype"@en ;
-    skos:scopeNote           "A living isolate derived from a type culture or type material; it is not itself a nomenclatural type. Applies to algae and fungi; ICZN has no equivalent term. Covered by the 'etc.' in Rec. 8B.2 rather than named explicitly."@en ;
     skos:altLabel            "Exlectotype"@en ;
     skos:definition          """A living culture or isolate obtained from lectotype material."""@en ;
+    skos:scopeNote           "A living isolate derived from a type culture or type material; it is not itself a nomenclatural type. Applies to algae and fungi; ICZN has no equivalent term. Covered by the 'etc.' in Rec. 8B.2 rather than named explicitly."@en ;
     skos:broader             <https://kos.geospecimens.org/def/type-status/ex-type> ;
     dcterms:provenance       "Defined in ICN Rec. 8B.2. Sources: Turland et al. 2025; GBIF 2015; GBIF 2024."@en ;
     skos:editorialNote       "Nomenclatural validity: Valid (Valid - recommended term for material derived from a type). Assessed against ICZN 4th ed. (1999) and ICN Madrid Code (2025)."@en ;
     vann:usageNote           "Valid term for a living culture derived from type material; the culture is not itself a nomenclatural type."@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/type-status> ;
-    reg:status               <https://linked.data.gov.au/def/reg-statuses/experimental> ;
+    reg:status               <https://linked.data.gov.au/def/reg-statuses/accepted> ;
     skos:notation            "exLectotype" ;
+    rdfs:isDefinedBy         <https://www.iaptglobal.org/madrid-code-online> ;
     skos:exactMatch          <http://rs.gbif.org/vocabulary/gbif/type_status/exlectotype> ;
 .
 
 <https://kos.geospecimens.org/def/type-status/ex-neotype>
     a                        skos:Concept ;
     skos:prefLabel           "Ex-neotype"@en ;
-    skos:scopeNote           "A living isolate derived from a type culture or type material; it is not itself a nomenclatural type. Applies to algae and fungi; ICZN has no equivalent term. Covered by the 'etc.' in Rec. 8B.2 rather than named explicitly."@en ;
     skos:altLabel            "Exneotype"@en ;
     skos:definition          """A living culture or isolate obtained from neotype material."""@en ;
+    skos:scopeNote           "A living isolate derived from a type culture or type material; it is not itself a nomenclatural type. Applies to algae and fungi; ICZN has no equivalent term. Covered by the 'etc.' in Rec. 8B.2 rather than named explicitly."@en ;
     skos:broader             <https://kos.geospecimens.org/def/type-status/ex-type> ;
     dcterms:provenance       "Defined in ICN Rec. 8B.2. Sources: Turland et al. 2025; GBIF 2015; GBIF 2024."@en ;
     skos:editorialNote       "Nomenclatural validity: Valid (Valid - recommended term for material derived from a type). Assessed against ICZN 4th ed. (1999) and ICN Madrid Code (2025)."@en ;
     vann:usageNote           "Valid term for a living culture derived from type material; the culture is not itself a nomenclatural type."@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/type-status> ;
-    reg:status               <https://linked.data.gov.au/def/reg-statuses/experimental> ;
+    reg:status               <https://linked.data.gov.au/def/reg-statuses/accepted> ;
     skos:notation            "exNeotype" ;
+    rdfs:isDefinedBy         <https://www.iaptglobal.org/madrid-code-online> ;
     skos:exactMatch          <http://rs.gbif.org/vocabulary/gbif/type_status/exneotype> ;
 .
 
 <https://kos.geospecimens.org/def/type-status/ex-syntype>
     a                        skos:Concept ;
     skos:prefLabel           "Ex-syntype"@en ;
-    skos:scopeNote           "A living isolate derived from a type culture or type material; it is not itself a nomenclatural type. Applies to algae and fungi; ICZN has no equivalent term. Covered by the 'etc.' in Rec. 8B.2 rather than named explicitly. The GBIF definition wrongly says 'derived from neotype material'."@en ;
     skos:altLabel            "Exsyntype"@en ;
     skos:definition          """A living culture or isolate obtained from syntype material."""@en ;
+    skos:scopeNote           "A living isolate derived from a type culture or type material; it is not itself a nomenclatural type. Applies to algae and fungi; ICZN has no equivalent term. Covered by the 'etc.' in Rec. 8B.2 rather than named explicitly. The GBIF definition wrongly says 'derived from neotype material'."@en ;
     skos:broader             <https://kos.geospecimens.org/def/type-status/ex-type> ;
     dcterms:provenance       "Defined in ICN Rec. 8B.2. Sources: Turland et al. 2025; GBIF 2015; GBIF 2024."@en ;
     skos:editorialNote       "Nomenclatural validity: Valid (Valid - recommended term for material derived from a type). Assessed against ICZN 4th ed. (1999) and ICN Madrid Code (2025)."@en ;
     vann:usageNote           "Valid term for a living culture derived from type material; the culture is not itself a nomenclatural type."@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/type-status> ;
-    reg:status               <https://linked.data.gov.au/def/reg-statuses/experimental> ;
+    reg:status               <https://linked.data.gov.au/def/reg-statuses/accepted> ;
     skos:notation            "exSyntype" ;
+    rdfs:isDefinedBy         <https://www.iaptglobal.org/madrid-code-online> ;
     skos:closeMatch          <http://rs.gbif.org/vocabulary/gbif/type_status/exsyntype> ;
 .
 
 <https://kos.geospecimens.org/def/type-status/ex-type>
     a                        skos:Concept ;
     skos:prefLabel           "Ex-type"@en ;
-    skos:scopeNote           "A living isolate derived from a type culture or type material; it is not itself a nomenclatural type. Applies to algae and fungi; ICZN has no equivalent term."@en ;
     skos:altLabel            "Extype"@en ,
                              "ex typo"@en ;
     skos:definition          """A living culture or isolate obtained from type material (ex typo)."""@en ;
+    skos:scopeNote           "A living isolate derived from a type culture or type material; it is not itself a nomenclatural type. Applies to algae and fungi; ICZN has no equivalent term."@en ;
     dcterms:provenance       "Defined in ICN Rec. 8B.2. Sources: Turland et al. 2025; GBIF 2015; GBIF 2024."@en ;
     skos:editorialNote       "Nomenclatural validity: Valid (Valid - recommended term for material derived from a type). Assessed against ICZN 4th ed. (1999) and ICN Madrid Code (2025)."@en ;
     vann:usageNote           "Valid term for a living culture derived from type material; the culture is not itself a nomenclatural type."@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/type-status> ;
-    reg:status               <https://linked.data.gov.au/def/reg-statuses/experimental> ;
+    reg:status               <https://linked.data.gov.au/def/reg-statuses/accepted> ;
     skos:topConceptOf        <https://kos.geospecimens.org/def/type-status> ;
     skos:notation            "exType" ;
+    rdfs:isDefinedBy         <https://www.iaptglobal.org/madrid-code-online> ;
     skos:exactMatch          <http://rs.gbif.org/vocabulary/gbif/type_status/extype> ;
 .
 
 <https://kos.geospecimens.org/def/type-status/allotype>
     a                        skos:Concept ;
     skos:prefLabel           "Allotype"@en ;
-    skos:scopeNote           "The ICZN states the term is not regulated by the Code. An allotype from the type series is nomenclaturally a paratype; record the sex separately."@en ;
     skos:definition          """A designated specimen of the opposite sex to the holotype."""@en ;
+    skos:scopeNote           "The ICZN states the term is not regulated by the Code. An allotype from the type series is nomenclaturally a paratype; record the sex separately."@en ;
     dcterms:provenance       "Defined in ICZN Glossary. Sources: ICZN 1999; GBIF 2015; GBIF 2024; van der Laan & Fricke n.d.; GBIF-mediated data 2020 (unpublished)."@en ;
     skos:editorialNote       "Nomenclatural validity: Not valid (Not regulated - acknowledged by a code). Assessed against ICZN 4th ed. (1999) and ICN Madrid Code (2025)."@en ;
     vann:usageNote           "Not a valid type status. Record as Paratype instead."@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/type-status> ;
     reg:status               <https://linked.data.gov.au/def/reg-statuses/superseded> ;
-    skos:topConceptOf        <https://kos.geospecimens.org/def/type-status> ;
+    dcterms:isReplacedBy     <https://kos.geospecimens.org/def/type-status/paratype> ;
     skos:notation            "allotype" ;
+    rdfs:isDefinedBy         <https://code.iczn.org> ;
     skos:exactMatch          <http://rs.gbif.org/vocabulary/gbif/type_status/allotype> ;
 .
 
 <https://kos.geospecimens.org/def/type-status/topotype>
     a                        skos:Concept ;
     skos:prefLabel           "Topotype"@en ;
-    skos:scopeNote           "Not regulated by ICZN and not a nomenclatural term in botany. Has no type status; record locality provenance instead."@en ;
     skos:definition          """A specimen from the type locality of the taxon to which it is thought to belong, whether or not it is part of the type series."""@en ;
+    skos:scopeNote           "Not regulated by ICZN and not a nomenclatural term in botany. Has no type status; record locality provenance instead."@en ;
     dcterms:provenance       "Defined in ICZN Glossary. Sources: ICZN 1999; GBIF 2015; GBIF 2024; Petersen n.d.; GBIF-mediated data 2020 (unpublished)."@en ;
     skos:editorialNote       "Nomenclatural validity: Not valid (Not regulated - acknowledged by a code). Assessed against ICZN 4th ed. (1999) and ICN Madrid Code (2025)."@en ;
     vann:usageNote           "Not a valid type status and has no valid equivalent. Do not use as a type status value."@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/type-status> ;
     reg:status               <https://linked.data.gov.au/def/reg-statuses/deprecated> ;
-    skos:topConceptOf        <https://kos.geospecimens.org/def/type-status> ;
     skos:notation            "topotype" ;
+    rdfs:isDefinedBy         <https://code.iczn.org> ;
     skos:exactMatch          <http://rs.gbif.org/vocabulary/gbif/type_status/topotype> ;
 .
 
 <https://kos.geospecimens.org/def/type-status/cotype>
     a                        skos:Concept ;
     skos:prefLabel           "Cotype"@en ;
-    skos:scopeNote           "The ICZN advises it should not be used. Map to Syntype or Paratype after checking the original publication; historical usage is ambiguous (in botany it was sometimes used for any element cited in the protologue)."@en ;
     skos:definition          """A former term for either a syntype or a paratype."""@en ;
-    dcterms:provenance       "Defined in ICZN Rec. 73E, Glossary. Sources: ICZN 1999; GBIF 2015; GBIF 2024; Petersen n.d.; van der Laan & Fricke n.d.."@en ;
+    skos:scopeNote           "The ICZN advises it should not be used. Map to Syntype or Paratype after checking the original publication; historical usage is ambiguous (in botany it was sometimes used for any element cited in the protologue)."@en ;
+    dcterms:provenance       "Defined in ICZN Rec. 73E, Glossary. Sources: ICZN 1999; GBIF 2015; GBIF 2024; Petersen n.d.; van der Laan & Fricke n.d."@en ;
     skos:editorialNote       "Nomenclatural validity: Not valid (Deprecated - code advises against use). Assessed against ICZN 4th ed. (1999) and ICN Madrid Code (2025)."@en ;
     vann:usageNote           "Not a valid type status. Record as Syntype instead."@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/type-status> ;
     reg:status               <https://linked.data.gov.au/def/reg-statuses/superseded> ;
-    skos:topConceptOf        <https://kos.geospecimens.org/def/type-status> ;
+    dcterms:isReplacedBy     <https://kos.geospecimens.org/def/type-status/syntype> ;
     skos:notation            "cotype" ;
+    rdfs:isDefinedBy         <https://code.iczn.org> ;
     skos:exactMatch          <http://rs.gbif.org/vocabulary/gbif/type_status/cotype> ;
 .
 
 <https://kos.geospecimens.org/def/type-status/genotype>
     a                        skos:Concept ;
     skos:prefLabel           "Genotype"@en ;
-    skos:scopeNote           "The ICZN advises it should not be used in nomenclature. In botany and genetics the word means a genetic constitution or gene pool and has no nomenclatural meaning."@en ;
     skos:definition          """A former term for the type species of a genus."""@en ;
-    dcterms:provenance       "Defined in ICZN Rec. 67A, Glossary. Sources: ICZN 1999; Petersen n.d.."@en ;
+    skos:scopeNote           "The ICZN advises it should not be used in nomenclature. In botany and genetics the word means a genetic constitution or gene pool and has no nomenclatural meaning."@en ;
+    dcterms:provenance       "Defined in ICZN Rec. 67A, Glossary. Sources: ICZN 1999; Petersen n.d."@en ;
     skos:editorialNote       "Nomenclatural validity: Not valid (Deprecated - code advises against use). Assessed against ICZN 4th ed. (1999) and ICN Madrid Code (2025)."@en ;
     vann:usageNote           "Not a valid type status. Record as Type species instead."@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/type-status> ;
     reg:status               <https://linked.data.gov.au/def/reg-statuses/superseded> ;
-    skos:topConceptOf        <https://kos.geospecimens.org/def/type-status> ;
+    dcterms:isReplacedBy     <https://kos.geospecimens.org/def/type-status/type-species> ;
     skos:notation            "genotype" ;
+    rdfs:isDefinedBy         <https://code.iczn.org> ;
 .
 
 <https://kos.geospecimens.org/def/type-status/allolectotype>
     a                        skos:Concept ;
     skos:prefLabel           "Allolectotype"@en ;
-    skos:scopeNote           "Not defined in any nomenclature code. Nomenclaturally a paralectotype; record the sex separately."@en ;
     skos:definition          """A paralectotype of the opposite sex to the lectotype."""@en ;
+    skos:scopeNote           "Not defined in any nomenclature code. Nomenclaturally a paralectotype; record the sex separately."@en ;
     dcterms:provenance       "Sources: GBIF 2015; GBIF 2024."@en ;
     skos:editorialNote       "Nomenclatural validity: Not valid (Non-standard - curatorial or literature usage). Assessed against ICZN 4th ed. (1999) and ICN Madrid Code (2025)."@en ;
     vann:usageNote           "Not a valid type status. Record as Paralectotype instead."@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/type-status> ;
     reg:status               <https://linked.data.gov.au/def/reg-statuses/superseded> ;
-    skos:topConceptOf        <https://kos.geospecimens.org/def/type-status> ;
+    dcterms:isReplacedBy     <https://kos.geospecimens.org/def/type-status/paralectotype> ;
     skos:notation            "allolectotype" ;
     skos:exactMatch          <http://rs.gbif.org/vocabulary/gbif/type_status/allolectotype> ;
 .
@@ -604,14 +601,13 @@
 <https://kos.geospecimens.org/def/type-status/alloneotype>
     a                        skos:Concept ;
     skos:prefLabel           "Alloneotype"@en ;
-    skos:scopeNote           "Not defined in any nomenclature code. A neotype is a single specimen (ICZN Art. 75); additional specimens have no type status."@en ;
     skos:definition          """A specimen of the opposite sex to the neotype, designated alongside it."""@en ;
+    skos:scopeNote           "Not defined in any nomenclature code. A neotype is a single specimen (ICZN Art. 75); additional specimens have no type status."@en ;
     dcterms:provenance       "Sources: GBIF 2015; GBIF 2024."@en ;
     skos:editorialNote       "Nomenclatural validity: Not valid (Non-standard - curatorial or literature usage). Assessed against ICZN 4th ed. (1999) and ICN Madrid Code (2025)."@en ;
     vann:usageNote           "Not a valid type status and has no valid equivalent. Do not use as a type status value."@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/type-status> ;
     reg:status               <https://linked.data.gov.au/def/reg-statuses/deprecated> ;
-    skos:topConceptOf        <https://kos.geospecimens.org/def/type-status> ;
     skos:notation            "alloneotype" ;
     skos:exactMatch          <http://rs.gbif.org/vocabulary/gbif/type_status/alloneotype> ;
 .
@@ -619,65 +615,61 @@
 <https://kos.geospecimens.org/def/type-status/arithmotype>
     a                        skos:Concept ;
     skos:prefLabel           "Arithmotype"@en ;
-    skos:scopeNote           "Not defined in any nomenclature code. Not a typification term."@en ;
     skos:definition          """Specimens bearing the same collection number, not necessarily of a single taxon."""@en ;
-    dcterms:provenance       "Sources: Petersen n.d.."@en ;
+    skos:scopeNote           "Not defined in any nomenclature code. Not a typification term."@en ;
+    dcterms:provenance       "Sources: Petersen n.d."@en ;
     skos:editorialNote       "Nomenclatural validity: Not valid (Non-standard - curatorial or literature usage). Assessed against ICZN 4th ed. (1999) and ICN Madrid Code (2025)."@en ;
     vann:usageNote           "Not a valid type status and has no valid equivalent. Do not use as a type status value."@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/type-status> ;
     reg:status               <https://linked.data.gov.au/def/reg-statuses/deprecated> ;
-    skos:topConceptOf        <https://kos.geospecimens.org/def/type-status> ;
     skos:notation            "arithmotype" ;
 .
 
 <https://kos.geospecimens.org/def/type-status/auxiliary-type>
     a                        skos:Concept ;
     skos:prefLabel           "Auxiliary type"@en ;
-    skos:scopeNote           "Proposed in botanical literature (Regnum Vegetabile 81, 1972) but not adopted. ICN Epitype now fills a related interpretative role."@en ;
     skos:definition          """A specimen or element proposed to serve as type of a subordinate taxon when the type of the higher taxon is inadequate."""@en ;
-    dcterms:provenance       "Sources: Petersen n.d.."@en ;
+    skos:scopeNote           "Proposed in botanical literature (Regnum Vegetabile 81, 1972) but not adopted. ICN Epitype now fills a related interpretative role."@en ;
+    dcterms:provenance       "Sources: Petersen n.d."@en ;
     skos:editorialNote       "Nomenclatural validity: Not valid (Non-standard - curatorial or literature usage). Assessed against ICZN 4th ed. (1999) and ICN Madrid Code (2025)."@en ;
     vann:usageNote           "Not a valid type status and has no valid equivalent. Do not use as a type status value."@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/type-status> ;
     reg:status               <https://linked.data.gov.au/def/reg-statuses/deprecated> ;
-    skos:topConceptOf        <https://kos.geospecimens.org/def/type-status> ;
     skos:notation            "auxiliaryType" ;
 .
 
 <https://kos.geospecimens.org/def/type-status/clastotype>
     a                        skos:Concept ;
     skos:prefLabel           "Clastotype"@en ;
-    skos:scopeNote           "Not defined in any nomenclature code."@en ;
     skos:definition          """An element from the same clone as the type."""@en ;
-    dcterms:provenance       "Sources: Petersen n.d.."@en ;
+    skos:scopeNote           "Not defined in any nomenclature code."@en ;
+    dcterms:provenance       "Sources: Petersen n.d."@en ;
     skos:editorialNote       "Nomenclatural validity: Not valid (Non-standard - curatorial or literature usage). Assessed against ICZN 4th ed. (1999) and ICN Madrid Code (2025)."@en ;
     vann:usageNote           "Not a valid type status and has no valid equivalent. Do not use as a type status value."@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/type-status> ;
     reg:status               <https://linked.data.gov.au/def/reg-statuses/deprecated> ;
-    skos:topConceptOf        <https://kos.geospecimens.org/def/type-status> ;
     skos:notation            "clastotype" ;
 .
 
 <https://kos.geospecimens.org/def/type-status/descriptotype>
     a                        skos:Concept ;
     skos:prefLabel           "Descriptotype"@en ;
-    skos:scopeNote           "Not defined in any nomenclature code. Loosely defined; may be narrower or broader than the holotype."@en ;
     skos:definition          """The element or elements on which the original description was based."""@en ;
-    dcterms:provenance       "Sources: Petersen n.d.."@en ;
+    skos:scopeNote           "Not defined in any nomenclature code. Loosely defined; may be narrower or broader than the holotype."@en ;
+    dcterms:provenance       "Sources: Petersen n.d."@en ;
     skos:editorialNote       "Nomenclatural validity: Not valid (Non-standard - curatorial or literature usage). Assessed against ICZN 4th ed. (1999) and ICN Madrid Code (2025)."@en ;
     vann:usageNote           "Not a valid type status and has no valid equivalent. Do not use as a type status value."@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/type-status> ;
     reg:status               <https://linked.data.gov.au/def/reg-statuses/deprecated> ;
-    skos:topConceptOf        <https://kos.geospecimens.org/def/type-status> ;
     skos:notation            "descriptotype" ;
 .
 
 <https://kos.geospecimens.org/def/type-status/ex-paratype>
     a                        skos:Concept ;
     skos:prefLabel           "Ex-paratype"@en ;
-    skos:scopeNote           "Rec. 8B.2 concerns isolates from type material; a paratype is not a nomenclatural type, so the recommendation does not clearly extend to it. Record the culture as derived from a paratype rather than as a type status."@en ;
     skos:altLabel            "Exparatype"@en ;
     skos:definition          """A living culture or isolate obtained from paratype material."""@en ;
+    skos:scopeNote           "Rec. 8B.2 concerns isolates from type material; a paratype is not a nomenclatural type, so the recommendation does not clearly extend to it. Record the culture as derived from a paratype rather than as a type status."@en ;
     skos:broader             <https://kos.geospecimens.org/def/type-status/ex-type> ;
     dcterms:provenance       "Sources: GBIF 2015; GBIF 2024."@en ;
     skos:editorialNote       "Nomenclatural validity: Not valid (Non-standard - curatorial or literature usage). Assessed against ICZN 4th ed. (1999) and ICN Madrid Code (2025)."@en ;
@@ -691,44 +683,41 @@
 <https://kos.geospecimens.org/def/type-status/homeotype>
     a                        skos:Concept ;
     skos:prefLabel           "Homeotype"@en ;
-    skos:scopeNote           "Not defined in any nomenclature code. Referenced in the GBIF API definition of Plesiotype. Record as an identification or comparison note."@en ;
     skos:definition          """A specimen compared with the type by someone other than the original author and judged conspecific with it."""@en ;
+    skos:scopeNote           "Not defined in any nomenclature code. Referenced in the GBIF API definition of Plesiotype. Record as an identification or comparison note."@en ;
     dcterms:provenance       "Sources: GBIF 2024."@en ;
     skos:editorialNote       "Nomenclatural validity: Not valid (Non-standard - curatorial or literature usage). Assessed against ICZN 4th ed. (1999) and ICN Madrid Code (2025)."@en ;
     vann:usageNote           "Not a valid type status and has no valid equivalent. Do not use as a type status value."@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/type-status> ;
     reg:status               <https://linked.data.gov.au/def/reg-statuses/deprecated> ;
-    skos:topConceptOf        <https://kos.geospecimens.org/def/type-status> ;
     skos:notation            "homeotype" ;
 .
 
 <https://kos.geospecimens.org/def/type-status/hypotype>
     a                        skos:Concept ;
     skos:prefLabel           "Hypotype"@en ;
-    skos:scopeNote           "Not defined in any nomenclature code. Common in paleontology collections. Present in the GBIF API enumeration but not the GBIF vocabulary. Better recorded as a citation of the specimen in a publication than as a type status."@en ;
     skos:altLabel            "Figured specimen"@en ,
                              "Referred specimen"@en ;
     skos:definition          """A specimen that is not part of the type series but is known from a published description, figure or listing."""@en ;
+    skos:scopeNote           "Not defined in any nomenclature code. Common in paleontology collections. Present in the GBIF API enumeration but not the GBIF vocabulary. Better recorded as a citation of the specimen in a publication than as a type status."@en ;
     dcterms:provenance       "Sources: GBIF 2024."@en ;
     skos:editorialNote       "Nomenclatural validity: Not valid (Non-standard - curatorial or literature usage). Assessed against ICZN 4th ed. (1999) and ICN Madrid Code (2025)."@en ;
     vann:usageNote           "Not a valid type status and has no valid equivalent. Do not use as a type status value."@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/type-status> ;
     reg:status               <https://linked.data.gov.au/def/reg-statuses/deprecated> ;
-    skos:topConceptOf        <https://kos.geospecimens.org/def/type-status> ;
     skos:notation            "hypotype" ;
 .
 
 <https://kos.geospecimens.org/def/type-status/iconotype>
     a                        skos:Concept ;
     skos:prefLabel           "Iconotype"@en ;
-    skos:scopeNote           "Not defined in any nomenclature code. An image of a type specimen is not a type. Where an illustration is itself the type under ICN (Art. 9.1, 9.3, 9.8, 9.9), use the type category (e.g. Holotype, Lectotype)."@en ;
     skos:definition          """A drawing or photograph of a type specimen; also used for an illustration that itself serves as a type."""@en ;
-    dcterms:provenance       "Sources: GBIF 2015; GBIF 2024; Petersen n.d.."@en ;
+    skos:scopeNote           "Not defined in any nomenclature code. An image of a type specimen is not a type. Where an illustration is itself the type under ICN (Art. 9.1, 9.3, 9.8, 9.9), use the type category (e.g. Holotype, Lectotype)."@en ;
+    dcterms:provenance       "Sources: GBIF 2015; GBIF 2024; Petersen n.d."@en ;
     skos:editorialNote       "Nomenclatural validity: Not valid (Non-standard - curatorial or literature usage). Assessed against ICZN 4th ed. (1999) and ICN Madrid Code (2025)."@en ;
     vann:usageNote           "Not a valid type status and has no valid equivalent. Do not use as a type status value."@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/type-status> ;
     reg:status               <https://linked.data.gov.au/def/reg-statuses/deprecated> ;
-    skos:topConceptOf        <https://kos.geospecimens.org/def/type-status> ;
     skos:notation            "iconotype" ;
     skos:closeMatch          <http://rs.gbif.org/vocabulary/gbif/type_status/iconotype> ;
 .
@@ -736,115 +725,109 @@
 <https://kos.geospecimens.org/def/type-status/interpretotype>
     a                        skos:Concept ;
     skos:prefLabel           "Interpretotype"@en ;
-    skos:scopeNote           "Not defined in any nomenclature code. Equivalent to an 'authentic specimen'; may qualify as Original material under ICN if available to the author."@en ;
     skos:altLabel            "Authentic specimen"@en ;
     skos:definition          """A specimen interpreted by the originating author as belonging to the newly proposed taxon."""@en ;
-    dcterms:provenance       "Sources: Petersen n.d.."@en ;
+    skos:scopeNote           "Not defined in any nomenclature code. Equivalent to an 'authentic specimen'; may qualify as Original material under ICN if available to the author."@en ;
+    dcterms:provenance       "Sources: Petersen n.d."@en ;
     skos:editorialNote       "Nomenclatural validity: Not valid (Non-standard - curatorial or literature usage). Assessed against ICZN 4th ed. (1999) and ICN Madrid Code (2025)."@en ;
     vann:usageNote           "Not a valid type status and has no valid equivalent. Do not use as a type status value."@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/type-status> ;
     reg:status               <https://linked.data.gov.au/def/reg-statuses/deprecated> ;
-    skos:topConceptOf        <https://kos.geospecimens.org/def/type-status> ;
     skos:notation            "interpretotype" ;
 .
 
 <https://kos.geospecimens.org/def/type-status/isoparatype>
     a                        skos:Concept ;
     skos:prefLabel           "Isoparatype"@en ;
-    skos:scopeNote           "Explicitly not recognized by ICN (IAPT notes there is no such term). Present in the GBIF API enumeration but not the GBIF vocabulary. A duplicate of a cited specimen may still qualify as Original material (ICN Art. 9.4)."@en ;
     skos:altLabel            "Isoparatypus"@en ;
     skos:definition          """A duplicate of a paratype."""@en ;
+    skos:scopeNote           "Explicitly not recognized by ICN (IAPT notes there is no such term). Present in the GBIF API enumeration but not the GBIF vocabulary. A duplicate of a cited specimen may still qualify as Original material (ICN Art. 9.4)."@en ;
     dcterms:provenance       "Sources: GBIF 2024; IAPT n.d.; GBIF-mediated data 2020 (unpublished)."@en ;
     skos:editorialNote       "Nomenclatural validity: Not valid (Non-standard - curatorial or literature usage). Assessed against ICZN 4th ed. (1999) and ICN Madrid Code (2025)."@en ;
     vann:usageNote           "Not a valid type status and has no valid equivalent. Do not use as a type status value."@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/type-status> ;
     reg:status               <https://linked.data.gov.au/def/reg-statuses/deprecated> ;
-    skos:topConceptOf        <https://kos.geospecimens.org/def/type-status> ;
     skos:notation            "isoparatype" ;
 .
 
 <https://kos.geospecimens.org/def/type-status/kleptotype>
     a                        skos:Concept ;
     skos:prefLabel           "Kleptotype"@en ;
-    skos:scopeNote           "Not defined in any nomenclature code. Informal and pejorative; the portion keeps the type status of the specimen it came from."@en ;
     skos:definition          """A portion of a type specimen removed and held in a collection other than that of the originating author."""@en ;
-    dcterms:provenance       "Sources: Petersen n.d.."@en ;
+    skos:scopeNote           "Not defined in any nomenclature code. Informal and pejorative; the portion keeps the type status of the specimen it came from."@en ;
+    dcterms:provenance       "Sources: Petersen n.d."@en ;
     skos:editorialNote       "Nomenclatural validity: Not valid (Non-standard - curatorial or literature usage). Assessed against ICZN 4th ed. (1999) and ICN Madrid Code (2025)."@en ;
     vann:usageNote           "Not a valid type status and has no valid equivalent. Do not use as a type status value."@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/type-status> ;
     reg:status               <https://linked.data.gov.au/def/reg-statuses/deprecated> ;
-    skos:topConceptOf        <https://kos.geospecimens.org/def/type-status> ;
     skos:notation            "kleptotype" ;
 .
 
 <https://kos.geospecimens.org/def/type-status/lectoparatype>
     a                        skos:Concept ;
     skos:prefLabel           "Lectoparatype"@en ;
-    skos:scopeNote           "Proposed in botanical literature (Gubanov & Linczevski); not adopted in either code. The zoological equivalent is Paralectotype."@en ;
     skos:definition          """A remaining syntype after one syntype has been selected as lectotype."""@en ;
+    skos:scopeNote           "Proposed in botanical literature (Gubanov & Linczevski); not adopted in either code. The zoological equivalent is Paralectotype."@en ;
     dcterms:provenance       "Sources: Petersen n.d.; GBIF 2015."@en ;
     skos:editorialNote       "Nomenclatural validity: Not valid (Non-standard - curatorial or literature usage). Assessed against ICZN 4th ed. (1999) and ICN Madrid Code (2025)."@en ;
     vann:usageNote           "Not a valid type status. Record as Paralectotype instead."@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/type-status> ;
     reg:status               <https://linked.data.gov.au/def/reg-statuses/superseded> ;
-    skos:topConceptOf        <https://kos.geospecimens.org/def/type-status> ;
+    dcterms:isReplacedBy     <https://kos.geospecimens.org/def/type-status/paralectotype> ;
     skos:notation            "lectoparatype" ;
 .
 
 <https://kos.geospecimens.org/def/type-status/locotype>
     a                        skos:Concept ;
     skos:prefLabel           "Locotype"@en ;
-    skos:scopeNote           "Not defined in any nomenclature code. See Topotype; no type status."@en ;
     skos:definition          """Synonym of Topotype."""@en ;
+    skos:scopeNote           "Not defined in any nomenclature code. See Topotype; no type status."@en ;
     dcterms:provenance       "Sources: Petersen n.d.; GBIF 2015."@en ;
     skos:editorialNote       "Nomenclatural validity: Not valid (Non-standard - curatorial or literature usage). Assessed against ICZN 4th ed. (1999) and ICN Madrid Code (2025)."@en ;
     vann:usageNote           "Not a valid type status and has no valid equivalent. Do not use as a type status value."@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/type-status> ;
     reg:status               <https://linked.data.gov.au/def/reg-statuses/deprecated> ;
-    skos:topConceptOf        <https://kos.geospecimens.org/def/type-status> ;
     skos:notation            "locotype" ;
 .
 
 <https://kos.geospecimens.org/def/type-status/merotype>
     a                        skos:Concept ;
     skos:prefLabel           "Merotype"@en ;
-    skos:scopeNote           "Not defined in any nomenclature code. A fragment of the holotype remains part of the holotype; record the holotype status and the part/fragment relationship."@en ;
     skos:definition          """A portion detached from the holotype and kept separately from it."""@en ;
-    dcterms:provenance       "Sources: Petersen n.d.."@en ;
+    skos:scopeNote           "Not defined in any nomenclature code. A fragment of the holotype remains part of the holotype; record the holotype status and the part/fragment relationship."@en ;
+    dcterms:provenance       "Sources: Petersen n.d."@en ;
     skos:editorialNote       "Nomenclatural validity: Not valid (Non-standard - curatorial or literature usage). Assessed against ICZN 4th ed. (1999) and ICN Madrid Code (2025)."@en ;
     vann:usageNote           "Not a valid type status. Record as Holotype instead."@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/type-status> ;
     reg:status               <https://linked.data.gov.au/def/reg-statuses/superseded> ;
-    skos:topConceptOf        <https://kos.geospecimens.org/def/type-status> ;
+    dcterms:isReplacedBy     <https://kos.geospecimens.org/def/type-status/holotype> ;
     skos:notation            "merotype" ;
 .
 
 <https://kos.geospecimens.org/def/type-status/neoparatype>
     a                        skos:Concept ;
     skos:prefLabel           "Neoparatype"@en ;
-    skos:scopeNote           "Not defined in any nomenclature code. See Paraneotype."@en ;
     skos:definition          """Synonym of Paraneotype."""@en ;
+    skos:scopeNote           "Not defined in any nomenclature code. See Paraneotype."@en ;
     dcterms:provenance       "Sources: GBIF 2015."@en ;
     skos:editorialNote       "Nomenclatural validity: Not valid (Non-standard - curatorial or literature usage). Assessed against ICZN 4th ed. (1999) and ICN Madrid Code (2025)."@en ;
     vann:usageNote           "Not a valid type status and has no valid equivalent. Do not use as a type status value."@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/type-status> ;
     reg:status               <https://linked.data.gov.au/def/reg-statuses/deprecated> ;
-    skos:topConceptOf        <https://kos.geospecimens.org/def/type-status> ;
     skos:notation            "neoparatype" ;
 .
 
 <https://kos.geospecimens.org/def/type-status/notatype>
     a                        skos:Concept ;
     skos:prefLabel           "Notatype"@en ;
-    skos:scopeNote           "Not defined in any nomenclature code. Useful as a curatorial flag (verified as not a type) rather than as a type status."@en ;
     skos:altLabel            "Not a type"@en ;
     skos:definition          """A specimen erroneously labelled as a type; an explicit negative type statement."""@en ;
+    skos:scopeNote           "Not defined in any nomenclature code. Useful as a curatorial flag (verified as not a type) rather than as a type status."@en ;
     dcterms:provenance       "Sources: GBIF 2015; GBIF 2024."@en ;
     skos:editorialNote       "Nomenclatural validity: Not valid (Non-standard - curatorial or literature usage). Assessed against ICZN 4th ed. (1999) and ICN Madrid Code (2025)."@en ;
     vann:usageNote           "Not a valid type status and has no valid equivalent. Do not use as a type status value."@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/type-status> ;
     reg:status               <https://linked.data.gov.au/def/reg-statuses/deprecated> ;
-    skos:topConceptOf        <https://kos.geospecimens.org/def/type-status> ;
     skos:notation            "notatype" ;
     skos:exactMatch          <http://rs.gbif.org/vocabulary/gbif/type_status/notatype> ;
 .
@@ -852,14 +835,13 @@
 <https://kos.geospecimens.org/def/type-status/paraneotype>
     a                        skos:Concept ;
     skos:prefLabel           "Paraneotype"@en ;
-    skos:scopeNote           "Not defined in any nomenclature code. ICZN Art. 75 fixes a single specimen as neotype; other specimens cited in a neotype designation have no type status. The GBIF definition ('syntype series ... other than the neotype') is inaccurate."@en ;
     skos:definition          """Specimens designated alongside a neotype, other than the neotype itself."""@en ;
+    skos:scopeNote           "Not defined in any nomenclature code. ICZN Art. 75 fixes a single specimen as neotype; other specimens cited in a neotype designation have no type status. The GBIF definition ('syntype series ... other than the neotype') is inaccurate."@en ;
     dcterms:provenance       "Sources: GBIF 2015; GBIF 2024."@en ;
     skos:editorialNote       "Nomenclatural validity: Not valid (Non-standard - curatorial or literature usage). Assessed against ICZN 4th ed. (1999) and ICN Madrid Code (2025)."@en ;
     vann:usageNote           "Not a valid type status and has no valid equivalent. Do not use as a type status value."@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/type-status> ;
     reg:status               <https://linked.data.gov.au/def/reg-statuses/deprecated> ;
-    skos:topConceptOf        <https://kos.geospecimens.org/def/type-status> ;
     skos:notation            "paraneotype" ;
     skos:closeMatch          <http://rs.gbif.org/vocabulary/gbif/type_status/paraneotype> ;
 .
@@ -867,22 +849,21 @@
 <https://kos.geospecimens.org/def/type-status/phototype>
     a                        skos:Concept ;
     skos:prefLabel           "Phototype"@en ;
-    skos:scopeNote           "Not defined in any nomenclature code. See Iconotype."@en ;
     skos:definition          """A photograph of a type, or a photograph serving as a type."""@en ;
+    skos:scopeNote           "Not defined in any nomenclature code. See Iconotype."@en ;
     dcterms:provenance       "Sources: Petersen n.d.; GBIF 2015."@en ;
     skos:editorialNote       "Nomenclatural validity: Not valid (Non-standard - curatorial or literature usage). Assessed against ICZN 4th ed. (1999) and ICN Madrid Code (2025)."@en ;
     vann:usageNote           "Not a valid type status and has no valid equivalent. Do not use as a type status value."@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/type-status> ;
     reg:status               <https://linked.data.gov.au/def/reg-statuses/deprecated> ;
-    skos:topConceptOf        <https://kos.geospecimens.org/def/type-status> ;
     skos:notation            "phototype" ;
 .
 
 <https://kos.geospecimens.org/def/type-status/plastoholotype>
     a                        skos:Concept ;
     skos:prefLabel           "Plastoholotype"@en ;
-    skos:scopeNote           "Not defined in any nomenclature code. A cast or replica is not itself a nomenclatural type under either code. Record the object as a replica with a relationship to the type specimen it reproduces."@en ;
     skos:definition          """A cast or copy of holotype material."""@en ;
+    skos:scopeNote           "Not defined in any nomenclature code. A cast or replica is not itself a nomenclatural type under either code. Record the object as a replica with a relationship to the type specimen it reproduces."@en ;
     skos:broader             <https://kos.geospecimens.org/def/type-status/plastotype> ;
     dcterms:provenance       "Sources: GBIF 2015; GBIF 2024."@en ;
     skos:editorialNote       "Nomenclatural validity: Not valid (Non-standard - curatorial or literature usage). Assessed against ICZN 4th ed. (1999) and ICN Madrid Code (2025)."@en ;
@@ -896,8 +877,8 @@
 <https://kos.geospecimens.org/def/type-status/plastoisotype>
     a                        skos:Concept ;
     skos:prefLabel           "Plastoisotype"@en ;
-    skos:scopeNote           "Not defined in any nomenclature code. A cast or replica is not itself a nomenclatural type under either code. Record the object as a replica with a relationship to the type specimen it reproduces."@en ;
     skos:definition          """A cast or copy of isotype material."""@en ;
+    skos:scopeNote           "Not defined in any nomenclature code. A cast or replica is not itself a nomenclatural type under either code. Record the object as a replica with a relationship to the type specimen it reproduces."@en ;
     skos:broader             <https://kos.geospecimens.org/def/type-status/plastotype> ;
     dcterms:provenance       "Sources: GBIF 2015; GBIF 2024."@en ;
     skos:editorialNote       "Nomenclatural validity: Not valid (Non-standard - curatorial or literature usage). Assessed against ICZN 4th ed. (1999) and ICN Madrid Code (2025)."@en ;
@@ -911,8 +892,8 @@
 <https://kos.geospecimens.org/def/type-status/plastolectotype>
     a                        skos:Concept ;
     skos:prefLabel           "Plastolectotype"@en ;
-    skos:scopeNote           "Not defined in any nomenclature code. A cast or replica is not itself a nomenclatural type under either code. Record the object as a replica with a relationship to the type specimen it reproduces."@en ;
     skos:definition          """A cast or copy of lectotype material."""@en ;
+    skos:scopeNote           "Not defined in any nomenclature code. A cast or replica is not itself a nomenclatural type under either code. Record the object as a replica with a relationship to the type specimen it reproduces."@en ;
     skos:broader             <https://kos.geospecimens.org/def/type-status/plastotype> ;
     dcterms:provenance       "Sources: GBIF 2015; GBIF 2024."@en ;
     skos:editorialNote       "Nomenclatural validity: Not valid (Non-standard - curatorial or literature usage). Assessed against ICZN 4th ed. (1999) and ICN Madrid Code (2025)."@en ;
@@ -926,8 +907,8 @@
 <https://kos.geospecimens.org/def/type-status/plastoneotype>
     a                        skos:Concept ;
     skos:prefLabel           "Plastoneotype"@en ;
-    skos:scopeNote           "Not defined in any nomenclature code. A cast or replica is not itself a nomenclatural type under either code. Record the object as a replica with a relationship to the type specimen it reproduces."@en ;
     skos:definition          """A cast or copy of neotype material."""@en ;
+    skos:scopeNote           "Not defined in any nomenclature code. A cast or replica is not itself a nomenclatural type under either code. Record the object as a replica with a relationship to the type specimen it reproduces."@en ;
     skos:broader             <https://kos.geospecimens.org/def/type-status/plastotype> ;
     dcterms:provenance       "Sources: GBIF 2015; GBIF 2024."@en ;
     skos:editorialNote       "Nomenclatural validity: Not valid (Non-standard - curatorial or literature usage). Assessed against ICZN 4th ed. (1999) and ICN Madrid Code (2025)."@en ;
@@ -941,8 +922,8 @@
 <https://kos.geospecimens.org/def/type-status/plastoparatype>
     a                        skos:Concept ;
     skos:prefLabel           "Plastoparatype"@en ;
-    skos:scopeNote           "Not defined in any nomenclature code. A cast or replica is not itself a nomenclatural type under either code. Record the object as a replica with a relationship to the type specimen it reproduces."@en ;
     skos:definition          """A cast or copy of paratype material."""@en ;
+    skos:scopeNote           "Not defined in any nomenclature code. A cast or replica is not itself a nomenclatural type under either code. Record the object as a replica with a relationship to the type specimen it reproduces."@en ;
     skos:broader             <https://kos.geospecimens.org/def/type-status/plastotype> ;
     dcterms:provenance       "Sources: GBIF 2015; GBIF 2024."@en ;
     skos:editorialNote       "Nomenclatural validity: Not valid (Non-standard - curatorial or literature usage). Assessed against ICZN 4th ed. (1999) and ICN Madrid Code (2025)."@en ;
@@ -956,8 +937,8 @@
 <https://kos.geospecimens.org/def/type-status/plastosyntype>
     a                        skos:Concept ;
     skos:prefLabel           "Plastosyntype"@en ;
-    skos:scopeNote           "Not defined in any nomenclature code. A cast or replica is not itself a nomenclatural type under either code. Record the object as a replica with a relationship to the type specimen it reproduces."@en ;
     skos:definition          """A cast or copy of syntype material."""@en ;
+    skos:scopeNote           "Not defined in any nomenclature code. A cast or replica is not itself a nomenclatural type under either code. Record the object as a replica with a relationship to the type specimen it reproduces."@en ;
     skos:broader             <https://kos.geospecimens.org/def/type-status/plastotype> ;
     dcterms:provenance       "Sources: GBIF 2015; GBIF 2024."@en ;
     skos:editorialNote       "Nomenclatural validity: Not valid (Non-standard - curatorial or literature usage). Assessed against ICZN 4th ed. (1999) and ICN Madrid Code (2025)."@en ;
@@ -971,14 +952,13 @@
 <https://kos.geospecimens.org/def/type-status/plastotype>
     a                        skos:Concept ;
     skos:prefLabel           "Plastotype"@en ;
-    skos:scopeNote           "Not defined in any nomenclature code. A cast or replica is not itself a nomenclatural type under either code. Record the object as a replica with a relationship to the type specimen it reproduces."@en ;
     skos:definition          """A cast or copy of type material, especially of fossil types."""@en ;
+    skos:scopeNote           "Not defined in any nomenclature code. A cast or replica is not itself a nomenclatural type under either code. Record the object as a replica with a relationship to the type specimen it reproduces."@en ;
     dcterms:provenance       "Sources: GBIF 2015; GBIF 2024."@en ;
     skos:editorialNote       "Nomenclatural validity: Not valid (Non-standard - curatorial or literature usage). Assessed against ICZN 4th ed. (1999) and ICN Madrid Code (2025)."@en ;
     vann:usageNote           "Not a valid type status and has no valid equivalent. Do not use as a type status value."@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/type-status> ;
     reg:status               <https://linked.data.gov.au/def/reg-statuses/deprecated> ;
-    skos:topConceptOf        <https://kos.geospecimens.org/def/type-status> ;
     skos:notation            "plastotype" ;
     skos:exactMatch          <http://rs.gbif.org/vocabulary/gbif/type_status/plastotype> ;
 .
@@ -986,71 +966,68 @@
 <https://kos.geospecimens.org/def/type-status/plesiotype>
     a                        skos:Concept ;
     skos:prefLabel           "Plesiotype"@en ;
-    skos:scopeNote           "Not defined in any nomenclature code. Obsolete; largely superseded by Hypotype in curatorial usage."@en ;
     skos:definition          """A specimen that is both a homeotype and a hypotype."""@en ;
+    skos:scopeNote           "Not defined in any nomenclature code. Obsolete; Hypotype, which replaced it in curatorial usage, is itself not a valid type status."@en ;
     dcterms:provenance       "Sources: GBIF 2024."@en ;
     skos:editorialNote       "Nomenclatural validity: Not valid (Non-standard - curatorial or literature usage). Assessed against ICZN 4th ed. (1999) and ICN Madrid Code (2025)."@en ;
-    vann:usageNote           "Not a valid type status. Record as Hypotype instead."@en ;
+    skos:changeNote          "Status changed from superseded to deprecated on 2026-12-07: the former replacement Hypotype is itself deprecated."@en ;
+    vann:usageNote           "Not a valid type status and has no valid equivalent. Do not use as a type status value."@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/type-status> ;
-    reg:status               <https://linked.data.gov.au/def/reg-statuses/superseded> ;
-    skos:topConceptOf        <https://kos.geospecimens.org/def/type-status> ;
+    reg:status               <https://linked.data.gov.au/def/reg-statuses/deprecated> ;
     skos:notation            "plesiotype" ;
 .
 
 <https://kos.geospecimens.org/def/type-status/pseudotype>
     a                        skos:Concept ;
     skos:prefLabel           "Pseudotype"@en ;
-    skos:scopeNote           "Not defined in any nomenclature code."@en ;
     skos:definition          """A duplicate of a holotype, syntype or paratype that the originating author did not study before publication."""@en ;
-    dcterms:provenance       "Sources: Petersen n.d.."@en ;
+    skos:scopeNote           "Not defined in any nomenclature code."@en ;
+    dcterms:provenance       "Sources: Petersen n.d."@en ;
     skos:editorialNote       "Nomenclatural validity: Not valid (Non-standard - curatorial or literature usage). Assessed against ICZN 4th ed. (1999) and ICN Madrid Code (2025)."@en ;
     vann:usageNote           "Not a valid type status and has no valid equivalent. Do not use as a type status value."@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/type-status> ;
     reg:status               <https://linked.data.gov.au/def/reg-statuses/deprecated> ;
-    skos:topConceptOf        <https://kos.geospecimens.org/def/type-status> ;
     skos:notation            "pseudotype" ;
 .
 
 <https://kos.geospecimens.org/def/type-status/representative-specimen>
     a                        skos:Concept ;
     skos:prefLabel           "Representative specimen"@en ;
-    skos:scopeNote           "Not defined in any nomenclature code. Map to Neotype only when a formal neotype designation is documented."@en ;
     skos:definition          """Former synonym of Neotype; also a specimen a later author considers typical of a taxon without proposing it as type."""@en ;
+    skos:scopeNote           "Not defined in any nomenclature code. Map to Neotype only when a formal neotype designation is documented."@en ;
     dcterms:provenance       "Sources: Petersen n.d.; GBIF 2015."@en ;
     skos:editorialNote       "Nomenclatural validity: Not valid (Non-standard - curatorial or literature usage). Assessed against ICZN 4th ed. (1999) and ICN Madrid Code (2025)."@en ;
     vann:usageNote           "Not a valid type status. Record as Neotype instead."@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/type-status> ;
     reg:status               <https://linked.data.gov.au/def/reg-statuses/superseded> ;
-    skos:topConceptOf        <https://kos.geospecimens.org/def/type-status> ;
+    dcterms:isReplacedBy     <https://kos.geospecimens.org/def/type-status/neotype> ;
     skos:notation            "representativeSpecimen" ;
 .
 
 <https://kos.geospecimens.org/def/type-status/schizotype>
     a                        skos:Concept ;
     skos:prefLabel           "Schizotype"@en ;
-    skos:scopeNote           "Not defined in any nomenclature code. Proposed as a form of implied lectotype; under ICN a lectotype must be designated explicitly."@en ;
     skos:definition          """The one element of the original material retained in a taxon by an author who excluded all other syntypes in a single publication."""@en ;
-    dcterms:provenance       "Sources: Petersen n.d.."@en ;
+    skos:scopeNote           "Not defined in any nomenclature code. Proposed as a form of implied lectotype; under ICN a lectotype must be designated explicitly."@en ;
+    dcterms:provenance       "Sources: Petersen n.d."@en ;
     skos:editorialNote       "Nomenclatural validity: Not valid (Non-standard - curatorial or literature usage). Assessed against ICZN 4th ed. (1999) and ICN Madrid Code (2025)."@en ;
     vann:usageNote           "Not a valid type status and has no valid equivalent. Do not use as a type status value."@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/type-status> ;
     reg:status               <https://linked.data.gov.au/def/reg-statuses/deprecated> ;
-    skos:topConceptOf        <https://kos.geospecimens.org/def/type-status> ;
     skos:notation            "schizotype" ;
 .
 
 <https://kos.geospecimens.org/def/type-status/secondary-type>
     a                        skos:Concept ;
     skos:prefLabel           "Secondary type"@en ;
-    skos:scopeNote           "Not defined in any nomenclature code."@en ;
     skos:altLabel            "Secondarytype"@en ;
     skos:definition          """A specimen referred to, described, measured or figured in the original publication (or a lectotype/neotype designation) that is not a primary type."""@en ;
+    skos:scopeNote           "Not defined in any nomenclature code."@en ;
     dcterms:provenance       "Sources: GBIF 2015; GBIF 2024."@en ;
     skos:editorialNote       "Nomenclatural validity: Not valid (Non-standard - curatorial or literature usage). Assessed against ICZN 4th ed. (1999) and ICN Madrid Code (2025)."@en ;
     vann:usageNote           "Not a valid type status and has no valid equivalent. Do not use as a type status value."@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/type-status> ;
     reg:status               <https://linked.data.gov.au/def/reg-statuses/deprecated> ;
-    skos:topConceptOf        <https://kos.geospecimens.org/def/type-status> ;
     skos:notation            "secondaryType" ;
     skos:exactMatch          <http://rs.gbif.org/vocabulary/gbif/type_status/secondarytype> ;
 .
@@ -1058,29 +1035,28 @@
 <https://kos.geospecimens.org/def/type-status/standard-specimen>
     a                        skos:Concept ;
     skos:prefLabel           "Standard specimen"@en ;
-    skos:scopeNote           "Not defined in any nomenclature code."@en ;
     skos:definition          """Former synonym of Neotype."""@en ;
+    skos:scopeNote           "Not defined in any nomenclature code."@en ;
     dcterms:provenance       "Sources: Petersen n.d.; GBIF 2015."@en ;
     skos:editorialNote       "Nomenclatural validity: Not valid (Non-standard - curatorial or literature usage). Assessed against ICZN 4th ed. (1999) and ICN Madrid Code (2025)."@en ;
     vann:usageNote           "Not a valid type status. Record as Neotype instead."@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/type-status> ;
     reg:status               <https://linked.data.gov.au/def/reg-statuses/superseded> ;
-    skos:topConceptOf        <https://kos.geospecimens.org/def/type-status> ;
+    dcterms:isReplacedBy     <https://kos.geospecimens.org/def/type-status/neotype> ;
     skos:notation            "standardSpecimen" ;
 .
 
 <https://kos.geospecimens.org/def/type-status/supplementary-type>
     a                        skos:Concept ;
     skos:prefLabel           "Supplementary type"@en ;
-    skos:scopeNote           "Not defined in any nomenclature code."@en ;
     skos:altLabel            "Supplementarytype"@en ;
     skos:definition          """A specimen referred to, described, measured or figured in a revision of a previously described taxon."""@en ;
+    skos:scopeNote           "Not defined in any nomenclature code."@en ;
     dcterms:provenance       "Sources: GBIF 2015; GBIF 2024."@en ;
     skos:editorialNote       "Nomenclatural validity: Not valid (Non-standard - curatorial or literature usage). Assessed against ICZN 4th ed. (1999) and ICN Madrid Code (2025)."@en ;
     vann:usageNote           "Not a valid type status and has no valid equivalent. Do not use as a type status value."@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/type-status> ;
     reg:status               <https://linked.data.gov.au/def/reg-statuses/deprecated> ;
-    skos:topConceptOf        <https://kos.geospecimens.org/def/type-status> ;
     skos:notation            "supplementaryType" ;
     skos:exactMatch          <http://rs.gbif.org/vocabulary/gbif/type_status/supplementarytype> ;
 .
@@ -1088,189 +1064,184 @@
 <https://kos.geospecimens.org/def/type-status/sustaining-specimen>
     a                        skos:Concept ;
     skos:prefLabel           "Sustaining specimen"@en ;
-    skos:scopeNote           "Not defined in any nomenclature code. See Auxiliary type."@en ;
     skos:definition          """Synonym of Auxiliary type."""@en ;
-    dcterms:provenance       "Sources: Petersen n.d.."@en ;
+    skos:scopeNote           "Not defined in any nomenclature code. See Auxiliary type."@en ;
+    dcterms:provenance       "Sources: Petersen n.d."@en ;
     skos:editorialNote       "Nomenclatural validity: Not valid (Non-standard - curatorial or literature usage). Assessed against ICZN 4th ed. (1999) and ICN Madrid Code (2025)."@en ;
     vann:usageNote           "Not a valid type status and has no valid equivalent. Do not use as a type status value."@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/type-status> ;
     reg:status               <https://linked.data.gov.au/def/reg-statuses/deprecated> ;
-    skos:topConceptOf        <https://kos.geospecimens.org/def/type-status> ;
     skos:notation            "sustainingSpecimen" ;
 .
 
 <https://kos.geospecimens.org/def/type-status/synonymotype>
     a                        skos:Concept ;
     skos:prefLabel           "Synonymotype"@en ;
-    skos:scopeNote           "Not defined in any nomenclature code."@en ;
     skos:definition          """An element of another taxon cited by the originating author as identical with the newly established taxon."""@en ;
-    dcterms:provenance       "Sources: Petersen n.d.."@en ;
+    skos:scopeNote           "Not defined in any nomenclature code."@en ;
+    dcterms:provenance       "Sources: Petersen n.d."@en ;
     skos:editorialNote       "Nomenclatural validity: Not valid (Non-standard - curatorial or literature usage). Assessed against ICZN 4th ed. (1999) and ICN Madrid Code (2025)."@en ;
     vann:usageNote           "Not a valid type status and has no valid equivalent. Do not use as a type status value."@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/type-status> ;
     reg:status               <https://linked.data.gov.au/def/reg-statuses/deprecated> ;
-    skos:topConceptOf        <https://kos.geospecimens.org/def/type-status> ;
     skos:notation            "synonymotype" ;
 .
 
 <https://kos.geospecimens.org/def/type-status/typotype>
     a                        skos:Concept ;
     skos:prefLabel           "Typotype"@en ;
-    skos:scopeNote           "Not defined in any nomenclature code."@en ;
     skos:definition          """The specimen(s) on which a description or illustration that serves as a type was based."""@en ;
-    dcterms:provenance       "Sources: Petersen n.d.."@en ;
+    skos:scopeNote           "Not defined in any nomenclature code."@en ;
+    dcterms:provenance       "Sources: Petersen n.d."@en ;
     skos:editorialNote       "Nomenclatural validity: Not valid (Non-standard - curatorial or literature usage). Assessed against ICZN 4th ed. (1999) and ICN Madrid Code (2025)."@en ;
     vann:usageNote           "Not a valid type status and has no valid equivalent. Do not use as a type status value."@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/type-status> ;
     reg:status               <https://linked.data.gov.au/def/reg-statuses/deprecated> ;
-    skos:topConceptOf        <https://kos.geospecimens.org/def/type-status> ;
     skos:notation            "typotype" ;
 .
 
 <https://kos.geospecimens.org/def/type-status/agrotype>
     a                        skos:Concept ;
     skos:prefLabel           "Agrotype"@en ;
-    skos:scopeNote           "Not a nomenclatural type term; exclude from type status data. Cultivated plant classification."@en ;
     skos:altLabel            "Conculta"@en ;
     skos:definition          """A group of cultivars related by morphological or other characters."""@en ;
-    dcterms:provenance       "Sources: Petersen n.d.."@en ;
+    skos:scopeNote           "Not a nomenclatural type term; exclude from type status data. Cultivated plant classification."@en ;
+    dcterms:provenance       "Sources: Petersen n.d."@en ;
     skos:editorialNote       "Nomenclatural validity: Not valid (Not a type status term). Assessed against ICZN 4th ed. (1999) and ICN Madrid Code (2025)."@en ;
     vann:usageNote           "Not a nomenclatural type term. Do not use as a type status value."@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/type-status> ;
     reg:status               <https://linked.data.gov.au/def/reg-statuses/invalid> ;
-    skos:topConceptOf        <https://kos.geospecimens.org/def/type-status> ;
     skos:notation            "agrotype" ;
 .
 
 <https://kos.geospecimens.org/def/type-status/biotype>
     a                        skos:Concept ;
     skos:prefLabel           "Biotype"@en ;
-    skos:scopeNote           "Not a nomenclatural type term; exclude from type status data."@en ;
     skos:definition          """A genotypic race."""@en ;
-    dcterms:provenance       "Sources: Petersen n.d.."@en ;
+    skos:scopeNote           "Not a nomenclatural type term; exclude from type status data."@en ;
+    dcterms:provenance       "Sources: Petersen n.d."@en ;
     skos:editorialNote       "Nomenclatural validity: Not valid (Not a type status term). Assessed against ICZN 4th ed. (1999) and ICN Madrid Code (2025)."@en ;
     vann:usageNote           "Not a nomenclatural type term. Do not use as a type status value."@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/type-status> ;
     reg:status               <https://linked.data.gov.au/def/reg-statuses/invalid> ;
-    skos:topConceptOf        <https://kos.geospecimens.org/def/type-status> ;
     skos:notation            "biotype" ;
 .
 
 <https://kos.geospecimens.org/def/type-status/chemotype>
     a                        skos:Concept ;
     skos:prefLabel           "Chemotype"@en ;
-    skos:scopeNote           "Not a nomenclatural type term; exclude from type status data."@en ;
     skos:definition          """A chemically distinct portion of morphologically indistinguishable populations."""@en ;
-    dcterms:provenance       "Sources: Petersen n.d.."@en ;
+    skos:scopeNote           "Not a nomenclatural type term; exclude from type status data."@en ;
+    dcterms:provenance       "Sources: Petersen n.d."@en ;
     skos:editorialNote       "Nomenclatural validity: Not valid (Not a type status term). Assessed against ICZN 4th ed. (1999) and ICN Madrid Code (2025)."@en ;
     vann:usageNote           "Not a nomenclatural type term. Do not use as a type status value."@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/type-status> ;
     reg:status               <https://linked.data.gov.au/def/reg-statuses/invalid> ;
-    skos:topConceptOf        <https://kos.geospecimens.org/def/type-status> ;
     skos:notation            "chemotype" ;
 .
 
 <https://kos.geospecimens.org/def/type-status/cytotype>
     a                        skos:Concept ;
     skos:prefLabel           "Cytotype"@en ;
-    skos:scopeNote           "Not a nomenclatural type term; exclude from type status data."@en ;
     skos:definition          """A form differing in cytological features (e.g. chromosome number); also used for a type portion prepared to show cytological features."""@en ;
-    dcterms:provenance       "Sources: Petersen n.d.."@en ;
+    skos:scopeNote           "Not a nomenclatural type term; exclude from type status data."@en ;
+    dcterms:provenance       "Sources: Petersen n.d."@en ;
     skos:editorialNote       "Nomenclatural validity: Not valid (Not a type status term). Assessed against ICZN 4th ed. (1999) and ICN Madrid Code (2025)."@en ;
     vann:usageNote           "Not a nomenclatural type term. Do not use as a type status value."@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/type-status> ;
     reg:status               <https://linked.data.gov.au/def/reg-statuses/invalid> ;
-    skos:topConceptOf        <https://kos.geospecimens.org/def/type-status> ;
     skos:notation            "cytotype" ;
 .
 
 <https://kos.geospecimens.org/def/type-status/ecotype>
     a                        skos:Concept ;
     skos:prefLabel           "Ecotype"@en ;
-    skos:scopeNote           "Not a nomenclatural type term; exclude from type status data."@en ;
     skos:definition          """A strain or race produced by environmental variation."""@en ;
-    dcterms:provenance       "Sources: Petersen n.d.."@en ;
+    skos:scopeNote           "Not a nomenclatural type term; exclude from type status data."@en ;
+    dcterms:provenance       "Sources: Petersen n.d."@en ;
     skos:editorialNote       "Nomenclatural validity: Not valid (Not a type status term). Assessed against ICZN 4th ed. (1999) and ICN Madrid Code (2025)."@en ;
     vann:usageNote           "Not a nomenclatural type term. Do not use as a type status value."@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/type-status> ;
     reg:status               <https://linked.data.gov.au/def/reg-statuses/invalid> ;
-    skos:topConceptOf        <https://kos.geospecimens.org/def/type-status> ;
     skos:notation            "ecotype" ;
 .
 
 <https://kos.geospecimens.org/def/type-status/monotype>
     a                        skos:Concept ;
     skos:prefLabel           "Monotype"@en ;
-    skos:scopeNote           "Not a nomenclatural type term; exclude from type status data. Not to be confused with ICZN type fixation by monotypy (Art. 68.3)."@en ;
     skos:definition          """A taxon with only one immediately subordinate taxon (e.g. a genus with one species)."""@en ;
-    dcterms:provenance       "Sources: Petersen n.d.."@en ;
+    skos:scopeNote           "Not a nomenclatural type term; exclude from type status data. Not to be confused with ICZN type fixation by monotypy (Art. 68.3)."@en ;
+    dcterms:provenance       "Sources: Petersen n.d."@en ;
     skos:editorialNote       "Nomenclatural validity: Not valid (Not a type status term). Assessed against ICZN 4th ed. (1999) and ICN Madrid Code (2025)."@en ;
     vann:usageNote           "Not a nomenclatural type term. Do not use as a type status value."@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/type-status> ;
     reg:status               <https://linked.data.gov.au/def/reg-statuses/invalid> ;
-    skos:topConceptOf        <https://kos.geospecimens.org/def/type-status> ;
     skos:notation            "monotype" ;
 .
 
 <https://kos.geospecimens.org/def/type-status/morphotype>
     a                        skos:Concept ;
     skos:prefLabel           "Morphotype"@en ;
-    skos:scopeNote           "Not a nomenclatural type term; exclude from type status data."@en ;
     skos:definition          """A morphologically distinguishable portion of a population of a single taxon."""@en ;
-    dcterms:provenance       "Sources: Petersen n.d.."@en ;
+    skos:scopeNote           "Not a nomenclatural type term; exclude from type status data."@en ;
+    dcterms:provenance       "Sources: Petersen n.d."@en ;
     skos:editorialNote       "Nomenclatural validity: Not valid (Not a type status term). Assessed against ICZN 4th ed. (1999) and ICN Madrid Code (2025)."@en ;
     vann:usageNote           "Not a nomenclatural type term. Do not use as a type status value."@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/type-status> ;
     reg:status               <https://linked.data.gov.au/def/reg-statuses/invalid> ;
-    skos:topConceptOf        <https://kos.geospecimens.org/def/type-status> ;
     skos:notation            "morphotype" ;
 .
 
 <https://kos.geospecimens.org/def/type-status/pathotype>
     a                        skos:Concept ;
     skos:prefLabel           "Pathotype"@en ;
-    skos:scopeNote           "Not a nomenclatural type term; exclude from type status data."@en ;
     skos:definition          """A pathologically differentiated race (e.g. of fungi)."""@en ;
-    dcterms:provenance       "Sources: Petersen n.d.."@en ;
+    skos:scopeNote           "Not a nomenclatural type term; exclude from type status data."@en ;
+    dcterms:provenance       "Sources: Petersen n.d."@en ;
     skos:editorialNote       "Nomenclatural validity: Not valid (Not a type status term). Assessed against ICZN 4th ed. (1999) and ICN Madrid Code (2025)."@en ;
     vann:usageNote           "Not a nomenclatural type term. Do not use as a type status value."@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/type-status> ;
     reg:status               <https://linked.data.gov.au/def/reg-statuses/invalid> ;
-    skos:topConceptOf        <https://kos.geospecimens.org/def/type-status> ;
     skos:notation            "pathotype" ;
 .
 
 <https://kos.geospecimens.org/def/type-status/physiotype>
     a                        skos:Concept ;
     skos:prefLabel           "Physiotype"@en ;
-    skos:scopeNote           "Not a nomenclatural type term; exclude from type status data."@en ;
     skos:definition          """A physiologically differentiated race (e.g. of fungi)."""@en ;
-    dcterms:provenance       "Sources: Petersen n.d.."@en ;
+    skos:scopeNote           "Not a nomenclatural type term; exclude from type status data."@en ;
+    dcterms:provenance       "Sources: Petersen n.d."@en ;
     skos:editorialNote       "Nomenclatural validity: Not valid (Not a type status term). Assessed against ICZN 4th ed. (1999) and ICN Madrid Code (2025)."@en ;
     vann:usageNote           "Not a nomenclatural type term. Do not use as a type status value."@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/type-status> ;
     reg:status               <https://linked.data.gov.au/def/reg-statuses/invalid> ;
-    skos:topConceptOf        <https://kos.geospecimens.org/def/type-status> ;
     skos:notation            "physiotype" ;
 .
 
 <https://kos.geospecimens.org/def/type-status/sortotype>
     a                        skos:Concept ;
     skos:prefLabel           "Sortotype"@en ;
-    skos:scopeNote           "Not a nomenclatural type term; exclude from type status data."@en ;
     skos:definition          """Synonym of Agrotype."""@en ;
-    dcterms:provenance       "Sources: Petersen n.d.."@en ;
+    skos:scopeNote           "Not a nomenclatural type term; exclude from type status data."@en ;
+    dcterms:provenance       "Sources: Petersen n.d."@en ;
     skos:editorialNote       "Nomenclatural validity: Not valid (Not a type status term). Assessed against ICZN 4th ed. (1999) and ICN Madrid Code (2025)."@en ;
     vann:usageNote           "Not a nomenclatural type term. Do not use as a type status value."@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/type-status> ;
     reg:status               <https://linked.data.gov.au/def/reg-statuses/invalid> ;
-    skos:topConceptOf        <https://kos.geospecimens.org/def/type-status> ;
     skos:notation            "sortotype" ;
 .
 
 # ============================================================================
 # Agents (from Agents.xlsx)
 # ============================================================================
+
+<https://kos.geospecimens.org/org/geospecimens>
+    a schema:Organization ;
+    schema:name "geospecimens.org" ;
+    schema:url "https://kos.geospecimens.org/"^^xsd:anyURI ;
+    schema:homepage "https://kos.geospecimens.org/"^^xsd:anyURI ;
+    rdfs:comment "Publisher of the KOS Geospecimens Platform vocabularies; matches the foaf:Agent used by build_xkos_ap_no.py for the meteorite classification."@en ;
+.
 
 <https://kos.geospecimens.org/org/ben-norton>
     a schema:Person ;

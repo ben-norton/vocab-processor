@@ -1,10 +1,11 @@
 # Knowledge Organization System Resources Metadata Vocabulary — SKOS ConceptScheme
 # Generated from KOSMetadataVocabulary.xlsx
 # Source sheets used: Concept Scheme, Concepts, Namespaces
-# Agents: 1 mapped to this scheme in Agents.xlsx, 4 described below
-# Generated: 2026-10-29
+# Agents: 2 mapped to this scheme in Agents.xlsx, 5 described below
+# Generated: 2026-12-07
 
 # Standard prefixes
+@prefix bartoc:      <http://bartoc.org/> .
 @prefix dcat:        <http://www.w3.org/ns/dcat#> .
 @prefix dcterms:     <http://purl.org/dc/terms/> .
 @prefix isoroles:    <http://def.isotc211.org/iso19115-1/2014/CitationAndResponsiblePartyInformation/code/CI_RoleCode/> .
@@ -30,23 +31,37 @@
 <https://kos.geospecimens.org/def/kos-meta>
     a                        skos:ConceptScheme ;
     dcterms:title            "Knowledge Organization System Resources Metadata Vocabulary"@en ;
-    dcterms:description      """A metadata concept scheme for describing knowledge organization system resources published via the KOS Geospecimens Platform and Registry"""@en ;
-    dcterms:publisher        <https://kos.geospecimens.org/org/ben-norton> ;
+    dcterms:description      """A metadata concept scheme for describing knowledge organization system resources published via the KOS Geospecimens Platform and Registry."""@en ;
+    dcterms:publisher        <https://kos.geospecimens.org/org/geospecimens> ;
     dcterms:creator          <https://kos.geospecimens.org/org/ben-norton> ;
+    dcterms:provenance       "Created by Ben Norton for the KOS Geospecimens Platform to supply annotation properties that are needed to describe the platform's knowledge organization system resources and that are not available in the vocabularies otherwise used for annotation, such as SKOS and Dublin Core Terms."@en ;
     dcterms:created          "2026-09-11"^^xsd:date ;
-    dcterms:modified         "2026-09-11"^^xsd:date ;
-    dcat:version             "2026-09-11" ;
-    skos:scopeNote           "Terms apply to KOS resources such as glossaries and concept schemes"@en ;
-    vann:usageNote           "The terms in this vocabulary are intended to supplement the annotation scheme constructed from existing vocabularies such as skos and dcterms"@en ;
-    schema:citation          "Norton B (2026) Knowledge Organization System Resource Metadata Vocabulary (pending)"@en ;
+    dcterms:modified         "2026-12-07"^^xsd:date ;
+    dcat:version             "2026-12-07" ;
+    skos:scopeNote           "Terms apply to KOS resources such as glossaries and concept schemes."@en ;
+    vann:usageNote           "The terms in this vocabulary are intended to supplement the annotation scheme constructed from existing vocabularies such as SKOS and Dublin Core Terms."@en ;
+    skos:changeNote          "Registry status of the concept scheme changed to accepted on 2026-12-07. Concepts with status deprecated, superseded or invalid are unchanged. On 2026-12-07: publisher corrected to Ben Norton; provenance and keywords added. Publisher changed to geospecimens.org on 2026-12-07. On 2026-12-07 the KOS type was republished as bartoc:kos-type (previously dcterms:type), the Meta and Namespaces sheets were brought up to date, and minor text corrections were made."@en ;
+    dcat:keyword             "Knowledge Organization System"@en ,
+                             "KOS"@en ,
+                             "Metadata"@en ,
+                             "Annotation Properties"@en ,
+                             "Concept Scheme"@en ,
+                             "Glossary"@en ;
+    schema:citation          "Norton B (2026) Knowledge Organization System Resources Metadata Vocabulary (pending)."@en ;
     schema:license           <https://creativecommons.org/licenses/by/4.0/> ;
     reg:derivationMode       <https://linked.data.gov.au/def/vocdermods/none> ;
-    reg:status               <https://linked.data.gov.au/def/reg-statuses/submitted> ;
+    reg:status               <https://linked.data.gov.au/def/reg-statuses/accepted> ;
+    bartoc:kos-type          <http://w3id.org/nkos/nkostype#terminology> ;
     skos:hasTopConcept       <https://kos.geospecimens.org/def/kos-meta/is-material-aggregate> ;
     prov:qualifiedAttribution [
         a                prov:Attribution ;
+        prov:agent       <https://kos.geospecimens.org/org/geospecimens> ;
+        dcat:hadRole     isoroles:publisher ;
+    ] ;
+    prov:qualifiedAttribution [
+        a                prov:Attribution ;
         prov:agent       <https://kos.geospecimens.org/org/ben-norton> ;
-        dcat:hadRole     isoroles:publisher , isoroles:author , isoroles:custodian ;
+        dcat:hadRole     isoroles:author , isoroles:custodian ;
     ] ;
 .
 
@@ -60,7 +75,7 @@
     skos:altLabel            "Is Aggregate"@en ,
                              "Is Compound Material"@en ;
     skos:definition          """An indication of whether the materials denoted by a material category are composed of constituent materials belonging to one or more other material categories."""@en ;
-    vann:usageNote           "The property applies to the material category, not to individual specimens. Recommended values are true and false (xsd:boolean). A value of true asserts compositional aggregation only — it does not identify which categories the constituents belong to, and it is distinct from hierarchical (broader/narrower) relationships between categories within the scheme."@en ;
+    vann:usageNote           "The property applies to the material category, not to individual specimens. Recommended values are true and false (xsd:boolean). A value of true asserts compositional aggregation only; it does not identify which categories the constituents belong to, and it is distinct from hierarchical (broader/narrower) relationships between categories within the scheme."@en ;
     skos:inScheme            <https://kos.geospecimens.org/def/kos-meta> ;
     reg:status               <https://linked.data.gov.au/def/reg-statuses/accepted> ;
     skos:topConceptOf        <https://kos.geospecimens.org/def/kos-meta> ;
@@ -70,6 +85,14 @@
 # ============================================================================
 # Agents (from Agents.xlsx)
 # ============================================================================
+
+<https://kos.geospecimens.org/org/geospecimens>
+    a schema:Organization ;
+    schema:name "geospecimens.org" ;
+    schema:url "https://kos.geospecimens.org/"^^xsd:anyURI ;
+    schema:homepage "https://kos.geospecimens.org/"^^xsd:anyURI ;
+    rdfs:comment "Publisher of the KOS Geospecimens Platform vocabularies; matches the foaf:Agent used by build_xkos_ap_no.py for the meteorite classification."@en ;
+.
 
 <https://kos.geospecimens.org/org/ben-norton>
     a schema:Person ;

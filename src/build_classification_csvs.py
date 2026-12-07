@@ -35,6 +35,9 @@ from pathlib import Path
 
 from openpyxl import load_workbook
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from validation_report import FileResult, relpath, write_report  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[1]
 SYSTEMS_DIR = ROOT / "sources" / "classification-systems"
 SKIP_SHEETS = {"readme"}
@@ -128,12 +131,17 @@ def closure(rows: list[dict[str, str]]) -> list[dict[str, str]]:
     return out
 
 
-def build(system_dir: Path) -> int:
+def build(system_dir: Path) -> FileResult:
+    """Check and write one classification system; findings go in the result."""
+    result = FileResult(system_dir.name)
     books = [p for p in system_dir.glob("*.xlsx") if not p.name.startswith("~$")]
     if len(books) != 1:
-        print(f"ERROR: expected one .xlsx in {system_dir}, found {[p.name for p in books]}", file=sys.stderr)
-        return 1
+        msg = f"expected one .xlsx in {system_dir}, found {[p.name for p in books]}"
+        print("ERROR: " + msg, file=sys.stderr)
+        result.errors.append(msg)
+        return result
     book = books[0]
+    result.name = relpath(book)
     wb = load_workbook(book, data_only=True, read_only=True)
     sheets = {ws.title: read_sheet(ws) for ws in wb.worksheets if ws.title.lower() not in SKIP_SHEETS}
     wb.close()
@@ -143,24 +151,30 @@ def build(system_dir: Path) -> int:
         print(f"{book.name}: {len(errors)} error(s); no CSVs written", file=sys.stderr)
         for e in errors:
             print("  " + e, file=sys.stderr)
-        return 1
+        result.errors.extend(errors)
+        return result
 
     print(f"{book.relative_to(ROOT)}")
     for name, (header, rows) in sheets.items():
         write_csv(system_dir / f"{name}.csv", header, rows)
         print(f"  wrote {name}.csv  ({len(rows)} rows)")
+        if {"id", "parent_id"} <= set(header):
+            result.notes.append(f"{name}: {len(rows)} rows; ids unique, parent chain, depth and "
+                                "materialized_path verified")
         if name.endswith("_classification") and {"id", "parent_id"} <= set(header):
             stem = name[: -len("_classification")]
             pairs = closure(rows)
             write_csv(system_dir / f"{stem}_closure.csv", ["ancestor_id", "descendant_id", "depth"], pairs)
             print(f"  wrote {stem}_closure.csv  ({len(pairs)} rows, derived)")
-    return 0
+    return result
 
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("system", nargs="?", help="folder name under sources/classification-systems/")
     ap.add_argument("--all", action="store_true", help="build every classification system")
+    ap.add_argument("--no-report", action="store_true",
+                    help="do not write a summary report to docs/validation_results/")
     args = ap.parse_args()
     if args.all:
         dirs = sorted(p for p in SYSTEMS_DIR.iterdir() if p.is_dir())
@@ -170,7 +184,13 @@ def main() -> None:
             ap.error(f"no such folder: {dirs[0]}")
     else:
         ap.error("give a system folder name or --all")
-    sys.exit(max((build(d) for d in dirs), default=0))
+    results = [build(d) for d in dirs]
+    if not args.no_report:
+        report = write_report("build_classification_csvs",
+                              "Classification integrity checks (build_classification_csvs.py)",
+                              results, scope=", ".join(d.name for d in dirs))
+        print(f"Report: {relpath(report)}")
+    sys.exit(1 if any(r.errors for r in results) else 0)
 
 
 if __name__ == "__main__":

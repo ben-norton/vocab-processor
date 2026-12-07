@@ -43,7 +43,7 @@ python src/xlsx-to-ttl.py                 # all workbooks → data/vocabs/*.ttl
 python src/build_agents_ttl.py            # Agents.xlsx  → data/vocabs/agents.ttl
 python src/build_mappings_ttl.py          # *-mappings.ttl for workbooks w/ a Mappings sheet
 python src/build_sssom_ttl.py             # *_sssom_mappings.ttl for workbooks w/ an SSSOM sheet
-python src/validate-ttl.py                # 8-point SKOS check on data/vocabs/*.ttl
+python src/validate-ttl.py                # 15-group SKOS check on data/vocabs/*.ttl
 python src/publish_to_vocab_publisher.py  # mirror data/ → vocab-publisher/data
 ```
 
@@ -51,11 +51,11 @@ python src/publish_to_vocab_publisher.py  # mirror data/ → vocab-publisher/dat
 
 | # | Command | Input → Output |
 |---|---------|----------------|
-| 1 | `python src/xlsx-to-ttl.py [VOCAB]` | `sources/xlsx/*.xlsx` → `data/vocabs/{slug}.ttl` |
+| 1 | `python src/xlsx-to-ttl.py [VOCAB]` | `sources/xlsx/*.xlsx` → `data/vocabs/{slug}.ttl` (workbook checks; exit 1 on any error) |
 | 2 | `python src/build_agents_ttl.py [--init-map]` | `sources/xlsx/Agents.xlsx` → `data/vocabs/agents.ttl` |
 | 3 | `python src/build_mappings_ttl.py` | workbooks with a `Mappings` sheet → `data/vocabs/{slug}-mappings.ttl` |
 | 3b | `python src/build_sssom_ttl.py [VOCAB ...]` | workbooks with an `SSSOM` sheet → `data/vocabs/{slug}_sssom_mappings.ttl` (SSSOM RDF) |
-| 4 | `python src/validate-ttl.py [path ...]` | validates `data/vocabs/*.ttl` (exit 1 on any error) |
+| 4 | `python src/validate-ttl.py [path ...]` | validates `data/vocabs/*.ttl` (exit 1 on any error; report in `docs/validation_results/`) |
 | 5 | `python src/publish_to_vocab_publisher.py [--dry-run] [--target DIR]` | `data/` → `vocab-publisher/data` |
 
 Notes:
@@ -172,7 +172,7 @@ python src/publish_to_vocab_publisher.py              # data/ → vocab-publishe
 | 1 | Edit `sources/classification-systems/<system>/*.xlsx` | — |
 | 2 | `python src/build_classification_csvs.py <system>\|--all` | every sheet except `README` → `<sheet name>.csv`, plus the derived `<stem>_closure.csv` |
 | 3 | `python src/build_xkos_ap_no.py` | meteorite CSVs → `data/vocabs/meteorite-classification.ttl` (+ a copy next to the CSVs) |
-| 4 | `python src/validate-ttl.py data/vocabs/<scheme>.ttl` | the same 8 checks as vocabularies |
+| 4 | `python src/validate-ttl.py data/vocabs/<scheme>.ttl` | the same checks as vocabularies |
 | 5 | `python src/publish_to_vocab_publisher.py` | as for vocabularies |
 
 ### Meteorite workbook sheets (`meteorite-classification.xlsx`)
@@ -197,19 +197,26 @@ Notes:
 
 ---
 
-## 4. Validation — the 8 checks (`validate-ttl.py`)
+## 4. Validation — the 15 check groups (`validate-ttl.py`)
 
 Runs on `data/vocabs/*.ttl` by default, except `agents.ttl` and `*-mappings.ttl` (no ConceptScheme), or on any path(s) you pass. **Errors fail
-the run (exit 1); warnings don't.**
+the run (exit 1); warnings don't.** A summary report goes to `docs/validation_results/validate-ttl-<timestamp>.md`. Files under a `glossaries` folder use the `glossary` profile (rules marked † become warnings). Full rule table: `docs/specifications/vocabulary-validation.md`.
 
 1. **Turtle syntax** — parses under `rdflib`
-2. **ConceptScheme** — at least one `skos:ConceptScheme`. With several (e.g. a classification plus its rank scheme), the one with the most concepts is primary, and checks 3 and 6–8 run per scheme over its own concepts.
+2. **ConceptScheme** — at least one `skos:ConceptScheme`. With several (e.g. a classification plus its rank scheme), the one with the most concepts is primary, and the per-scheme checks run over its own concepts.
 3. **Scheme props** — `dcterms:title`, `dcterms:description`, `dcterms:created`, `dcterms:modified`, `dcterms:publisher`, `dcterms:creator`, `reg:status`
-4. **Concept props** — every `skos:Concept` has `skos:prefLabel`, `skos:definition`, `skos:inScheme`, `reg:status`
+4. **Concept props** — every `skos:Concept` has `skos:prefLabel`, `skos:definition`, `skos:inScheme`, `reg:status`, `skos:notation`
 5. **inScheme** — each concept's `skos:inScheme` points at a scheme declared in the file
-6. **Top concepts** — `hasTopConcept` / `topConceptOf` are bidirectionally consistent
-7. **IRI prefix** — concept IRIs share the scheme's base (http/https mismatch → warning)
-8. **Duplicate labels** — no two concepts share a `prefLabel` in the same language
+6. **Top concepts** — `hasTopConcept` / `topConceptOf` are bidirectionally consistent (error)
+7. **IRI prefix** — concept IRIs share the scheme's base (warning)
+8. **Labels** — no two concepts share a `prefLabel` in the same language; no `altLabel` equals a `prefLabel`
+9. **Dates** — `YYYY-MM-DD` text; created ≤ modified; version = modified†; no concept modified after the scheme†
+10. **Registry status** — reg-statuses IRIs; an accepted scheme has no submitted/experimental concepts and vice versa
+11. **Supersession** — superseded concepts have `dcterms:isReplacedBy` pointing at a current concept in the file
+12. **Hierarchy** — broader/narrower/related targets exist; no top concept with a broader; no orphan current concept; no cycles
+13. **Text** — definitions are complete sentences†; language tags; no stray whitespace; no text repeated across scheme notes; no concept count in the description; no `http://kos.geospecimens.org`
+14. **Scheme conventions** — no scheme `prefLabel`/`definition`†; `bartoc:kos-type` present† and no `dcterms:type`; agents are described IRIs†; derivation mode agrees with `prov:wasDerivedFrom`; citation names the title (warning)
+15. **Duplicate blocks** — no subject declared twice in the Turtle text
 
 ```bash
 python src/validate-ttl.py                          # data/vocabs/*.ttl (minus agents / mappings)

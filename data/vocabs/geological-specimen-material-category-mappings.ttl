@@ -1,6 +1,6 @@
 # Geological Specimen Material Category — SKOS Mappings
 # Source: GeologicalSpecimenMaterialCategories.xlsx
-# Generated: 2026-10-29
+# Generated: 2026-12-07
 #
 # This file contains only SKOS match triples.
 # The main vocabulary file carries full concept metadata.
@@ -15,7 +15,8 @@
     a                   skos:Concept ;
     skos:prefLabel      "Astromaterial"@en ;
     skos:narrowMatch    <https://kos.geospecimens.org/def/geological-specimen-material-category/meteorite> ,
-                        <https://kos.geospecimens.org/def/geological-specimen-material-category/interstellar-material> .
+                        <https://kos.geospecimens.org/def/geological-specimen-material-category/interstellar-material> ,
+                        <https://kos.geospecimens.org/def/geological-specimen-material-category/planetary-material> .
 
 <https://kos.geospecimens.org/def/geological-specimen-material-category/fossil>
     a                   skos:Concept ;

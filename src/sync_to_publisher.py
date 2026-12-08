@@ -12,7 +12,8 @@ Real environment variables take precedence over the `.env` file.
 Synchronization is strictly one way — data/ (source) overwrites the publisher
 copy (target).  Nothing is ever read back.  Files that exist only in the target
 (manifest.ttl, content/, config/glossaries.json, ...) are left alone unless
-`--delete` is given.
+`--delete` is given.  Vocabularies listed in unpublished-vocabs.json are never
+copied (asking for one explicitly with --vocab is an error).
 
 Usage:
     python src/sync_to_publisher.py                      # whole data/ tree
@@ -28,6 +29,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import shutil
 import sys
@@ -39,6 +41,30 @@ ENV_FILE = ROOT / ".env"
 
 ENV_REPO_KEY = "VOCAB_PUBLISHER_PATH"
 ENV_DATA_KEY = "VOCAB_PUBLISHER_DATA_DIR"
+
+
+# ---------------------------------------------------------------------------
+# Vocabularies withheld from publication (unpublished-vocabs.json)
+# ---------------------------------------------------------------------------
+
+UNPUBLISHED_FILE = ROOT / "unpublished-vocabs.json"
+
+
+def load_unpublished() -> list[str]:
+    """Vocabulary ids listed in unpublished-vocabs.json (empty if absent)."""
+    if not UNPUBLISHED_FILE.is_file():
+        return []
+    with UNPUBLISHED_FILE.open(encoding="utf-8") as fh:
+        return list(json.load(fh).get("unpublished", []))
+
+
+def is_unpublished(rel: Path, unpublished: list[str]) -> bool:
+    """True for data/vocabs/{id}.ttl and its {id}-*.ttl / {id}_*.ttl companions."""
+    if len(rel.parts) != 2 or rel.parts[0] != "vocabs" or rel.suffix != ".ttl":
+        return False
+    stem = rel.stem
+    return any(stem == vid or stem.startswith(vid + "-") or stem.startswith(vid + "_")
+               for vid in unpublished)
 
 
 # ── .env handling ──────────────────────────────────────────────────────
@@ -124,12 +150,21 @@ def resolve_scope(args: argparse.Namespace) -> Path:
 
 
 def source_files(scope: Path) -> list[Path]:
-    """Files to copy, as paths relative to data/."""
+    """Files to copy, as paths relative to data/ (withheld vocabularies dropped)."""
+    unpublished = load_unpublished()
     if scope.is_file():
-        return [scope.relative_to(SRC_DIR)]
-    return sorted(
-        p.relative_to(SRC_DIR) for p in scope.rglob("*") if p.is_file()
-    )
+        rel = scope.relative_to(SRC_DIR)
+        if is_unpublished(rel, unpublished):
+            print(f"ERROR: {rel} is withheld from publication by {UNPUBLISHED_FILE.name}",
+                  file=sys.stderr)
+            sys.exit(1)
+        return [rel]
+    rels = sorted(p.relative_to(SRC_DIR) for p in scope.rglob("*") if p.is_file())
+    kept = [r for r in rels if not is_unpublished(r, unpublished)]
+    for r in rels:
+        if r not in kept:
+            print(f"[skipped]  {r}  (withheld by {UNPUBLISHED_FILE.name})")
+    return kept
 
 
 # ── synchronization ────────────────────────────────────────────────────

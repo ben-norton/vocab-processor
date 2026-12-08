@@ -3,7 +3,9 @@
 Mirrors every file under data/ into the configured target data directory,
 reporting each file as added, updated, or unchanged.  Files that exist only
 in the target (e.g. manifest.ttl, config/glossaries.json, content/, glossaries/)
-are never touched.
+are never touched.  Vocabularies listed in unpublished-vocabs.json (and their
+companion -mappings / _sssom_mappings files) are skipped, so a vocabulary that
+is not ready for publication stays in this repo only.
 
 Safety net around each publish:
   1. Backup  — before anything is overwritten, the whole target data directory
@@ -31,6 +33,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import json
 import shutil
 import subprocess
 import sys
@@ -42,6 +45,30 @@ SRC_DIR    = ROOT / "data"
 DEFAULT_TARGET = Path(r"G:\repos\vocabularies\vocab-publisher\data")
 BACKUP_DIR = ROOT / "temp"
 BACKUP_PREFIX = "publisher-data-backup-"
+
+
+# ---------------------------------------------------------------------------
+# Vocabularies withheld from publication (unpublished-vocabs.json)
+# ---------------------------------------------------------------------------
+
+UNPUBLISHED_FILE = ROOT / "unpublished-vocabs.json"
+
+
+def load_unpublished() -> list[str]:
+    """Vocabulary ids listed in unpublished-vocabs.json (empty if absent)."""
+    if not UNPUBLISHED_FILE.is_file():
+        return []
+    with UNPUBLISHED_FILE.open(encoding="utf-8") as fh:
+        return list(json.load(fh).get("unpublished", []))
+
+
+def is_unpublished(rel: Path, unpublished: list[str]) -> bool:
+    """True for data/vocabs/{id}.ttl and its {id}-*.ttl / {id}_*.ttl companions."""
+    if len(rel.parts) != 2 or rel.parts[0] != "vocabs" or rel.suffix != ".ttl":
+        return False
+    stem = rel.stem
+    return any(stem == vid or stem.startswith(vid + "-") or stem.startswith(vid + "_")
+               for vid in unpublished)
 
 # Run in the publisher project (the target's parent) after copying.
 VERIFY_STEPS = [
@@ -55,13 +82,17 @@ def sync(src: Path, dst: Path, dry_run: bool) -> dict[str, list[Path]]:
 
     Returns a dict with keys 'added', 'updated', 'unchanged'.
     """
-    stats: dict[str, list[Path]] = {"added": [], "updated": [], "unchanged": []}
+    stats: dict[str, list[Path]] = {"added": [], "updated": [], "unchanged": [], "skipped": []}
+    unpublished = load_unpublished()
 
     for src_file in sorted(src.rglob("*")):
         if not src_file.is_file():
             continue
 
         rel      = src_file.relative_to(src)
+        if is_unpublished(rel, unpublished):
+            stats["skipped"].append(rel)
+            continue
         dst_file = dst / rel
 
         if dst_file.exists():
@@ -190,10 +221,12 @@ def cmd_publish(src: Path, dst: Path, dry_run: bool, verify: bool) -> int:
 
     stats = sync(src, dst, dry_run=dry_run) if not dry_run else changed
 
-    tag_label = {"added": "added  ", "updated": "updated", "unchanged": "ok     "}
-    for tag in ("added", "updated", "unchanged"):
+    tag_label = {"added": "added  ", "updated": "updated", "unchanged": "ok     ", "skipped": "skipped"}
+    for tag in ("added", "updated", "unchanged", "skipped"):
         for rel in stats[tag]:
             print(f"[{tag_label[tag]}]  {rel}")
+    if stats["skipped"]:
+        print(f"\n{len(stats['skipped'])} file(s) withheld by {UNPUBLISHED_FILE.name}")
 
     n_added    = len(stats["added"])
     n_updated  = len(stats["updated"])

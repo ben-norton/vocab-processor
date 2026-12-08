@@ -1,0 +1,6 @@
+{
+  "$comment": "Vocabulary ids (file names without .ttl in data/vocabs/) that are not ready for publication. publish_to_vocab_publisher.py and sync_to_publisher.py skip data/vocabs/{id}.ttl and its companion {id}-mappings.ttl / {id}_sssom_mappings.ttl files, so the vocabulary stays in this repo without reaching vocab-publisher. Remove an id here to publish it.",
+  "unpublished": [
+    "type-status"
+  ]
+}

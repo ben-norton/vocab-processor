@@ -61,6 +61,8 @@ Publishing works in four steps:
 
 `sync_to_publisher.py` is an alternative that copies only part of `data/` (a single vocabulary or glossary); it reads the target path from `.env`.
 
+Vocabularies that are not ready for publication are listed in `unpublished-vocabs.json` at the repo root; both publish scripts skip their TTL files (and the companion mappings files), so they remain in this repo only.
+
 ## Current content
 
 | Kind | Identifier | Title | Concepts |

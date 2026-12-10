@@ -6,7 +6,7 @@ The checks run against vocabulary files, from source workbook to published site.
 |---|---|---|---|---|
 | 1 | [Conformance checks](#1-conformance-checks-validate-ttlpy) — `src/validate-ttl.py` | `data/vocabs/*.ttl`, glossary TTLs | Yes, on any error | `docs/validation_results/validate-ttl-*.md` |
 | 2 | [Workbook checks](#2-workbook-checks-xlsx-to-ttlpy) — `src/xlsx-to-ttl.py` | `sources/xlsx/*.xlsx` → generated TTL | Yes, on any error (TTL still written) | `docs/validation_results/xlsx-to-ttl-*.md` |
-| 3 | [Classification integrity](#3-classification-integrity-build_classification_csvspy) — `src/build_classification_csvs.py` | `sources/classification-systems/<system>/*.xlsx` | Yes; nothing is written | `docs/validation_results/build_classification_csvs-*.md` |
+| 3 | [Classification integrity](#3-classification-integrity-build_classification_csvspy) — `src/build_classification_csvs.py`, then [XKOS build checks](#3b-xkos-build-checks-build_xkos_ap_nopy) — `src/build_xkos_ap_no.py` | `sources/classification-systems/<system>/*.xlsx`, then its CSVs | Yes; nothing is written | `docs/validation_results/build_classification_csvs-*.md`, `build_xkos_ap_no-*.md` |
 | 4 | [SSSOM checks](#4-sssom-checks-build_sssom_ttlpy) — `src/build_sssom_ttl.py` | SSSOM sheets → `*_sssom_mappings.ttl` | Yes, on any error (TTL still written) | `docs/validation_results/build_sssom_ttl-*.md` |
 | 5 | [Publication checks](#5-publication-checks-verify-staticjs) — `vocab-publisher/scripts/verify-static.js` | Published resource files | Yes | console |
 
@@ -148,7 +148,29 @@ Applies to every sheet with `id`/`parent_id` columns. Any failure aborts before 
 | Path | `materialized_path` equals the parent-chain ids | Error |
 | Path labels | `path_labels` | Not checked (authored) |
 
-Generated XKOS TTL is then checked with stage 1. The scheme sheet's `kos_type` key supplies the `bartoc:kos-type` that stage 1 requires.
+### 3b. XKOS build checks (`build_xkos_ap_no.py`)
+
+```bash
+python src/build_xkos_ap_no.py <system>|--all
+```
+
+Runs on the CSVs of one system (`meteorites`, `dana`, `strunz`, …) before the Turtle is serialised. An error stops that system (no TTL is written for it, the run exits 1); other systems in an `--all` run still build.
+
+| Check | Rule | Severity |
+|---|---|---|
+| CSV set | `<stem>_classification_scheme.csv`, `<stem>_classification.csv`, `<stem>_ranks.csv` and `<stem>_sources.csv` exist, with their required columns | Error |
+| Scheme keys | Every key in `REQUIRED_META` has a value; every `{key}` reference resolves; `created` / `modified` are `YYYY-MM-DD` | Error |
+| Source reference | `source_reference` is a `cite_key` in `<stem>_sources.csv` | Error |
+| Rank table | `order` runs 1..n without gaps; rank names unique; every rank has a `definition` | Error |
+| Rank values | Every item `rank` is `root` or a rank in `<stem>_ranks.csv` | Error |
+| Root | Exactly one row has an empty `parent_id`, and only that row has rank `root` | Error |
+| Concept slugs | Slugs minted from `name` are unique (they become the concept IRIs) | Error |
+| Rank counts | `concept_count` in the rank table equals the number of rows at that rank | Warning |
+| Rank order | A child's rank is below its parent's rank (parent `root` excepted) | Warning |
+| Notation pattern | Codes match the rank's `notation_pattern`, and all non-root codes match the scheme's `notation_pattern` | Warning |
+| Unused input | Scheme keys and item columns the serialiser does not read are listed | Note |
+
+Generated XKOS TTL is then checked with stage 1. The scheme sheet's `kos_type` key supplies the `bartoc:kos-type` that stage 1 requires; `modified` also becomes `dcat:version`, satisfying the date-based versioning rule.
 
 ---
 

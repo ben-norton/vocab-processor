@@ -77,22 +77,27 @@ Run every command from the `vocab-processor/` root.
 
 All glossaries: replace `<slug>` with `--all` in step 3.
 
-## Process the Meteorite Classification
+## Process a Classification System
 
-1. Edit `sources/classification-systems/meteorites/meteorite-classification.xlsx`.
+`<system>` is a folder name under `sources/classification-systems/`: `meteorites`, `dana` or `strunz`. `python src/build_xkos_ap_no.py --list` shows each one with its output file.
+
+1. Edit the single workbook in `sources/classification-systems/<system>/` (for `dana` and `strunz`, edit the generator in `geospecimens-db-utils` and copy the folder in again).
 2. Build the CSVs:
    ```bash
-   python src/build_classification_csvs.py meteorites
+   python src/build_classification_csvs.py <system>
    ```
 3. Build the TTL:
    ```bash
-   python src/build_xkos_ap_no.py
+   python src/build_xkos_ap_no.py <system>
    ```
 4. Validate:
    ```bash
-   python src/validate-ttl.py data/vocabs/meteorite-classification.ttl
+   python src/validate-ttl.py data/vocabs/<slug>.ttl
    ```
-5. Done → `data/vocabs/meteorite-classification.ttl`.
+   `<slug>` is the last segment of the scheme's `base_iri`: `meteorite-classification`, `dana-classification`, `nickel-strunz-classification`.
+5. Done → `data/vocabs/<slug>.ttl` (and a copy next to the CSVs).
+
+All systems: replace `<system>` with `--all` in steps 2 and 3. A system whose slug is listed in `unpublished-vocabs.json` is built and validated but not published; otherwise publishing registers its URIs in the publisher automatically.
 
 ---
 

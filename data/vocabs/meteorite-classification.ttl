@@ -1,4 +1,5 @@
 @prefix bartoc: <http://bartoc.org/> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
 @prefix dct: <http://purl.org/dc/terms/> .
 @prefix foaf: <http://xmlns.com/foaf/0.1/> .
 @prefix mc: <https://kos.geospecimens.org/def/meteorite-classification/> .
@@ -18,6 +19,7 @@
 mclvl:clan a xkos:ClassificationLevel ;
     xkos:depth "3"^^xsd:positiveInteger ;
     xkos:organizedBy mcrank:clan ;
+    rdfs:comment "Hyphenated list of the member group codes (CM-CO, H-L-LL) or a connector label (PAL, IRON, Moon, Mars). Codes are the labels printed in Fig. 1 of Weisberg et al. (2006): names or abbreviations, not a numeric pattern."@en ;
     skos:member mc:acapulcoite-lodranite-clan,
         mc:ci-clan,
         mc:cm-co-clan,
@@ -36,6 +38,7 @@ mclvl:clan a xkos:ClassificationLevel ;
 mclvl:class a xkos:ClassificationLevel ;
     xkos:depth "2"^^xsd:positiveInteger ;
     xkos:organizedBy mcrank:class ;
+    rdfs:comment "Class name as printed (Carbonaceous, Ordinary, Enstatite)."@en ;
     skos:member mc:carbonaceous-chondrites,
         mc:enstatite-chondrites,
         mc:ordinary-chondrites ;
@@ -44,6 +47,7 @@ mclvl:class a xkos:ClassificationLevel ;
 mclvl:division a xkos:ClassificationLevel ;
     xkos:depth "1"^^xsd:positiveInteger ;
     xkos:organizedBy mcrank:division ;
+    rdfs:comment "Division name as printed (Chondrites, Primitive Achondrites, Achondrites)."@en ;
     skos:member mc:achondrites,
         mc:chondrites,
         mc:primitive-achondrites ;
@@ -52,6 +56,7 @@ mclvl:division a xkos:ClassificationLevel ;
 mclvl:group a xkos:ClassificationLevel ;
     xkos:depth "4"^^xsd:positiveInteger ;
     xkos:organizedBy mcrank:group ;
+    rdfs:comment "Group abbreviation as printed (CI, H, IAB, EUC, MG PAL). Codes are the labels printed in Fig. 1 of Weisberg et al. (2006): names or abbreviations, not a numeric pattern."@en ;
     skos:member mc:acapulcoite,
         mc:angrite,
         mc:aubrite,
@@ -102,6 +107,7 @@ mclvl:group a xkos:ClassificationLevel ;
 mclvl:subgroup a xkos:ClassificationLevel ;
     xkos:depth "5"^^xsd:positiveInteger ;
     xkos:organizedBy mcrank:subgroup ;
+    rdfs:comment "Group code, an underscore, then the subgroup letter or name (CV_A, CB_b)."@en ;
     skos:member mc:cb-subgroup-a,
         mc:cb-subgroup-b,
         mc:cv-subgroup-a-oxidized-allende-like,
@@ -701,7 +707,7 @@ mcrank:division a skos:Concept ;
     skos:definition "Highest rank, directly below the root (Meteorites): chondrites, primitive achondrites and achondrites."@en ;
     skos:inScheme mc:rank ;
     skos:notation "1" ;
-    skos:prefLabel "division"@en ;
+    skos:prefLabel "Division"@en ;
     skos:topConceptOf mc:rank .
 
 mcrank:subgroup a skos:Concept ;
@@ -710,7 +716,7 @@ mcrank:subgroup a skos:Concept ;
     skos:definition "Subdivision of a group based on secondary chemical or petrographic distinctions."@en ;
     skos:inScheme mc:rank ;
     skos:notation "5" ;
-    skos:prefLabel "subgroup"@en ;
+    skos:prefLabel "Subgroup"@en ;
     skos:topConceptOf mc:rank .
 
 mc:shergottite a skos:Concept ;
@@ -757,7 +763,7 @@ mcrank:clan a skos:Concept ;
     skos:definition "Chondrite or achondrite groups with chemical, mineralogical and isotopic similarities suggesting a common, closely related precursor or formation region."@en ;
     skos:inScheme mc:rank ;
     skos:notation "3" ;
-    skos:prefLabel "clan"@en ;
+    skos:prefLabel "Clan"@en ;
     skos:topConceptOf mc:rank .
 
 mcrank:class a skos:Concept ;
@@ -767,7 +773,7 @@ mcrank:class a skos:Concept ;
     skos:definition "Group of chondrite or achondrite groups sharing primary whole-rock chemical and O-isotopic characteristics."@en ;
     skos:inScheme mc:rank ;
     skos:notation "2" ;
-    skos:prefLabel "class"@en ;
+    skos:prefLabel "Class"@en ;
     skos:topConceptOf mc:rank .
 
 mcrank:group a skos:Concept ;
@@ -777,7 +783,7 @@ mcrank:group a skos:Concept ;
     skos:definition "Minimum of five unpaired meteorites of similar petrologic, chemical and isotopic characteristics; the basic classification unit."@en ;
     skos:inScheme mc:rank ;
     skos:notation "4" ;
-    skos:prefLabel "group"@en ;
+    skos:prefLabel "Group"@en ;
     skos:topConceptOf mc:rank .
 
 mc:ci-clan a skos:Concept ;
@@ -1050,7 +1056,8 @@ mc:rank a skos:ConceptScheme ;
         mcrank:class,
         mcrank:division,
         mcrank:group,
-        mcrank:subgroup .
+        mcrank:subgroup ;
+    dcat:version "2026-12-07" .
 
 mcref:scottwasson1975 a dct:BibliographicResource ;
     rdfs:label "Scott & Wasson (1975)"@en ;
@@ -1307,5 +1314,6 @@ mcref:weisberg2006 a dct:BibliographicResource ;
                                             rdf:first mclvl:subgroup ;
                                             rdf:rest () ] ] ] ] ] ;
     xkos:numberOfLevels "5"^^xsd:positiveInteger ;
-    skos:hasTopConcept mc:meteorites .
+    skos:hasTopConcept mc:meteorites ;
+    dcat:version "2026-12-07" .
 

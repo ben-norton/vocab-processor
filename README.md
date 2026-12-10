@@ -49,7 +49,7 @@ Setup: activate the venv (`init.bat`, or `.\.venv-geospecimens-process-vocabular
 | Agents | `sources/xlsx/Agents.xlsx` | `python src/build_agents_ttl.py`, then re-run `xlsx-to-ttl.py`, which embeds the agents in each vocabulary | `data/vocabs/agents.ttl` |
 | Mappings | a `Mappings` sheet in a vocabulary workbook | `python src/build_mappings_ttl.py` | `data/vocabs/{slug}-mappings.ttl` |
 | Glossaries | `sources/glossaries/<slug>/` (four-file set) | `python src/build_glossary_json.py <slug>` and `python src/build_glossary_ttl.py <slug>` (or `--all`) | `data/glossaries/<slug>/` |
-| Classification schemes | `sources/classification-systems/<system>/*.xlsx` | `python src/build_classification_csvs.py <system>`, then `python src/build_xkos_ap_no.py` | the system's CSVs, then `data/vocabs/meteorite-classification.ttl` |
+| Classification schemes | `sources/classification-systems/<system>/*.xlsx` | `python src/build_classification_csvs.py <system>`, then `python src/build_xkos_ap_no.py <system>` (or `--all`) | the system's CSVs, then `data/vocabs/<slug>.ttl` |
 | Validate | — | `python src/validate-ttl.py [path ...]` | 15 groups of SKOS conformance checks (see `docs/specifications/vocabulary-validation.md`); exits 1 on any error; summary report in `docs/validation_results/` |
 | Publish | — | `python src/publish_to_vocab_publisher.py [--dry-run]` | copies `data/` to `vocab-publisher/data` (see below) |
 
@@ -76,6 +76,8 @@ Vocabularies that are not ready for publication are listed in `unpublished-vocab
 | Vocabulary | `kos-meta` | Knowledge Organization System Resources Metadata Vocabulary | 1 |
 | Vocabulary | `luster` | Luster | 12 |
 | Classification | `meteorite-classification` | Meteorite Classification (Weisberg, McCoy & Krot 2006) | 70 (+5 ranks) |
+| Classification | `dana-classification` | Dana Classification of Minerals (8th edition, Gaines et al. 1997) | 7,304 (+4 ranks) |
+| Classification | `nickel-strunz-classification` | Nickel-Strunz Classification of Minerals (10th edition, Strunz-mindat) | 9,421 (+5 ranks) |
 | Glossary | `collections-digitization` | Collections Digitization Glossary | 180 |
 | Glossary | `geological-collections-glossary` | Geological Collections Glossary | 117 |
 | Glossary | `kos-terms` | KOS Terminology Glossary | 48 |
@@ -86,7 +88,7 @@ Vocabularies and classifications resolve at `https://kos.geospecimens.org/def/{i
 
 - **SKOS**: concept schemes, concepts and mappings.
 - **XKOS**: classification levels and ranks.
-- **XKOS-AP-NO**: application profile the meteorite classification is checked against.
+- **XKOS-AP-NO**: application profile the classification schemes are built to.
 - **DCTERMS** and **DCAT**: scheme-level metadata.
 - **PROV-O**: qualified agent attributions (`prov:qualifiedAttribution` with `dcat:hadRole`), using ISO 19115 role codes.
 - **Registry statuses**: `reg:status` values from `linked.data.gov.au/def/reg-statuses`.

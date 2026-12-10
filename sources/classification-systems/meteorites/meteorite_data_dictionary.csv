@@ -17,3 +17,4 @@ meteorite_closure.csv,depth,integer,yes,Number of edges from ancestor to descend
 (convention),inferred_nodes,,,PAL (Pallasites) and IRON (Irons) are clan-level nodes added to capture shared connectors that are unlabeled in Fig. 1; flagged in notes.,
 (convention),direct_attachment,,,"Some group nodes (R, K, URE, BRA, ANG, AUB, MES) attach straight to a division box in Fig. 1 with no intervening class/clan; their parent_id points to the division.",
 (convention),source,,,"Weisberg M. K., McCoy T. J., Krot A. N. (2006) Systematics and Evaluation of Meteorite Classification, Fig. 1, p. 21.",
+meteorite_ranks.csv,rank,string,yes,"Rank name as used in the rank column, highest first (order 1 = division). Supplies the rank list, order, labels, definitions and notation notes that build_xkos_ap_no.py serialises as the rank scheme and the xkos:ClassificationLevels; concept_count is checked against the rows of meteorite_classification.",division

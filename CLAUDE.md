@@ -58,6 +58,25 @@ Every workbook has the same sheets, named with a shared stem (`meteorite_`, `dan
    - Build checks: errors (missing CSV or key, unknown rank, duplicate slug, bad rank order, several roots) stop that system; warnings (`concept_count` mismatch, child not below its parent in rank order, code not matching a `notation_pattern`) are reported. Writes `docs/validation_results/build_xkos_ap_no-<timestamp>.md`.
 3. Validate and publish as for vocabularies. The publisher regenerates its URI registry (`src/config/uris.json`) from the TTLs on `npm run index`, so a new system is registered by publishing it; list its slug in `unpublished-vocabs.json` to hold it back instead.
 
+## Classification schema pipeline (dataset copy + field answers → XKOS-AP-NO TTL)
+
+A **classification schema** describes the structure of a classification system and holds none of its items: the levels, the rank at each level, and the notation pattern of the codes at each level. It is a separate published resource from the classification (publisher section "Classification Schemas", IRI `https://kos.geospecimens.org/schema/<id>-classification-schema`: schemas have their own `/schema/` namespace where the classification systems use `/def/<id>-classification`; ranks, levels and references sit beneath it at `/rank/`, `/level/` and `/reference/`). There are three: `nickel-strunz`, `dana` and `meteorite`.
+
+Sources live in `sources/classification-schemas/<id>/` (the folder name is the schema id):
+
+- `dataset/` holds a **copy** of the classification system's CSVs. `--from-system <system>` copies them from `sources/classification-systems/<system>/` (all but `*_closure.csv`); re-run it to refresh the copy after the system changes. Tables are found by suffix: `*_classification.csv` (items, required), `*_ranks.csv`, `*_classification_scheme.csv`, `*_sources.csv` (optional).
+- `schema-fields.json` records where each field that the items cannot supply comes from: `{"value": "text"}` is a single string (for a level field, shared by all levels), `{"column": "name"}` maps a column of the ranks table (level fields) or a key of the key,value metadata table (schema fields), and `null` leaves an optional field empty.
+
+`python src/build_classification_schema.py <id> [--from-system SYSTEM]` (or `--all`, `--list`) writes `data/classification-schemas/<id>-classification-schema.ttl`.
+
+- **Derived from the items, never asked for:** the levels (the distinct `rank` values, ordered by the depth most of their items sit at), each level's depth and an example code.
+- **Everything else is asked for.** A field missing from `schema-fields.json` is prompted for on the terminal, with a suggestion when the dataset has a column or key of the same name; the answer (text, or `=name` to map a column) is saved to the file, so the next run asks nothing. Without a terminal, or with `--no-prompt`, a missing required field is an error that names the field and the suggestion; `--prompt` forces the prompts (answers can be piped in).
+- **The output must conform to XKOS-AP-NO** or the build fails. The schema is a small XKOS classification whose categories are the ranks: a `skos:ConceptScheme` with `xkos:numberOfLevels` and `xkos:levels`, one `xkos:ClassificationLevel` per rank (`xkos:depth`, `xkos:notationPattern`, `skos:member` and `xkos:organizedBy` the rank concept), rank concepts chained by `xkos:isPartOf` and `xkos:next`/`xkos:previous`, and `dct:subject` naming the classification described. The schema carries `bartoc:kos-type` `nkostype#classification_schema` (the `kos_type` field, mapped from the dataset's `kos_type` key; any other namespace is a build error). `check_ap_no()` applies the constraints of `sources/schemas/xkos/xkos-ap-no-shacl-v1.ttl` for those four classes in Python (`pyshacl` is not a dependency); if you add a property to the output, add its constraint there.
+- Warnings: a rank whose items sit at more than one depth, codes that miss their level's `notation_pattern`. Writes `docs/validation_results/build_classification_schema-<timestamp>.md`.
+- `validate-ttl.py` does not cover `data/classification-schemas/` (its rules are for vocabularies); the build's own checks are the validation stage.
+
+Publish as for vocabularies (`publish_to_vocab_publisher.py` mirrors all of `data/`; `sync_to_publisher.py --only classification-schemas` scopes to the schemas). The publisher builds the section with `scripts/build-classification-schemas.js`.
+
 ## Glossary pipeline (4-file source set → JSON + TTL)
 
 Glossaries are authored not in Excel but as a standard four-file set under `sources/glossaries/<slug>/`: `glossary-config-entry.jsonc` (required metadata), `glossary-terms.csv` (required rows), `glossary-meta.csv` (optional creator/publisher/prefix/rights + term URI base), `glossary-sources.csv` (optional citations). Filenames are folder-based and unprefixed; the folder name is the slug (legacy acronym-prefixed names are still accepted as a fallback).
@@ -106,10 +125,11 @@ Run a single file: `python src/validate-ttl.py data/vocabs/hazard-type.ttl`.
 - `sources/xlsx/` — authoring workbooks (one per vocab + `Agents.xlsx`). `~$*.xlsx` Excel lock files and `Agents.xlsx` are skipped by `xlsx-to-ttl.py`.
 - `sources/templates/` — `BaseTemplate.xlsx` is the starting point for new vocab workbooks; its Concept Scheme sheet defines the expected row keys.
 - `sources/schemas/` — third-party reference vocabs (foaf, skos, isoroles, xkos, etc.) used as context, not regenerated.
+- `sources/classification-schemas/<id>/` — a classification schema's sources: `dataset/` (a copy of the classification system's CSVs) and `schema-fields.json` (the publisher's answers). Output goes to `data/classification-schemas/<id>-classification-schema.ttl`.
 - `sources/drafts/` — work-in-progress workbooks/glossaries not yet picked up by the pipeline.
 - `docs/xlsx-to-ttl-process.md` — authoritative documentation of the field-mapping rules and known per-workbook quirks; consult before changing the converter. `docs/generate_glossary.md` covers the glossary flow.
 - `data/vocabs/` — generated SKOS TTLs. **Treat as build output**; do not hand-edit unless you also update the upstream xlsx.
-- `docs/validation_results/` — timestamped Markdown summary reports from every validation run (`validate-ttl`, `xlsx-to-ttl`, `build_classification_csvs`, `build_sssom_ttl`). Generated; created on first run.
+- `docs/validation_results/` — timestamped Markdown summary reports from every validation run (`validate-ttl`, `xlsx-to-ttl`, `build_classification_csvs`, `build_xkos_ap_no`, `build_classification_schema`, `build_sssom_ttl`). Generated; created on first run.
 - `data/config/` — `profiles.ttl`, `workspaces.ttl` (Prez catalogue config, hand-written).
 - `samples/mappings/` — example TTL snippets for the SKOS Mappings format.
 - `src/archive/` — superseded converter scripts (`xlsx-to-ttl-prezlite.py`, prior `xlsx-to-ttl.py`); the current `src/xlsx-to-ttl.py` is the merged successor of both.

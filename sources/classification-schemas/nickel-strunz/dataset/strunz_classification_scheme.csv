@@ -1,0 +1,30 @@
+key,value,notes
+base_iri,https://kos.geospecimens.org/def/nickel-strunz-classification,Base IRI (no trailing slash); other values reference it as {base_iri}
+scheme_iri,{base_iri},Main classification skos:ConceptScheme
+concept_namespace,{base_iri}/,Concept IRIs are this namespace plus a slug of the name column in strunz_classification.csv
+concept_prefix,strunz,Turtle prefix for concept_namespace
+level_namespace,{base_iri}/level/,xkos:ClassificationLevel IRIs
+level_prefix,strunzlvl,Turtle prefix for level_namespace
+rank_namespace,{rank_scheme_iri}/,Rank concept IRIs ({base_iri}/rank/{rank name}); target of xkos:organizedBy
+rank_prefix,strunzrank,Turtle prefix for rank_namespace
+reference_namespace,{base_iri}/reference/,dct:BibliographicResource IRIs (namespace plus cite_key from strunz_sources.csv)
+reference_prefix,strunzref,Turtle prefix for reference_namespace
+title,"Nickel-Strunz Classification of Minerals (10th edition, Strunz-mindat)",dct:title (@en) of the main scheme
+description,"Hierarchical classification of mineral species after the Nickel-Strunz system, 10th edition, as extended and maintained by mindat.org (Strunz-mindat) and transcribed by webmineral.com and Mindat; merged from two transcriptions held in the GeoSpecimens db-utils repository. Minerals are organized in five ranks (class, division, subdivision, group, species) and groups are identified by a Strunz number of the form VV.WX.YYz; species carry the number of their group. Classes are defined by chemical composition and, for silicates, by silicate structure type. Groups are unnamed in the sources; nodes the sources omit were added as placeholders, and species with incomplete numbers sit above group level, all flagged in the editorial notes.",dct:description (@en) of the main scheme
+source_reference,mindat2025,cite_key in strunz_sources.csv used as the main scheme's dct:source
+creator_iri,{publisher_iri},dct:creator of the main scheme
+language_iri,http://publications.europa.eu/resource/authority/language/ENG,dct:language of both schemes (EU language authority IRI; required by XKOS-AP-NO)
+created,2026-12-08,dct:created of both schemes (YYYY-MM-DD): the date this source set was first built
+status,https://linked.data.gov.au/def/reg-statuses/experimental,"reg:status of both schemes and every concept. 'experimental' because the sources have known defects (all 2,778 groups unnamed, 270 species numbered differently in the two sources, 35 species with incomplete numbers, 3 placeholder subdivisions, HTML markup in 153 labels); raise to 'accepted' once reviewed"
+modified,2026-12-08,dct:modified of both schemes (YYYY-MM-DD); leave blank to use the build date
+publisher_iri,{base_iri}/agent/geospecimens,dct:publisher of both schemes (typed foaf:Agent)
+publisher_name,geospecimens.org,foaf:name (@en) of the publisher
+publisher_homepage,https://kos.geospecimens.org/,foaf:homepage of the publisher
+rank_scheme_iri,{base_iri}/rank,Rank vocabulary skos:ConceptScheme
+rank_scheme_title,Nickel-Strunz classification ranks,dct:title (@en) of the rank scheme
+rank_scheme_description,"The five hierarchy ranks of the Nickel-Strunz classification of minerals (10th edition), in descending order: class (highest; children of the root, Minerals), division, subdivision, group, species. Ordered by skos:notation and linked by xkos:next / xkos:previous; referenced by the classification levels via xkos:organizedBy.",dct:description (@en) of the rank scheme
+kos_type,http://w3id.org/nkos/nkostype#classification_schema,bartoc:kos-type of the main scheme (NKOS KOS Types IRI); required by validate-ttl.py
+version,10,dcat:version: the Nickel-Strunz edition (from geospecimens_data_registry.classification_systems)
+registry_identifier,2380607f-735a-11f0-b305-52f8e1bb0628,uuid of the scheme's row in geospecimens_data_registry.classification_systems (slug strunz-mindat)
+notation_pattern,^\d{2}(\.[A-Z]([A-Z](\.\d{2}[a-z]?)?)?)?$,Regular expression every skos:notation matches (Strunz number at any rank; species carry their group's number)
+value_set_uri,https://www.mindat.org/strunz.php,Where the live Strunz-mindat hierarchy is maintained

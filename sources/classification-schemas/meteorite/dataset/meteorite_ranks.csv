@@ -1,0 +1,6 @@
+rank,order,depth,name,definition,notation_pattern,notation_note,concept_count
+division,1,1,Division,"Highest rank, directly below the root (Meteorites): chondrites, primitive achondrites and achondrites.",,"Division name as printed (Chondrites, Primitive Achondrites, Achondrites).",3
+class,2,2,Class,Group of chondrite or achondrite groups sharing primary whole-rock chemical and O-isotopic characteristics.,,"Class name as printed (Carbonaceous, Ordinary, Enstatite).",3
+clan,3,3,Clan,"Chondrite or achondrite groups with chemical, mineralogical and isotopic similarities suggesting a common, closely related precursor or formation region.",,"Hyphenated list of the member group codes (CM-CO, H-L-LL) or a connector label (PAL, IRON, Moon, Mars). Codes are the labels printed in Fig. 1 of Weisberg et al. (2006): names or abbreviations, not a numeric pattern.",13
+group,4,4,Group,"Minimum of five unpaired meteorites of similar petrologic, chemical and isotopic characteristics; the basic classification unit.",,"Group abbreviation as printed (CI, H, IAB, EUC, MG PAL). Codes are the labels printed in Fig. 1 of Weisberg et al. (2006): names or abbreviations, not a numeric pattern.",45
+subgroup,5,5,Subgroup,Subdivision of a group based on secondary chemical or petrographic distinctions.,,"Group code, an underscore, then the subgroup letter or name (CV_A, CB_b).",5

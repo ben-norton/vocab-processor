@@ -1,0 +1,142 @@
+@prefix bartoc: <http://bartoc.org/> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix level: <https://kos.geospecimens.org/schema/dana-classification-schema/level/> .
+@prefix rank: <https://kos.geospecimens.org/schema/dana-classification-schema/rank/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix reg: <http://purl.org/linked-data/registry#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix uneskos: <http://purl.org/umu/uneskos#> .
+@prefix xkos: <http://rdf-vocabulary.ddialliance.org/xkos#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+() a rdf:List .
+
+<https://kos.geospecimens.org/def/dana-classification> rdfs:label "Dana Classification of Minerals (8th edition, Gaines et al. 1997)"@en .
+
+level:class a xkos:ClassificationLevel ;
+    xkos:depth "1"^^xsd:positiveInteger ;
+    xkos:notationPattern "^\\d{1,2}[ab]?$" ;
+    xkos:organizedBy rank:class ;
+    rdfs:comment "One or two digits, 1-78. Class 16 is split into 16a and 16b. Normalised with a leading zero (01-09) in this export; the source writes classes and subclasses without the zero."@en ;
+    skos:example "01" ;
+    skos:member rank:class ;
+    skos:prefLabel "Class level"@en .
+
+level:group a xkos:ClassificationLevel ;
+    xkos:depth "3"^^xsd:positiveInteger ;
+    xkos:notationPattern "^\\d{1,2}[ab]?\\.\\d{2}[a-z]?\\.\\d{2}[a-z]?$" ;
+    xkos:organizedBy rank:group ;
+    rdfs:comment "Subclass notation, a point, then a two-digit sequence number unique within the subclass, with an optional lower-case letter (for example 51.04.03a)."@en ;
+    skos:example "01.01.01" ;
+    skos:member rank:group ;
+    skos:prefLabel "Group level"@en .
+
+level:mineral a xkos:ClassificationLevel ;
+    xkos:depth "4"^^xsd:positiveInteger ;
+    xkos:notationPattern "^\\d{1,2}[ab]?\\.\\d{2}[a-z]?\\.\\d{2}[a-z]?\\.\\d{2}[a-z]?$" ;
+    xkos:organizedBy rank:mineral ;
+    rdfs:comment "Group notation, a point, then a two-digit sequence number unique within the group. A few entries carry 00 (for example 01.01.06.00 Brass), which webmineral uses for an unnumbered entry in a group."@en ;
+    skos:example "01.01.01.01" ;
+    skos:member rank:mineral ;
+    skos:prefLabel "Mineral level"@en .
+
+level:subclass a xkos:ClassificationLevel ;
+    xkos:depth "2"^^xsd:positiveInteger ;
+    xkos:notationPattern "^\\d{1,2}[ab]?\\.\\d{2}[a-z]?$" ;
+    xkos:organizedBy rank:subclass ;
+    rdfs:comment "Class notation, a point, then a two-digit sequence number unique within the class, with an optional lower-case letter (for example 40.02a)."@en ;
+    skos:example "01.01" ;
+    skos:member rank:subclass ;
+    skos:prefLabel "Subclass level"@en .
+
+<https://kos.geospecimens.org/schema/dana-classification-schema/reference/gaines1997> a dct:BibliographicResource ;
+    rdfs:label "Gaines et al. (1997)"@en ;
+    dct:bibliographicCitation "Gaines R. V., Skinner H. C. W., Foord E. E., Mason B., and Rosenzweig A. (1997) Dana's New Mineralogy: The System of Mineralogy of James Dwight Dana and Edward Salisbury Dana, 8th edition. John Wiley & Sons, New York. 1819 pp."@en ;
+    dct:identifier <urn:isbn:9780471193104> .
+
+<https://kos.geospecimens.org/def/dana-classification/agent/geospecimens> a foaf:Agent ;
+    foaf:homepage <https://kos.geospecimens.org/> ;
+    foaf:name "geospecimens.org"@en .
+
+rank:mineral a skos:Concept ;
+    dct:identifier "mineral" ;
+    reg:status <https://linked.data.gov.au/def/reg-statuses/experimental> ;
+    xkos:isPartOf rank:group ;
+    xkos:previous rank:group ;
+    skos:definition "An individual mineral species; the leaf of the hierarchy."@en ;
+    skos:exactMatch <https://kos.geospecimens.org/def/dana-classification/rank/mineral> ;
+    skos:inScheme <https://kos.geospecimens.org/schema/dana-classification-schema> ;
+    skos:notation "4" ;
+    skos:prefLabel "Mineral"@en .
+
+<https://kos.geospecimens.org/schema/dana-classification-schema> a skos:ConceptScheme ;
+    bartoc:kos-type <http://w3id.org/nkos/nkostype#classification_schema> ;
+    dct:created "2026-12-11"^^xsd:date ;
+    dct:creator <https://kos.geospecimens.org/def/dana-classification/agent/geospecimens> ;
+    dct:description "The structure of the Dana Classification of Minerals (8th edition, Gaines et al. 1997): its 4 classification levels (class, subclass, group and mineral, highest first), the rank at each level, and the notation pattern of the codes at each level. The schema describes how the classification is built and holds none of its items; those are in the classification itself."@en ;
+    dct:identifier <https://kos.geospecimens.org/schema/dana-classification-schema> ;
+    dct:language <http://publications.europa.eu/resource/authority/language/ENG> ;
+    dct:modified "2026-12-11"^^xsd:date ;
+    dct:publisher <https://kos.geospecimens.org/def/dana-classification/agent/geospecimens> ;
+    dct:source <https://kos.geospecimens.org/schema/dana-classification-schema/reference/gaines1997> ;
+    dct:subject <https://kos.geospecimens.org/def/dana-classification> ;
+    dct:title "Dana Classification of Minerals (8th edition, Gaines et al. 1997): classification schema"@en ;
+    reg:status <https://linked.data.gov.au/def/reg-statuses/experimental> ;
+    uneskos:contains rank:class,
+        rank:group,
+        rank:mineral,
+        rank:subclass ;
+    xkos:levels [ a rdf:List ;
+            rdf:first level:class ;
+            rdf:rest [ a rdf:List ;
+                    rdf:first level:subclass ;
+                    rdf:rest [ a rdf:List ;
+                            rdf:first level:group ;
+                            rdf:rest [ a rdf:List ;
+                                    rdf:first level:mineral ;
+                                    rdf:rest () ] ] ] ] ;
+    xkos:numberOfLevels "4"^^xsd:positiveInteger ;
+    skos:hasTopConcept rank:class ;
+    dcat:version "2026-12-11" .
+
+rank:class a skos:Concept ;
+    dct:identifier "class" ;
+    reg:status <https://linked.data.gov.au/def/reg-statuses/experimental> ;
+    xkos:hasPart rank:subclass ;
+    xkos:next rank:subclass ;
+    skos:definition "Chemical composition: the dominant anion or anionic group (native elements, sulfides, oxides, halides, carbonates, phosphates, and so on). Silicates are divided by silicate structure type (neso-, soro-, cyclo-, ino-, phyllo- and tectosilicates)."@en ;
+    skos:exactMatch <https://kos.geospecimens.org/def/dana-classification/rank/class> ;
+    skos:inScheme <https://kos.geospecimens.org/schema/dana-classification-schema> ;
+    skos:notation "1" ;
+    skos:prefLabel "Class"@en ;
+    skos:topConceptOf <https://kos.geospecimens.org/schema/dana-classification-schema> .
+
+rank:group a skos:Concept ;
+    dct:identifier "group" ;
+    reg:status <https://linked.data.gov.au/def/reg-statuses/experimental> ;
+    xkos:hasPart rank:mineral ;
+    xkos:isPartOf rank:subclass ;
+    xkos:next rank:mineral ;
+    xkos:previous rank:subclass ;
+    skos:definition "Species that are isostructural or closely related in structure and chemistry. Many groups in the 8th edition are unnamed and are identified only by their number."@en ;
+    skos:exactMatch <https://kos.geospecimens.org/def/dana-classification/rank/group> ;
+    skos:inScheme <https://kos.geospecimens.org/schema/dana-classification-schema> ;
+    skos:notation "3" ;
+    skos:prefLabel "Group"@en .
+
+rank:subclass a skos:Concept ;
+    dct:identifier "subclass" ;
+    reg:status <https://linked.data.gov.au/def/reg-statuses/experimental> ;
+    xkos:hasPart rank:group ;
+    xkos:isPartOf rank:class ;
+    xkos:next rank:group ;
+    xkos:previous rank:class ;
+    skos:definition "Within a class, the general formula type or structural type, typically the cation-to-anion ratio (for example Am Bn Xp with (m+n):p) or the hydration state."@en ;
+    skos:exactMatch <https://kos.geospecimens.org/def/dana-classification/rank/subclass> ;
+    skos:inScheme <https://kos.geospecimens.org/schema/dana-classification-schema> ;
+    skos:notation "2" ;
+    skos:prefLabel "Subclass"@en .
+

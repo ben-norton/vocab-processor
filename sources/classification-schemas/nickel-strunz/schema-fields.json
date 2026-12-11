@@ -1,0 +1,58 @@
+{
+  "$comment": "Where each classification-schema field that the items table cannot supply comes from. {\"value\": text} is a single string (in \"levels\": shared by all levels); {\"column\": name} maps a column of the ranks table (\"levels\") or a key of the key,value metadata table (\"schema\"); null leaves an optional field empty. Written by build_classification_schema.py's prompts; edit to change an answer.",
+  "schema": {
+    "title": {
+      "value": "Nickel-Strunz Classification of Minerals (10th edition, Strunz-mindat): classification schema"
+    },
+    "description": {
+      "value": "The structure of the Nickel-Strunz Classification of Minerals (10th edition, Strunz-mindat): its 5 classification levels (class, division, subdivision, group and species, highest first), the rank at each level, and the notation pattern of the codes at each level. The schema describes how the classification is built and holds none of its items; those are in the classification itself."
+    },
+    "classification_iri": {
+      "column": "scheme_iri"
+    },
+    "classification_title": {
+      "column": "title"
+    },
+    "publisher_iri": {
+      "column": "publisher_iri"
+    },
+    "publisher_name": {
+      "column": "publisher_name"
+    },
+    "publisher_homepage": {
+      "column": "publisher_homepage"
+    },
+    "language_iri": {
+      "column": "language_iri"
+    },
+    "status": {
+      "column": "status"
+    },
+    "kos_type": {
+      "column": "kos_type"
+    },
+    "created": {
+      "value": "2026-12-11"
+    },
+    "classification_rank_namespace": {
+      "column": "rank_namespace"
+    }
+  },
+  "levels": {
+    "definition": {
+      "column": "definition"
+    },
+    "name": {
+      "column": "name"
+    },
+    "order": {
+      "column": "order"
+    },
+    "notation_pattern": {
+      "column": "notation_pattern"
+    },
+    "notation_note": {
+      "column": "notation_note"
+    }
+  }
+}

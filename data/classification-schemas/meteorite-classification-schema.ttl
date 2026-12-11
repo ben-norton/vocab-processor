@@ -1,0 +1,162 @@
+@prefix bartoc: <http://bartoc.org/> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix level: <https://kos.geospecimens.org/schema/meteorite-classification-schema/level/> .
+@prefix rank: <https://kos.geospecimens.org/schema/meteorite-classification-schema/rank/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix reg: <http://purl.org/linked-data/registry#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix uneskos: <http://purl.org/umu/uneskos#> .
+@prefix xkos: <http://rdf-vocabulary.ddialliance.org/xkos#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+() a rdf:List .
+
+<https://kos.geospecimens.org/def/meteorite-classification> rdfs:label "Meteorite Classification (Weisberg, McCoy & Krot 2006)"@en .
+
+level:clan a xkos:ClassificationLevel ;
+    xkos:depth "3"^^xsd:positiveInteger ;
+    xkos:organizedBy rank:clan ;
+    rdfs:comment "Hyphenated list of the member group codes (CM-CO, H-L-LL) or a connector label (PAL, IRON, Moon, Mars). Codes are the labels printed in Fig. 1 of Weisberg et al. (2006): names or abbreviations, not a numeric pattern."@en ;
+    skos:example "CI" ;
+    skos:member rank:clan ;
+    skos:prefLabel "Clan level"@en .
+
+level:class a xkos:ClassificationLevel ;
+    xkos:depth "2"^^xsd:positiveInteger ;
+    xkos:organizedBy rank:class ;
+    rdfs:comment "Class name as printed (Carbonaceous, Ordinary, Enstatite)."@en ;
+    skos:example "Carbonaceous" ;
+    skos:member rank:class ;
+    skos:prefLabel "Class level"@en .
+
+level:division a xkos:ClassificationLevel ;
+    xkos:depth "1"^^xsd:positiveInteger ;
+    xkos:organizedBy rank:division ;
+    rdfs:comment "Division name as printed (Chondrites, Primitive Achondrites, Achondrites)."@en ;
+    skos:example "Chondrites" ;
+    skos:member rank:division ;
+    skos:prefLabel "Division level"@en .
+
+level:group a xkos:ClassificationLevel ;
+    xkos:depth "4"^^xsd:positiveInteger ;
+    xkos:organizedBy rank:group ;
+    rdfs:comment "Group abbreviation as printed (CI, H, IAB, EUC, MG PAL). Codes are the labels printed in Fig. 1 of Weisberg et al. (2006): names or abbreviations, not a numeric pattern."@en ;
+    skos:example "CI" ;
+    skos:member rank:group ;
+    skos:prefLabel "Group level"@en .
+
+level:subgroup a xkos:ClassificationLevel ;
+    xkos:depth "5"^^xsd:positiveInteger ;
+    xkos:organizedBy rank:subgroup ;
+    rdfs:comment "Group code, an underscore, then the subgroup letter or name (CV_A, CB_b)."@en ;
+    skos:example "CV_A" ;
+    skos:member rank:subgroup ;
+    skos:prefLabel "Subgroup level"@en .
+
+<https://kos.geospecimens.org/schema/meteorite-classification-schema/reference/weisberg2006> a dct:BibliographicResource ;
+    rdfs:label "Weisberg et al. (2006)"@en ;
+    dct:bibliographicCitation "Weisberg M. K., McCoy T. J., and Krot A. N. (2006) Systematics and Evaluation of Meteorite Classification. In Meteorites and the Early Solar System II (D. S. Lauretta and H. Y. McSween Jr., eds.), pp. 19-52. University of Arizona Press, Tucson."@en ;
+    dct:identifier <urn:isbn:9780816525621> .
+
+<https://kos.geospecimens.org/def/meteorite-classification/agent/geospecimens> a foaf:Agent ;
+    foaf:homepage <https://kos.geospecimens.org/> ;
+    foaf:name "geospecimens.org"@en .
+
+rank:subgroup a skos:Concept ;
+    dct:identifier "subgroup" ;
+    reg:status <https://linked.data.gov.au/def/reg-statuses/accepted> ;
+    xkos:isPartOf rank:group ;
+    xkos:previous rank:group ;
+    skos:definition "Subdivision of a group based on secondary chemical or petrographic distinctions."@en ;
+    skos:exactMatch <https://kos.geospecimens.org/def/meteorite-classification/rank/subgroup> ;
+    skos:inScheme <https://kos.geospecimens.org/schema/meteorite-classification-schema> ;
+    skos:notation "5" ;
+    skos:prefLabel "Subgroup"@en .
+
+rank:division a skos:Concept ;
+    dct:identifier "division" ;
+    reg:status <https://linked.data.gov.au/def/reg-statuses/accepted> ;
+    xkos:hasPart rank:class ;
+    xkos:next rank:class ;
+    skos:definition "Highest rank, directly below the root (Meteorites): chondrites, primitive achondrites and achondrites."@en ;
+    skos:exactMatch <https://kos.geospecimens.org/def/meteorite-classification/rank/division> ;
+    skos:inScheme <https://kos.geospecimens.org/schema/meteorite-classification-schema> ;
+    skos:notation "1" ;
+    skos:prefLabel "Division"@en ;
+    skos:topConceptOf <https://kos.geospecimens.org/schema/meteorite-classification-schema> .
+
+<https://kos.geospecimens.org/schema/meteorite-classification-schema> a skos:ConceptScheme ;
+    bartoc:kos-type <http://w3id.org/nkos/nkostype#classification_schema> ;
+    dct:created "2026-12-11"^^xsd:date ;
+    dct:creator <https://kos.geospecimens.org/def/meteorite-classification/agent/geospecimens> ;
+    dct:description "The structure of the Meteorite Classification (Weisberg, McCoy & Krot 2006): its 5 classification levels (division, clan, class, group and subgroup, highest first), the rank at each level, and the notation pattern of the codes at each level. The schema describes how the classification is built and holds none of its items; those are in the classification itself."@en ;
+    dct:identifier <https://kos.geospecimens.org/schema/meteorite-classification-schema> ;
+    dct:language <http://publications.europa.eu/resource/authority/language/ENG> ;
+    dct:modified "2026-12-11"^^xsd:date ;
+    dct:publisher <https://kos.geospecimens.org/def/meteorite-classification/agent/geospecimens> ;
+    dct:source <https://kos.geospecimens.org/schema/meteorite-classification-schema/reference/weisberg2006> ;
+    dct:subject <https://kos.geospecimens.org/def/meteorite-classification> ;
+    dct:title "Meteorite Classification (Weisberg, McCoy & Krot 2006): classification schema"@en ;
+    reg:status <https://linked.data.gov.au/def/reg-statuses/accepted> ;
+    uneskos:contains rank:clan,
+        rank:class,
+        rank:division,
+        rank:group,
+        rank:subgroup ;
+    xkos:levels [ a rdf:List ;
+            rdf:first level:division ;
+            rdf:rest [ a rdf:List ;
+                    rdf:first level:class ;
+                    rdf:rest [ a rdf:List ;
+                            rdf:first level:clan ;
+                            rdf:rest [ a rdf:List ;
+                                    rdf:first level:group ;
+                                    rdf:rest [ a rdf:List ;
+                                            rdf:first level:subgroup ;
+                                            rdf:rest () ] ] ] ] ] ;
+    xkos:numberOfLevels "5"^^xsd:positiveInteger ;
+    skos:hasTopConcept rank:division ;
+    dcat:version "2026-12-11" .
+
+rank:clan a skos:Concept ;
+    dct:identifier "clan" ;
+    reg:status <https://linked.data.gov.au/def/reg-statuses/accepted> ;
+    xkos:hasPart rank:group ;
+    xkos:isPartOf rank:class ;
+    xkos:next rank:group ;
+    xkos:previous rank:class ;
+    skos:definition "Chondrite or achondrite groups with chemical, mineralogical and isotopic similarities suggesting a common, closely related precursor or formation region."@en ;
+    skos:exactMatch <https://kos.geospecimens.org/def/meteorite-classification/rank/clan> ;
+    skos:inScheme <https://kos.geospecimens.org/schema/meteorite-classification-schema> ;
+    skos:notation "3" ;
+    skos:prefLabel "Clan"@en .
+
+rank:class a skos:Concept ;
+    dct:identifier "class" ;
+    reg:status <https://linked.data.gov.au/def/reg-statuses/accepted> ;
+    xkos:hasPart rank:clan ;
+    xkos:isPartOf rank:division ;
+    xkos:next rank:clan ;
+    xkos:previous rank:division ;
+    skos:definition "Group of chondrite or achondrite groups sharing primary whole-rock chemical and O-isotopic characteristics."@en ;
+    skos:exactMatch <https://kos.geospecimens.org/def/meteorite-classification/rank/class> ;
+    skos:inScheme <https://kos.geospecimens.org/schema/meteorite-classification-schema> ;
+    skos:notation "2" ;
+    skos:prefLabel "Class"@en .
+
+rank:group a skos:Concept ;
+    dct:identifier "group" ;
+    reg:status <https://linked.data.gov.au/def/reg-statuses/accepted> ;
+    xkos:hasPart rank:subgroup ;
+    xkos:isPartOf rank:clan ;
+    xkos:next rank:subgroup ;
+    xkos:previous rank:clan ;
+    skos:definition "Minimum of five unpaired meteorites of similar petrologic, chemical and isotopic characteristics; the basic classification unit."@en ;
+    skos:exactMatch <https://kos.geospecimens.org/def/meteorite-classification/rank/group> ;
+    skos:inScheme <https://kos.geospecimens.org/schema/meteorite-classification-schema> ;
+    skos:notation "4" ;
+    skos:prefLabel "Group"@en .
+

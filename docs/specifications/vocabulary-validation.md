@@ -14,7 +14,7 @@ Severity: **Error** fails the run (exit 1); **Warning** is reported but passes; 
 
 ## Summary reports
 
-Every stage 1–4 run writes a Markdown summary to `docs/validation_results/` (created on first use) named `<process>-YYYY-MM-DD-HHMMSS.md`, for example `docs/validation_results/validate-ttl-2026-12-07-164945.md`. If two runs share a second, `-2`, `-3`, … is appended. The writer is `src/validation_report.py`; each report has a per-file PASS/FAIL table with error, warning and note counts, then every finding in full. Pass `--no-report` to any of the four scripts to skip it. The reports are run artefacts; keep or prune them as you prefer (they are not git-ignored).
+Every stage 1–4 run writes a Markdown summary to `docs/validation_results/` (created on first use) named `<process>-YYYY-MM-DD-HHMMSS.md`, for example `docs/validation_results/validate-ttl-2026-12-07-164945.md`. If two runs share a second, `-2`, `-3`, … is appended. The writer is `src/validation_report.py`; each report has a per-file PASS/FAIL table with error, warning and note counts, then every finding in full. Pass `--no-report` to any of the scripts to skip it. The reports are run artefacts; keep or prune them as you prefer (they are not git-ignored).
 
 ---
 
@@ -171,6 +171,29 @@ Runs on the CSVs of one system (`meteorites`, `dana`, `strunz`, …) before the 
 | Unused input | Scheme keys and item columns the serialiser does not read are listed | Note |
 
 Generated XKOS TTL is then checked with stage 1. The scheme sheet's `kos_type` key supplies the `bartoc:kos-type` that stage 1 requires; `modified` also becomes `dcat:version`, satisfying the date-based versioning rule.
+
+### 3c. Classification schema checks (`build_classification_schema.py`)
+
+```
+python src/build_classification_schema.py <id>|--all
+```
+
+Builds `data/classification-schemas/<id>-classification-schema.ttl` from the dataset copy and `schema-fields.json` in `sources/classification-schemas/<id>/`. An error stops that schema and nothing is written for it. Report: `docs/validation_results/build_classification_schema-*.md`. Stage 1 does not run on these files.
+
+| Check | Rule | Severity |
+|---|---|---|
+| Dataset | `dataset/` exists and has one `*_classification.csv` with columns `id`, `parent_id`, `rank`, `code` | Error |
+| Root | Exactly one row has an empty `parent_id`; every other row has a rank, and not the root's | Error |
+| Parent chain | Every `parent_id` is an `id`, without cycles | Error |
+| Required fields | Every required schema and level field has an answer in `schema-fields.json` (or is given at the prompt) | Error |
+| Mappings | A mapped column exists in the ranks table, a mapped key in the metadata table, and every level gets a value for a required field | Error |
+| Dates | `created` and `modified` are ISO 8601 (`YYYY-MM-DD`) | Error |
+| Schema IRI | Ends in `/<id>-classification-schema` (the folder name plus the suffix), in the `/schema/` namespace by default | Error |
+| KOS type | `kos_type` is an NKOS KOS Types IRI (`http://w3id.org/nkos/nkostype#…`), emitted as `bartoc:kos-type` | Error |
+| XKOS-AP-NO | The output meets the profile's constraints for `skos:ConceptScheme`, `xkos:ClassificationLevel`, `skos:Concept` and `rdf:List` (cardinalities, value classes, datatypes, EU language IRI) | Error |
+| Rank depth | All items of a rank sit at one depth below the root | Warning |
+| Notation pattern | Codes at a level match its `notation_pattern` | Warning |
+| Unused ranks | Every row of the ranks table names a rank some item carries | Warning |
 
 ---
 

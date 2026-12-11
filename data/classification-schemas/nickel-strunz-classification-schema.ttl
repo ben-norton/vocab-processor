@@ -1,0 +1,167 @@
+@prefix bartoc: <http://bartoc.org/> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix level: <https://kos.geospecimens.org/schema/nickel-strunz-classification-schema/level/> .
+@prefix rank: <https://kos.geospecimens.org/schema/nickel-strunz-classification-schema/rank/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix reg: <http://purl.org/linked-data/registry#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix uneskos: <http://purl.org/umu/uneskos#> .
+@prefix xkos: <http://rdf-vocabulary.ddialliance.org/xkos#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+() a rdf:List .
+
+<https://kos.geospecimens.org/def/nickel-strunz-classification> rdfs:label "Nickel-Strunz Classification of Minerals (10th edition, Strunz-mindat)"@en .
+
+level:class a xkos:ClassificationLevel ;
+    xkos:depth "1"^^xsd:positiveInteger ;
+    xkos:notationPattern "^\\d{2}$" ;
+    xkos:organizedBy rank:class ;
+    rdfs:comment "Two digits, 01-10, zero-padded in this export (the 10edition source writes 1, the 10th source 01)."@en ;
+    skos:example "01" ;
+    skos:member rank:class ;
+    skos:prefLabel "Class level"@en .
+
+level:division a xkos:ClassificationLevel ;
+    xkos:depth "2"^^xsd:positiveInteger ;
+    xkos:notationPattern "^\\d{2}\\.[A-Z]$" ;
+    xkos:organizedBy rank:division ;
+    rdfs:comment "Class notation, a point, then one capital letter (A-N). The 10th source uses X for species it leaves unclassified within a class (01.XX.00); no such division exists as a node."@en ;
+    skos:example "01.A" ;
+    skos:member rank:division ;
+    skos:prefLabel "Division level"@en .
+
+level:group a xkos:ClassificationLevel ;
+    xkos:depth "4"^^xsd:positiveInteger ;
+    xkos:notationPattern "^\\d{2}\\.[A-Z]{2}\\.\\d{2}[a-z]?$" ;
+    xkos:organizedBy rank:group ;
+    rdfs:comment "Subdivision notation, a point, then a two-digit number (steps of five) with an optional lower-case suffix (01.AA.10a). Two source values keep three digits (08.DC.207, 09.BE.407) and are flagged. VV.XX.00 and VV.WX.00 are the 10th source's holding groups for unclassified species."@en ;
+    skos:example "01.AA.05" ;
+    skos:member rank:group ;
+    skos:prefLabel "Group level"@en .
+
+level:species a xkos:ClassificationLevel ;
+    xkos:depth "5"^^xsd:positiveInteger ;
+    xkos:notationPattern "^\\d{2}\\.[A-Z]{2}\\.\\d{2}[a-z]?$" ;
+    xkos:organizedBy rank:species ;
+    rdfs:comment "The Strunz number of the group the species belongs to; not unique. 35 species have an incomplete number in the sources (class, division or subdivision only, or none) and carry that shorter notation."@en ;
+    skos:example "01.AA.05" ;
+    skos:member rank:species ;
+    skos:prefLabel "Species level"@en .
+
+level:subdivision a xkos:ClassificationLevel ;
+    xkos:depth "3"^^xsd:positiveInteger ;
+    xkos:notationPattern "^\\d{2}\\.[A-Z]{2}$" ;
+    xkos:organizedBy rank:subdivision ;
+    rdfs:comment "Division notation followed by a second capital letter (01.AA). X marks 'unclassified within the division' in the 10th source (09.AX.00) and is not a node. Three subdivisions referenced by group numbers (04.EA, 06.HA, 09.JA) have no row in either source and are added as placeholders."@en ;
+    skos:example "01.AA" ;
+    skos:member rank:subdivision ;
+    skos:prefLabel "Subdivision level"@en .
+
+<https://kos.geospecimens.org/schema/nickel-strunz-classification-schema/reference/mindat2025> a dct:BibliographicResource ;
+    rdfs:label "Ralph et al. (2025)"@en ;
+    dct:bibliographicCitation "Ralph J., Von Bargen D., Martynov P., Zhang J., Que X., Prabhu A., Morrison S. M., Li W., Chen W. and Ma X. (2025) Mindat.org: The open access mineralogy database to accelerate data-intensive geoscience research. American Mineralogist 110(6), 833-844. Mindat maintains the Strunz-mindat (Nickel-Strunz 10th edition) hierarchy at https://www.mindat.org/strunz.php."@en ;
+    dct:identifier <https://doi.org/10.2138/am-2024-9486> .
+
+<https://kos.geospecimens.org/def/nickel-strunz-classification/agent/geospecimens> a foaf:Agent ;
+    foaf:homepage <https://kos.geospecimens.org/> ;
+    foaf:name "geospecimens.org"@en .
+
+rank:species a skos:Concept ;
+    dct:identifier "species" ;
+    reg:status <https://linked.data.gov.au/def/reg-statuses/experimental> ;
+    xkos:isPartOf rank:group ;
+    xkos:previous rank:group ;
+    skos:definition "An individual mineral species; the leaf of the hierarchy. A species carries the Strunz number of its group and has no number of its own."@en ;
+    skos:exactMatch <https://kos.geospecimens.org/def/nickel-strunz-classification/rank/species> ;
+    skos:inScheme <https://kos.geospecimens.org/schema/nickel-strunz-classification-schema> ;
+    skos:notation "5" ;
+    skos:prefLabel "Species"@en .
+
+rank:class a skos:Concept ;
+    dct:identifier "class" ;
+    reg:status <https://linked.data.gov.au/def/reg-statuses/experimental> ;
+    xkos:hasPart rank:division ;
+    xkos:next rank:division ;
+    skos:definition "Chemical composition: the dominant anion or anionic group. Ten classes: elements; sulfides and sulfosalts; halides; oxides and hydroxides; carbonates and nitrates; borates; sulfates and related; phosphates, arsenates and vanadates; silicates (and germanates); organic compounds."@en ;
+    skos:exactMatch <https://kos.geospecimens.org/def/nickel-strunz-classification/rank/class> ;
+    skos:inScheme <https://kos.geospecimens.org/schema/nickel-strunz-classification-schema> ;
+    skos:notation "1" ;
+    skos:prefLabel "Class"@en ;
+    skos:topConceptOf <https://kos.geospecimens.org/schema/nickel-strunz-classification-schema> .
+
+<https://kos.geospecimens.org/schema/nickel-strunz-classification-schema> a skos:ConceptScheme ;
+    bartoc:kos-type <http://w3id.org/nkos/nkostype#classification_schema> ;
+    dct:created "2026-12-11"^^xsd:date ;
+    dct:creator <https://kos.geospecimens.org/def/nickel-strunz-classification/agent/geospecimens> ;
+    dct:description "The structure of the Nickel-Strunz Classification of Minerals (10th edition, Strunz-mindat): its 5 classification levels (class, division, subdivision, group and species, highest first), the rank at each level, and the notation pattern of the codes at each level. The schema describes how the classification is built and holds none of its items; those are in the classification itself."@en ;
+    dct:identifier <https://kos.geospecimens.org/schema/nickel-strunz-classification-schema> ;
+    dct:language <http://publications.europa.eu/resource/authority/language/ENG> ;
+    dct:modified "2026-12-11"^^xsd:date ;
+    dct:publisher <https://kos.geospecimens.org/def/nickel-strunz-classification/agent/geospecimens> ;
+    dct:source <https://kos.geospecimens.org/schema/nickel-strunz-classification-schema/reference/mindat2025> ;
+    dct:subject <https://kos.geospecimens.org/def/nickel-strunz-classification> ;
+    dct:title "Nickel-Strunz Classification of Minerals (10th edition, Strunz-mindat): classification schema"@en ;
+    reg:status <https://linked.data.gov.au/def/reg-statuses/experimental> ;
+    uneskos:contains rank:class,
+        rank:division,
+        rank:group,
+        rank:species,
+        rank:subdivision ;
+    xkos:levels [ a rdf:List ;
+            rdf:first level:class ;
+            rdf:rest [ a rdf:List ;
+                    rdf:first level:division ;
+                    rdf:rest [ a rdf:List ;
+                            rdf:first level:subdivision ;
+                            rdf:rest [ a rdf:List ;
+                                    rdf:first level:group ;
+                                    rdf:rest [ a rdf:List ;
+                                            rdf:first level:species ;
+                                            rdf:rest () ] ] ] ] ] ;
+    xkos:numberOfLevels "5"^^xsd:positiveInteger ;
+    skos:hasTopConcept rank:class ;
+    dcat:version "2026-12-11" .
+
+rank:division a skos:Concept ;
+    dct:identifier "division" ;
+    reg:status <https://linked.data.gov.au/def/reg-statuses/experimental> ;
+    xkos:hasPart rank:subdivision ;
+    xkos:isPartOf rank:class ;
+    xkos:next rank:subdivision ;
+    xkos:previous rank:class ;
+    skos:definition "Within a class, a chemical or structural division: for silicates the structure type (neso-, soro-, cyclo-, ino-, phyllo-, tektosilicates); for other classes the cation type, the metal-to-anion ratio, or the presence of additional anions."@en ;
+    skos:exactMatch <https://kos.geospecimens.org/def/nickel-strunz-classification/rank/division> ;
+    skos:inScheme <https://kos.geospecimens.org/schema/nickel-strunz-classification-schema> ;
+    skos:notation "2" ;
+    skos:prefLabel "Division"@en .
+
+rank:group a skos:Concept ;
+    dct:identifier "group" ;
+    reg:status <https://linked.data.gov.au/def/reg-statuses/experimental> ;
+    xkos:hasPart rank:species ;
+    xkos:isPartOf rank:subdivision ;
+    xkos:next rank:species ;
+    xkos:previous rank:subdivision ;
+    skos:definition "Minerals that are isostructural or closely related in structure and chemistry, identified by the last component of the Strunz number. Groups are numbered in steps of five, with letter suffixes for subgroups. Neither source names the groups."@en ;
+    skos:exactMatch <https://kos.geospecimens.org/def/nickel-strunz-classification/rank/group> ;
+    skos:inScheme <https://kos.geospecimens.org/schema/nickel-strunz-classification-schema> ;
+    skos:notation "4" ;
+    skos:prefLabel "Group"@en .
+
+rank:subdivision a skos:Concept ;
+    dct:identifier "subdivision" ;
+    reg:status <https://linked.data.gov.au/def/reg-statuses/experimental> ;
+    xkos:hasPart rank:group ;
+    xkos:isPartOf rank:division ;
+    xkos:next rank:group ;
+    xkos:previous rank:division ;
+    skos:definition "Within a division, a finer chemical or structural criterion such as cation size (small, medium, large), the M:X ratio, hydration, or a structural family (for example the copper-cupalite family)."@en ;
+    skos:exactMatch <https://kos.geospecimens.org/def/nickel-strunz-classification/rank/subdivision> ;
+    skos:inScheme <https://kos.geospecimens.org/schema/nickel-strunz-classification-schema> ;
+    skos:notation "3" ;
+    skos:prefLabel "Subdivision"@en .
+

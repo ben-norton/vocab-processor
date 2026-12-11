@@ -1,0 +1,30 @@
+key,value,notes
+base_iri,https://kos.geospecimens.org/def/dana-classification,Base IRI (no trailing slash); other values reference it as {base_iri}
+scheme_iri,{base_iri},Main classification skos:ConceptScheme
+concept_namespace,{base_iri}/,Concept IRIs are this namespace plus a slug of the name column in dana_classification.csv
+concept_prefix,dana,Turtle prefix for concept_namespace
+level_namespace,{base_iri}/level/,xkos:ClassificationLevel IRIs
+level_prefix,danalvl,Turtle prefix for level_namespace
+rank_namespace,{rank_scheme_iri}/,Rank concept IRIs ({base_iri}/rank/{rank name}); target of xkos:organizedBy
+rank_prefix,danarank,Turtle prefix for rank_namespace
+reference_namespace,{base_iri}/reference/,dct:BibliographicResource IRIs (namespace plus cite_key from dana_sources.csv)
+reference_prefix,danaref,Turtle prefix for reference_namespace
+title,"Dana Classification of Minerals (8th edition, Gaines et al. 1997)",dct:title (@en) of the main scheme
+description,"Hierarchical classification of mineral species after Dana's New Mineralogy, 8th edition (Gaines, Skinner, Foord, Mason and Rosenzweig 1997), as transcribed by webmineral.com and held in the GeoSpecimens data registry. Minerals are organized in four ranks (class, subclass, group, mineral) and identified by a four-component Dana number. Classes are defined by chemical composition and, for silicates, by silicate structure type. The hierarchy was rebuilt from the Dana numbers; nodes the source omits were added as placeholders and are flagged in the editorial notes.",dct:description (@en) of the main scheme
+source_reference,gaines1997,cite_key in dana_sources.csv used as the main scheme's dct:source
+creator_iri,{publisher_iri},dct:creator of the main scheme
+language_iri,http://publications.europa.eu/resource/authority/language/ENG,dct:language of both schemes (EU language authority IRI; required by XKOS-AP-NO)
+created,2026-12-08,dct:created of both schemes (YYYY-MM-DD): the date this source set was first built
+status,https://linked.data.gov.au/def/reg-statuses/experimental,"reg:status of both schemes and every concept. 'experimental' because the source table has known defects (60 placeholder nodes, 18 duplicated Dana numbers in class 11, 1,676 unnamed groups); raise to 'accepted' once reviewed"
+modified,2026-12-08,dct:modified of both schemes (YYYY-MM-DD); leave blank to use the build date
+publisher_iri,{base_iri}/agent/geospecimens,dct:publisher of both schemes (typed foaf:Agent)
+publisher_name,geospecimens.org,foaf:name (@en) of the publisher
+publisher_homepage,https://kos.geospecimens.org/,foaf:homepage of the publisher
+rank_scheme_iri,{base_iri}/rank,Rank vocabulary skos:ConceptScheme
+rank_scheme_title,Dana classification ranks,dct:title (@en) of the rank scheme
+rank_scheme_description,"The four hierarchy ranks of the Dana classification of minerals (8th edition), in descending order: class (highest; children of the root, Minerals), subclass, group, mineral. Ordered by skos:notation and linked by xkos:next / xkos:previous; referenced by the classification levels via xkos:organizedBy.",dct:description (@en) of the rank scheme
+kos_type,http://w3id.org/nkos/nkostype#classification_schema,bartoc:kos-type of the main scheme (NKOS KOS Types IRI); required by validate-ttl.py
+version,8,dcat:version: the Dana edition (from geospecimens_data_registry.classification_systems)
+registry_identifier,23805a12-735a-11f0-b305-52f8e1bb0628,uuid of the scheme's row in geospecimens_data_registry.classification_systems (slug dana-classification)
+notation_pattern,"^\d{1,2}[ab]?(\.\d{2}[a-z]?){0,3}$",Regular expression every skos:notation matches (normalised Dana number)
+value_set_uri,https://webmineral.com/danaclass.shtml,Where the transcription was taken from

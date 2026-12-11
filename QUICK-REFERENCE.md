@@ -6,6 +6,7 @@ SKOS Turtle:
 - **Vocabularies** — authored in Excel (`sources/xlsx/*.xlsx`) → `data/vocabs/*.ttl`
 - **Glossaries** — authored as a 4-file set (`sources/glossaries/<slug>/`) → `data/glossaries/<slug>/`
 - **Classification schemes** — authored in Excel (`sources/classification-systems/<system>/*.xlsx`) → CSVs → XKOS `data/vocabs/*.ttl`
+- **Classification schemas** — the structure of a classification system (`sources/classification-schemas/<id>/`) → XKOS-AP-NO `data/classification-schemas/<id>-classification-schema.ttl`
 
 > Scripts live in **`src/`**. All scripts resolve paths from the project root
 > via `Path(__file__).resolve().parents[1]`, so they run from any working
@@ -214,6 +215,31 @@ Notes:
 
 ---
 
+## 3b. Classification schemas (dataset copy + answers → XKOS-AP-NO TTL)
+
+A classification schema describes how a classification system is built (levels,
+ranks, notation patterns) and holds none of its items.
+
+```bash
+python src/build_classification_schema.py nickel-strunz --from-system strunz   # new schema: copy the dataset, answer the prompts
+python src/build_classification_schema.py nickel-strunz                        # rebuild from the saved answers
+python src/build_classification_schema.py --all | --list
+```
+
+| In `sources/classification-schemas/<id>/` | Holds |
+|---|---|
+| `dataset/` | A copy of the classification system's CSVs (`--from-system` makes or refreshes it) |
+| `schema-fields.json` | Where each field the items cannot supply comes from |
+
+- **Derived from the items:** the levels (distinct `rank` values, ordered by usual depth), their depth, an example code.
+- **Asked for, then saved:** everything else. At a prompt, type the text (for a level field it is shared by all levels), or `=name` to map a column of the ranks table (level fields) or a key of the metadata table (schema fields); Enter takes the suggestion or leaves an optional field empty.
+- **In `schema-fields.json`:** `{"value": "text"}`, `{"column": "name"}`, or `null` (optional field left empty). Delete an entry to be asked again.
+- **No terminal?** Missing required fields are listed as an error with their suggestions; add them to the file by hand, or use `--prompt` and pipe the answers.
+- **The build fails unless the output conforms to XKOS-AP-NO.** Report: `docs/validation_results/build_classification_schema-*.md`.
+- **Publish:** `python src/sync_to_publisher.py --only classification-schemas`, then `npm run index` in the publisher. The schema IRI is `/schema/<id>-classification-schema`; its page is `/classification-schema/<id>-classification-schema`.
+
+---
+
 ## 4. Validation — the 15 check groups (`validate-ttl.py`)
 
 Runs on `data/vocabs/*.ttl` by default, except `agents.ttl` and `*-mappings.ttl` (no ConceptScheme), or on any path(s) you pass. **Errors fail
@@ -267,6 +293,7 @@ index` manually when the dev server is already running and you've changed a `.tt
 | `data/glossaries/<slug>/<slug>.ttl` | `build_glossary_ttl.py` | the 4-file set |
 | `sources/classification-systems/<system>/*.csv` | `build_classification_csvs.py` | the system's `.xlsx` |
 | `data/vocabs/<slug>.ttl` for a classification (`meteorite-classification`, `dana-classification`, `nickel-strunz-classification`) | `build_xkos_ap_no.py <system>` | the system's `.xlsx` (then rebuild the CSVs) |
+| `data/classification-schemas/<id>-classification-schema.ttl` | `build_classification_schema.py <id>` | `sources/classification-schemas/<id>/schema-fields.json`, or the classification system (then `--from-system` to refresh the copy) |
 | `vocab-publisher/public/data/*.json` | `npm run index` | the upstream `.ttl` |
 
 Hand-edits to any of these are overwritten on the next build.
